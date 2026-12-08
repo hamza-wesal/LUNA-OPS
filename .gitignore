@@ -1,0 +1,9 @@
+.venv/
+.cache/
+node_modules/
+data/raw/
+data/processed/*.npy
+data/processed/*.npz
+__pycache__/
+logs/
+.pytest_cache/
