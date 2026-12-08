@@ -1,0 +1,19 @@
+{
+ "socrates_pairs_tested": 150,
+ "recovered_within_10km_and_120s": 61,
+ "recovered_median_abs_range_diff_km": 1.948,
+ "recovered_median_abs_tca_diff_s": 0.322,
+ "pairs_with_identical_element_epochs": 0,
+ "gap_under_24h": {
+  "pairs": 43,
+  "recovered": 30,
+  "median_abs_range_diff_km": 4.825
+ },
+ "gap_over_24h": {
+  "pairs": 107,
+  "recovered": 31,
+  "median_abs_range_diff_km": 34.616
+ },
+ "n_objects_screened": 284,
+ "screen_start": "2026-12-08T18:29:12Z"
+}

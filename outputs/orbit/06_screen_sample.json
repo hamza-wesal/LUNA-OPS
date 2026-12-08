@@ -1,0 +1,2188 @@
+{
+ "n_objects": 1500,
+ "n_selected": 16915,
+ "n_pairs_possible": 1124250,
+ "n_pairs_refined": 1283,
+ "n_colocated_excluded": 0,
+ "n_events": 326,
+ "t_start": "2026-12-08T18:29:12Z",
+ "horizon_h": 24.0,
+ "threshold_km": 5.0,
+ "candidates": [
+  {
+   "a_id": "56295",
+   "a_name": "STARLINK-30083",
+   "b_id": "59332",
+   "b_name": "STARLINK-31594",
+   "tca": "2026-12-08T23:16:06.045Z",
+   "miss_km": 0.5874,
+   "rel_speed_kms": 1.3275
+  },
+  {
+   "a_id": "48377",
+   "a_name": "STARLINK-2499",
+   "b_id": "66383",
+   "b_name": "STARLINK-35690",
+   "tca": "2026-12-09T15:16:04.959Z",
+   "miss_km": 0.7513,
+   "rel_speed_kms": 11.2833
+  },
+  {
+   "a_id": "48104",
+   "a_name": "STARLINK-2439",
+   "b_id": "65217",
+   "b_name": "STARLINK-34871",
+   "tca": "2026-12-08T18:52:38.022Z",
+   "miss_km": 0.9319,
+   "rel_speed_kms": 0.3864
+  },
+  {
+   "a_id": "56295",
+   "a_name": "STARLINK-30083",
+   "b_id": "59332",
+   "b_name": "STARLINK-31594",
+   "tca": "2026-12-09T01:37:19.581Z",
+   "miss_km": 1.0025,
+   "rel_speed_kms": 1.326
+  },
+  {
+   "a_id": "62425",
+   "a_name": "STARLINK-32283",
+   "b_id": "63972",
+   "b_name": "STARLINK-34115",
+   "tca": "2026-12-09T18:26:15.862Z",
+   "miss_km": 1.1095,
+   "rel_speed_kms": 9.7143
+  },
+  {
+   "a_id": "56546",
+   "a_name": "STARLINK-6187",
+   "b_id": "63985",
+   "b_name": "SCS-01 D",
+   "tca": "2026-12-09T17:17:04.840Z",
+   "miss_km": 1.1472,
+   "rel_speed_kms": 8.9259
+  },
+  {
+   "a_id": "48377",
+   "a_name": "STARLINK-2499",
+   "b_id": "54007",
+   "b_name": "STARLINK-5132",
+   "tca": "2026-12-09T07:32:21.567Z",
+   "miss_km": 1.213,
+   "rel_speed_kms": 9.4056
+  },
+  {
+   "a_id": "61855",
+   "a_name": "STARLINK-32391",
+   "b_id": "63985",
+   "b_name": "SCS-01 D",
+   "tca": "2026-12-09T00:45:31.252Z",
+   "miss_km": 1.2411,
+   "rel_speed_kms": 10.1164
+  },
+  {
+   "a_id": "62382",
+   "a_name": "HAWK-11A",
+   "b_id": "67544",
+   "b_name": "STARLINK-36565",
+   "tca": "2026-12-09T06:05:10.250Z",
+   "miss_km": 1.3055,
+   "rel_speed_kms": 14.4456
+  },
+  {
+   "a_id": "42837",
+   "a_name": "LEMUR-2-GREENBERG",
+   "b_id": "53419",
+   "b_name": "STARLINK-4476",
+   "tca": "2026-12-09T04:04:52.639Z",
+   "miss_km": 1.3577,
+   "rel_speed_kms": 13.6651
+  },
+  {
+   "a_id": "59757",
+   "a_name": "STARLINK-11114 [DTC]",
+   "b_id": "60910",
+   "b_name": "STARLINK-11250 [DTC]",
+   "tca": "2026-12-09T09:55:28.240Z",
+   "miss_km": 1.4499,
+   "rel_speed_kms": 7.4928
+  },
+  {
+   "a_id": "59131",
+   "a_name": "MESON-1",
+   "b_id": "65810",
+   "b_name": "STARLINK-35268",
+   "tca": "2026-12-09T16:44:01.631Z",
+   "miss_km": 1.4866,
+   "rel_speed_kms": 9.0976
+  },
+  {
+   "a_id": "62660",
+   "a_name": "FLOCK 4G-6",
+   "b_id": "68015",
+   "b_name": "STARLINK-36335",
+   "tca": "2026-12-09T03:09:24.051Z",
+   "miss_km": 1.5332,
+   "rel_speed_kms": 13.9721
+  },
+  {
+   "a_id": "58466",
+   "a_name": "UHETSAT",
+   "b_id": "66261",
+   "b_name": "STARLINK-35536",
+   "tca": "2026-12-09T01:03:34.614Z",
+   "miss_km": 1.562,
+   "rel_speed_kms": 7.2509
+  },
+  {
+   "a_id": "52746",
+   "a_name": "GHGSAT-C4",
+   "b_id": "66192",
+   "b_name": "STARLINK-34937",
+   "tca": "2026-12-09T01:40:46.234Z",
+   "miss_km": 1.6263,
+   "rel_speed_kms": 11.1445
+  },
+  {
+   "a_id": "62624",
+   "a_name": "FLOCK 4G-7",
+   "b_id": "100634",
+   "b_name": "STARLINK-38415",
+   "tca": "2026-12-09T11:26:33.938Z",
+   "miss_km": 1.6789,
+   "rel_speed_kms": 6.3249
+  },
+  {
+   "a_id": "58466",
+   "a_name": "UHETSAT",
+   "b_id": "66636",
+   "b_name": "STARLINK-35968",
+   "tca": "2026-12-08T21:32:07.711Z",
+   "miss_km": 1.7276,
+   "rel_speed_kms": 12.3377
+  },
+  {
+   "a_id": "62624",
+   "a_name": "FLOCK 4G-7",
+   "b_id": "69567",
+   "b_name": "STARLINK-37934",
+   "tca": "2026-12-09T02:59:28.716Z",
+   "miss_km": 1.7657,
+   "rel_speed_kms": 6.8734
+  },
+  {
+   "a_id": "44312",
+   "a_name": "JILIN-1 GAOFEN 3A",
+   "b_id": "100300",
+   "b_name": "STARLINK-37874",
+   "tca": "2026-12-09T15:08:20.259Z",
+   "miss_km": 1.7988,
+   "rel_speed_kms": 10.6401
+  },
+  {
+   "a_id": "59933",
+   "a_name": "STARLINK-31853",
+   "b_id": "64041",
+   "b_name": "STARLINK-34111",
+   "tca": "2026-12-09T03:16:51.602Z",
+   "miss_km": 1.8368,
+   "rel_speed_kms": 9.5279
+  },
+  {
+   "a_id": "55452",
+   "a_name": "STARLINK-5683",
+   "b_id": "63985",
+   "b_name": "SCS-01 D",
+   "tca": "2026-12-08T22:30:27.803Z",
+   "miss_km": 1.894,
+   "rel_speed_kms": 14.2311
+  },
+  {
+   "a_id": "64030",
+   "a_name": "STARLINK-34030",
+   "b_id": "67266",
+   "b_name": "SITRO-AIS-65",
+   "tca": "2026-12-09T16:24:29.798Z",
+   "miss_km": 1.8957,
+   "rel_speed_kms": 9.4343
+  },
+  {
+   "a_id": "62759",
+   "a_name": "STARLINK-33589",
+   "b_id": "65241",
+   "b_name": "STARLINK-34969",
+   "tca": "2026-12-09T01:48:21.101Z",
+   "miss_km": 1.8987,
+   "rel_speed_kms": 12.178
+  },
+  {
+   "a_id": "60302",
+   "a_name": "STARLINK-11128 [DTC]",
+   "b_id": "62062",
+   "b_name": "STARLINK-11470 [DTC]",
+   "tca": "2026-12-09T15:16:18.303Z",
+   "miss_km": 1.9223,
+   "rel_speed_kms": 7.5116
+  },
+  {
+   "a_id": "52469",
+   "a_name": "STARLINK-3828",
+   "b_id": "61903",
+   "b_name": "2024-205K",
+   "tca": "2026-12-09T13:21:55.097Z",
+   "miss_km": 1.9321,
+   "rel_speed_kms": 14.776
+  },
+  {
+   "a_id": "58663",
+   "a_name": "TIANMU-1 22",
+   "b_id": "61068",
+   "b_name": "STARLINK-32385",
+   "tca": "2026-12-09T06:56:25.641Z",
+   "miss_km": 1.9848,
+   "rel_speed_kms": 14.398
+  },
+  {
+   "a_id": "45054",
+   "a_name": "STARLINK-1156",
+   "b_id": "60729",
+   "b_name": "STARLINK-11146 [DTC]",
+   "tca": "2026-12-09T17:17:41.045Z",
+   "miss_km": 1.9943,
+   "rel_speed_kms": 11.5304
+  },
+  {
+   "a_id": "65468",
+   "a_name": "STARLINK-35033",
+   "b_id": "68728",
+   "b_name": "STARLINK-37242",
+   "tca": "2026-12-09T08:08:32.606Z",
+   "miss_km": 2.0178,
+   "rel_speed_kms": 14.1485
+  },
+  {
+   "a_id": "60068",
+   "a_name": "STARLINK-11170 [DTC]",
+   "b_id": "60729",
+   "b_name": "STARLINK-11146 [DTC]",
+   "tca": "2026-12-08T22:33:08.570Z",
+   "miss_km": 2.0537,
+   "rel_speed_kms": 7.5336
+  },
+  {
+   "a_id": "59709",
+   "a_name": "STARLINK-11088 [DTC]",
+   "b_id": "61753",
+   "b_name": "HORS 3 (RS81S)",
+   "tca": "2026-12-09T12:28:00.627Z",
+   "miss_km": 2.1197,
+   "rel_speed_kms": 14.8465
+  },
+  {
+   "a_id": "56295",
+   "a_name": "STARLINK-30083",
+   "b_id": "59332",
+   "b_name": "STARLINK-31594",
+   "tca": "2026-12-09T00:03:10.495Z",
+   "miss_km": 2.1749,
+   "rel_speed_kms": 1.3259
+  },
+  {
+   "a_id": "62382",
+   "a_name": "HAWK-11A",
+   "b_id": "67901",
+   "b_name": "STARLINK-36336",
+   "tca": "2026-12-09T11:49:58.588Z",
+   "miss_km": 2.1802,
+   "rel_speed_kms": 13.4461
+  },
+  {
+   "a_id": "44424",
+   "a_name": "COSMOS 2538",
+   "b_id": "62735",
+   "b_name": "STARLINK-32806",
+   "tca": "2026-12-09T06:33:50.803Z",
+   "miss_km": 2.1999,
+   "rel_speed_kms": 7.3256
+  },
+  {
+   "a_id": "56295",
+   "a_name": "STARLINK-30083",
+   "b_id": "59332",
+   "b_name": "STARLINK-31594",
+   "tca": "2026-12-09T00:50:15.130Z",
+   "miss_km": 2.2164,
+   "rel_speed_kms": 1.3275
+  },
+  {
+   "a_id": "45054",
+   "a_name": "STARLINK-1156",
+   "b_id": "60729",
+   "b_name": "STARLINK-11146 [DTC]",
+   "tca": "2026-12-09T15:46:02.244Z",
+   "miss_km": 2.2359,
+   "rel_speed_kms": 11.5304
+  },
+  {
+   "a_id": "57849",
+   "a_name": "STARLINK-30430",
+   "b_id": "64863",
+   "b_name": "STARLINK-34690",
+   "tca": "2026-12-08T23:57:42.651Z",
+   "miss_km": 2.2503,
+   "rel_speed_kms": 12.1977
+  },
+  {
+   "a_id": "100240",
+   "a_name": "SPACEMOBILE-013",
+   "b_id": "100751",
+   "b_name": "PIESAT-2 15",
+   "tca": "2026-12-08T20:35:06.878Z",
+   "miss_km": 2.256,
+   "rel_speed_kms": 8.0901
+  },
+  {
+   "a_id": "62425",
+   "a_name": "STARLINK-32283",
+   "b_id": "62892",
+   "b_name": "STARLINK-32878",
+   "tca": "2026-12-09T16:22:43.420Z",
+   "miss_km": 2.2668,
+   "rel_speed_kms": 1.3551
+  },
+  {
+   "a_id": "52606",
+   "a_name": "STARLINK-3928",
+   "b_id": "57849",
+   "b_name": "STARLINK-30430",
+   "tca": "2026-12-09T13:16:35.585Z",
+   "miss_km": 2.302,
+   "rel_speed_kms": 2.5778
+  },
+  {
+   "a_id": "62955",
+   "a_name": "STARLINK-32880",
+   "b_id": "65434",
+   "b_name": "STARLINK-35142",
+   "tca": "2026-12-09T05:42:15.412Z",
+   "miss_km": 2.3258,
+   "rel_speed_kms": 14.514
+  },
+  {
+   "a_id": "62624",
+   "a_name": "FLOCK 4G-7",
+   "b_id": "67744",
+   "b_name": "STARLINK-36692",
+   "tca": "2026-12-09T13:57:07.956Z",
+   "miss_km": 2.365,
+   "rel_speed_kms": 3.9002
+  },
+  {
+   "a_id": "57849",
+   "a_name": "STARLINK-30430",
+   "b_id": "67879",
+   "b_name": "STARLINK-36818",
+   "tca": "2026-12-09T09:00:41.883Z",
+   "miss_km": 2.4204,
+   "rel_speed_kms": 14.7351
+  },
+  {
+   "a_id": "51805",
+   "a_name": "STARLINK-3605",
+   "b_id": "65492",
+   "b_name": "STARLINK-35226",
+   "tca": "2026-12-09T15:45:47.118Z",
+   "miss_km": 2.4804,
+   "rel_speed_kms": 8.0395
+  },
+  {
+   "a_id": "43189",
+   "a_name": "S-NET C",
+   "b_id": "66745",
+   "b_name": "AC1-002",
+   "tca": "2026-12-08T21:56:58.259Z",
+   "miss_km": 2.5023,
+   "rel_speed_kms": 14.9806
+  },
+  {
+   "a_id": "62234",
+   "a_name": "STARLINK-32652",
+   "b_id": "64954",
+   "b_name": "STARLINK-34761",
+   "tca": "2026-12-09T06:34:40.699Z",
+   "miss_km": 2.5932,
+   "rel_speed_kms": 14.7561
+  },
+  {
+   "a_id": "62685",
+   "a_name": "FLOCK 4G-33",
+   "b_id": "63972",
+   "b_name": "STARLINK-34115",
+   "tca": "2026-12-09T17:47:15.567Z",
+   "miss_km": 2.621,
+   "rel_speed_kms": 6.9707
+  },
+  {
+   "a_id": "62425",
+   "a_name": "STARLINK-32283",
+   "b_id": "62892",
+   "b_name": "STARLINK-32878",
+   "tca": "2026-12-09T17:56:52.897Z",
+   "miss_km": 2.6253,
+   "rel_speed_kms": 1.3551
+  },
+  {
+   "a_id": "42837",
+   "a_name": "LEMUR-2-GREENBERG",
+   "b_id": "58944",
+   "b_name": "STARLINK-31336",
+   "tca": "2026-12-09T13:04:51.338Z",
+   "miss_km": 2.6355,
+   "rel_speed_kms": 8.4835
+  },
+  {
+   "a_id": "65468",
+   "a_name": "STARLINK-35033",
+   "b_id": "100393",
+   "b_name": "STARLINK-38291",
+   "tca": "2026-12-09T09:40:34.746Z",
+   "miss_km": 2.6399,
+   "rel_speed_kms": 13.8791
+  },
+  {
+   "a_id": "51805",
+   "a_name": "STARLINK-3605",
+   "b_id": "64259",
+   "b_name": "STARLINK-34306",
+   "tca": "2026-12-09T06:42:51.293Z",
+   "miss_km": 2.6485,
+   "rel_speed_kms": 10.7035
+  },
+  {
+   "a_id": "65420",
+   "a_name": "STARLINK-35138",
+   "b_id": "69567",
+   "b_name": "STARLINK-37934",
+   "tca": "2026-12-09T02:30:02.444Z",
+   "miss_km": 2.6561,
+   "rel_speed_kms": 6.4683
+  },
+  {
+   "a_id": "53153",
+   "a_name": "STARLINK-4098",
+   "b_id": "101484",
+   "b_name": "KUIPER-00712",
+   "tca": "2026-12-09T00:15:25.691Z",
+   "miss_km": 2.6905,
+   "rel_speed_kms": 10.2986
+  },
+  {
+   "a_id": "55432",
+   "a_name": "STARLINK-5637",
+   "b_id": "63376",
+   "b_name": "STARLINK-33539",
+   "tca": "2026-12-09T08:51:46.212Z",
+   "miss_km": 2.6907,
+   "rel_speed_kms": 9.8234
+  },
+  {
+   "a_id": "55954",
+   "a_name": "STARLINK-5892",
+   "b_id": "59527",
+   "b_name": "STARLINK-31452",
+   "tca": "2026-12-09T00:17:26.611Z",
+   "miss_km": 2.7647,
+   "rel_speed_kms": 8.7168
+  },
+  {
+   "a_id": "58646",
+   "a_name": "TIANMU-1 12",
+   "b_id": "62425",
+   "b_name": "STARLINK-32283",
+   "tca": "2026-12-09T09:34:21.661Z",
+   "miss_km": 2.7753,
+   "rel_speed_kms": 14.2266
+  },
+  {
+   "a_id": "60302",
+   "a_name": "STARLINK-11128 [DTC]",
+   "b_id": "62062",
+   "b_name": "STARLINK-11470 [DTC]",
+   "tca": "2026-12-09T17:33:48.273Z",
+   "miss_km": 2.7812,
+   "rel_speed_kms": 7.4982
+  },
+  {
+   "a_id": "68502",
+   "a_name": "ICEYE-X76",
+   "b_id": "101333",
+   "b_name": "TANLUOZHE-1 OBJECT D",
+   "tca": "2026-12-09T08:51:04.254Z",
+   "miss_km": 2.7852,
+   "rel_speed_kms": 13.6054
+  },
+  {
+   "a_id": "56495",
+   "a_name": "STARLINK-5529",
+   "b_id": "100634",
+   "b_name": "STARLINK-38415",
+   "tca": "2026-12-08T21:33:43.887Z",
+   "miss_km": 2.8026,
+   "rel_speed_kms": 11.4575
+  },
+  {
+   "a_id": "62425",
+   "a_name": "STARLINK-32283",
+   "b_id": "63972",
+   "b_name": "STARLINK-34115",
+   "tca": "2026-12-09T16:52:06.441Z",
+   "miss_km": 2.819,
+   "rel_speed_kms": 9.7143
+  },
+  {
+   "a_id": "57860",
+   "a_name": "STARLINK-30272",
+   "b_id": "68850",
+   "b_name": "STARLINK-37482",
+   "tca": "2026-12-08T21:52:46.457Z",
+   "miss_km": 2.8307,
+   "rel_speed_kms": 11.4221
+  },
+  {
+   "a_id": "55305",
+   "a_name": "STARLINK-5316",
+   "b_id": "62184",
+   "b_name": "STARLINK-32581",
+   "tca": "2026-12-09T02:34:00.487Z",
+   "miss_km": 2.8666,
+   "rel_speed_kms": 12.419
+  },
+  {
+   "a_id": "53178",
+   "a_name": "STARLINK-4280",
+   "b_id": "62818",
+   "b_name": "STARLINK-32853",
+   "tca": "2026-12-09T17:57:12.463Z",
+   "miss_km": 2.8864,
+   "rel_speed_kms": 10.107
+  },
+  {
+   "a_id": "40143",
+   "a_name": "YAOGAN-21",
+   "b_id": "67315",
+   "b_name": "STARLINK-36463",
+   "tca": "2026-12-08T22:17:31.389Z",
+   "miss_km": 2.8975,
+   "rel_speed_kms": 14.1579
+  },
+  {
+   "a_id": "47806",
+   "a_name": "STARLINK-2387",
+   "b_id": "65627",
+   "b_name": "STARLINK-35217",
+   "tca": "2026-12-09T11:18:45.482Z",
+   "miss_km": 2.9071,
+   "rel_speed_kms": 6.5003
+  },
+  {
+   "a_id": "55940",
+   "a_name": "STARLINK-5864",
+   "b_id": "56495",
+   "b_name": "STARLINK-5529",
+   "tca": "2026-12-09T15:17:04.084Z",
+   "miss_km": 2.9769,
+   "rel_speed_kms": 14.3082
+  },
+  {
+   "a_id": "53049",
+   "a_name": "STARLINK-4345",
+   "b_id": "66261",
+   "b_name": "STARLINK-35536",
+   "tca": "2026-12-08T21:39:32.189Z",
+   "miss_km": 2.981,
+   "rel_speed_kms": 9.5964
+  },
+  {
+   "a_id": "63701",
+   "a_name": "STARLINK-33950",
+   "b_id": "67665",
+   "b_name": "STARLINK-36399",
+   "tca": "2026-12-08T23:35:22.785Z",
+   "miss_km": 2.9872,
+   "rel_speed_kms": 5.853
+  },
+  {
+   "a_id": "63701",
+   "a_name": "STARLINK-33950",
+   "b_id": "69043",
+   "b_name": "STARLINK-37571",
+   "tca": "2026-12-09T16:50:30.157Z",
+   "miss_km": 3.023,
+   "rel_speed_kms": 14.7488
+  },
+  {
+   "a_id": "62771",
+   "a_name": "STARLINK-33598",
+   "b_id": "69716",
+   "b_name": "STARLINK-38060",
+   "tca": "2026-12-09T07:52:52.950Z",
+   "miss_km": 3.0564,
+   "rel_speed_kms": 12.0383
+  },
+  {
+   "a_id": "55402",
+   "a_name": "STARLINK-5071",
+   "b_id": "59154",
+   "b_name": "STARLINK-31270",
+   "tca": "2026-12-09T10:57:30.195Z",
+   "miss_km": 3.0569,
+   "rel_speed_kms": 9.6059
+  },
+  {
+   "a_id": "59131",
+   "a_name": "MESON-1",
+   "b_id": "65835",
+   "b_name": "STARLINK-35349",
+   "tca": "2026-12-09T01:15:37.870Z",
+   "miss_km": 3.0662,
+   "rel_speed_kms": 13.3301
+  },
+  {
+   "a_id": "51805",
+   "a_name": "STARLINK-3605",
+   "b_id": "64259",
+   "b_name": "STARLINK-34306",
+   "tca": "2026-12-09T09:03:29.776Z",
+   "miss_km": 3.0808,
+   "rel_speed_kms": 10.6879
+  },
+  {
+   "a_id": "53178",
+   "a_name": "STARLINK-4280",
+   "b_id": "100217",
+   "b_name": "STARLINK-38226",
+   "tca": "2026-12-08T20:27:07.396Z",
+   "miss_km": 3.0814,
+   "rel_speed_kms": 6.9606
+  },
+  {
+   "a_id": "52566",
+   "a_name": "STARLINK-3938",
+   "b_id": "69841",
+   "b_name": "STARLINK-37433",
+   "tca": "2026-12-09T01:08:02.155Z",
+   "miss_km": 3.1239,
+   "rel_speed_kms": 0.6688
+  },
+  {
+   "a_id": "55940",
+   "a_name": "STARLINK-5864",
+   "b_id": "56495",
+   "b_name": "STARLINK-5529",
+   "tca": "2026-12-09T17:38:17.034Z",
+   "miss_km": 3.1268,
+   "rel_speed_kms": 14.3117
+  },
+  {
+   "a_id": "65420",
+   "a_name": "STARLINK-35138",
+   "b_id": "67800",
+   "b_name": "STARLINK-36354",
+   "tca": "2026-12-09T05:29:24.166Z",
+   "miss_km": 3.1431,
+   "rel_speed_kms": 13.738
+  },
+  {
+   "a_id": "62660",
+   "a_name": "FLOCK 4G-6",
+   "b_id": "68015",
+   "b_name": "STARLINK-36335",
+   "tca": "2026-12-09T00:48:25.523Z",
+   "miss_km": 3.1496,
+   "rel_speed_kms": 13.9353
+  },
+  {
+   "a_id": "54097",
+   "a_name": "STARLINK-5197",
+   "b_id": "69342",
+   "b_name": "STARLINK-37782",
+   "tca": "2026-12-09T17:59:04.413Z",
+   "miss_km": 3.1635,
+   "rel_speed_kms": 13.9954
+  },
+  {
+   "a_id": "63701",
+   "a_name": "STARLINK-33950",
+   "b_id": "67901",
+   "b_name": "STARLINK-36336",
+   "tca": "2026-12-09T16:28:10.772Z",
+   "miss_km": 3.1859,
+   "rel_speed_kms": 12.2499
+  },
+  {
+   "a_id": "57676",
+   "a_name": "STARLINK-30313",
+   "b_id": "57849",
+   "b_name": "STARLINK-30430",
+   "tca": "2026-12-09T00:37:06.573Z",
+   "miss_km": 3.1948,
+   "rel_speed_kms": 7.69
+  },
+  {
+   "a_id": "49143",
+   "a_name": "STARLINK-3109",
+   "b_id": "58123",
+   "b_name": "STARLINK-30781",
+   "tca": "2026-12-09T14:56:15.167Z",
+   "miss_km": 3.2055,
+   "rel_speed_kms": 8.5035
+  },
+  {
+   "a_id": "53693",
+   "a_name": "STARLINK-4566",
+   "b_id": "65468",
+   "b_name": "STARLINK-35033",
+   "tca": "2026-12-09T06:39:17.310Z",
+   "miss_km": 3.2476,
+   "rel_speed_kms": 14.5336
+  },
+  {
+   "a_id": "58466",
+   "a_name": "UHETSAT",
+   "b_id": "66261",
+   "b_name": "STARLINK-35536",
+   "tca": "2026-12-08T23:29:31.855Z",
+   "miss_km": 3.2721,
+   "rel_speed_kms": 7.2763
+  },
+  {
+   "a_id": "65217",
+   "a_name": "STARLINK-34871",
+   "b_id": "67732",
+   "b_name": "STARLINK-36260",
+   "tca": "2026-12-09T05:46:19.321Z",
+   "miss_km": 3.2894,
+   "rel_speed_kms": 10.6842
+  },
+  {
+   "a_id": "55940",
+   "a_name": "STARLINK-5864",
+   "b_id": "58466",
+   "b_name": "UHETSAT",
+   "tca": "2026-12-09T12:29:32.298Z",
+   "miss_km": 3.296,
+   "rel_speed_kms": 12.3684
+  },
+  {
+   "a_id": "67677",
+   "a_name": "COSMOS 2603",
+   "b_id": "100774",
+   "b_name": "STARLINK-38447",
+   "tca": "2026-12-09T08:12:29.923Z",
+   "miss_km": 3.3131,
+   "rel_speed_kms": 14.6107
+  },
+  {
+   "a_id": "47806",
+   "a_name": "STARLINK-2387",
+   "b_id": "54807",
+   "b_name": "STARLINK-5410",
+   "tca": "2026-12-08T19:55:37.269Z",
+   "miss_km": 3.3182,
+   "rel_speed_kms": 12.0831
+  },
+  {
+   "a_id": "62382",
+   "a_name": "HAWK-11A",
+   "b_id": "67544",
+   "b_name": "STARLINK-36565",
+   "tca": "2026-12-09T06:52:09.494Z",
+   "miss_km": 3.3224,
+   "rel_speed_kms": 14.4471
+  },
+  {
+   "a_id": "56295",
+   "a_name": "STARLINK-30083",
+   "b_id": "59332",
+   "b_name": "STARLINK-31594",
+   "tca": "2026-12-08T21:41:56.960Z",
+   "miss_km": 3.3251,
+   "rel_speed_kms": 1.3275
+  },
+  {
+   "a_id": "51947",
+   "a_name": "2022-023B",
+   "b_id": "68907",
+   "b_name": "STARLINK-37551",
+   "tca": "2026-12-09T12:26:01.284Z",
+   "miss_km": 3.3464,
+   "rel_speed_kms": 14.3043
+  },
+  {
+   "a_id": "47357",
+   "a_name": "STARLINK-2050",
+   "b_id": "60490",
+   "b_name": "FLOCK 4BE-23",
+   "tca": "2026-12-09T07:42:42.197Z",
+   "miss_km": 3.3511,
+   "rel_speed_kms": 14.491
+  },
+  {
+   "a_id": "45228",
+   "a_name": "STARLINK-1222",
+   "b_id": "101367",
+   "b_name": "STARLINK-40111",
+   "tca": "2026-12-09T00:12:46.475Z",
+   "miss_km": 3.3538,
+   "rel_speed_kms": 7.7189
+  },
+  {
+   "a_id": "52551",
+   "a_name": "STARLINK-3969",
+   "b_id": "61903",
+   "b_name": "2024-205K",
+   "tca": "2026-12-08T18:50:03.193Z",
+   "miss_km": 3.3561,
+   "rel_speed_kms": 12.4453
+  },
+  {
+   "a_id": "55317",
+   "a_name": "STARLINK-5265",
+   "b_id": "63853",
+   "b_name": "STARLINK-34032",
+   "tca": "2026-12-09T10:55:25.901Z",
+   "miss_km": 3.3606,
+   "rel_speed_kms": 6.7771
+  },
+  {
+   "a_id": "56782",
+   "a_name": "STARLINK-6352",
+   "b_id": "59604",
+   "b_name": "STARLINK-31765",
+   "tca": "2026-12-09T09:24:18.195Z",
+   "miss_km": 3.3609,
+   "rel_speed_kms": 7.0016
+  },
+  {
+   "a_id": "57849",
+   "a_name": "STARLINK-30430",
+   "b_id": "64596",
+   "b_name": "STARLINK-34510",
+   "tca": "2026-12-09T12:31:38.513Z",
+   "miss_km": 3.3718,
+   "rel_speed_kms": 4.9853
+  },
+  {
+   "a_id": "57849",
+   "a_name": "STARLINK-30430",
+   "b_id": "67879",
+   "b_name": "STARLINK-36818",
+   "tca": "2026-12-09T09:47:40.061Z",
+   "miss_km": 3.3723,
+   "rel_speed_kms": 14.7261
+  },
+  {
+   "a_id": "49451",
+   "a_name": "STARLINK-3125",
+   "b_id": "52352",
+   "b_name": "STARLINK-3838",
+   "tca": "2026-12-09T06:25:01.264Z",
+   "miss_km": 3.3785,
+   "rel_speed_kms": 1.6886
+  },
+  {
+   "a_id": "48434",
+   "a_name": "STARLINK-2692",
+   "b_id": "100422",
+   "b_name": "STARLINK-37625",
+   "tca": "2026-12-09T05:08:48.576Z",
+   "miss_km": 3.386,
+   "rel_speed_kms": 2.2128
+  },
+  {
+   "a_id": "56337",
+   "a_name": "STARLINK-5561",
+   "b_id": "101462",
+   "b_name": "KUIPER-00675",
+   "tca": "2026-12-09T06:39:21.629Z",
+   "miss_km": 3.4012,
+   "rel_speed_kms": 13.5978
+  },
+  {
+   "a_id": "57074",
+   "a_name": "STARLINK-5773",
+   "b_id": "58646",
+   "b_name": "TIANMU-1 12",
+   "tca": "2026-12-08T22:28:53.118Z",
+   "miss_km": 3.4082,
+   "rel_speed_kms": 6.9712
+  },
+  {
+   "a_id": "55402",
+   "a_name": "STARLINK-5071",
+   "b_id": "64139",
+   "b_name": "STARLINK-34212",
+   "tca": "2026-12-09T06:12:40.434Z",
+   "miss_km": 3.4241,
+   "rel_speed_kms": 11.2934
+  },
+  {
+   "a_id": "60068",
+   "a_name": "STARLINK-11170 [DTC]",
+   "b_id": "60729",
+   "b_name": "STARLINK-11146 [DTC]",
+   "tca": "2026-12-08T20:15:38.217Z",
+   "miss_km": 3.4284,
+   "rel_speed_kms": 7.5463
+  },
+  {
+   "a_id": "53178",
+   "a_name": "STARLINK-4280",
+   "b_id": "69521",
+   "b_name": "STARLINK-37586",
+   "tca": "2026-12-09T14:23:17.862Z",
+   "miss_km": 3.4827,
+   "rel_speed_kms": 11.4867
+  },
+  {
+   "a_id": "65479",
+   "a_name": "STARLINK-35096",
+   "b_id": "67555",
+   "b_name": "STARLINK-36559",
+   "tca": "2026-12-09T16:00:54.347Z",
+   "miss_km": 3.492,
+   "rel_speed_kms": 14.7096
+  },
+  {
+   "a_id": "47806",
+   "a_name": "STARLINK-2387",
+   "b_id": "65627",
+   "b_name": "STARLINK-35217",
+   "tca": "2026-12-09T12:05:38.219Z",
+   "miss_km": 3.4979,
+   "rel_speed_kms": 6.488
+  },
+  {
+   "a_id": "52566",
+   "a_name": "STARLINK-3938",
+   "b_id": "52995",
+   "b_name": "STARLINK-4296",
+   "tca": "2026-12-09T09:39:34.934Z",
+   "miss_km": 3.5127,
+   "rel_speed_kms": 4.4122
+  },
+  {
+   "a_id": "62955",
+   "a_name": "STARLINK-32880",
+   "b_id": "65434",
+   "b_name": "STARLINK-35142",
+   "tca": "2026-12-09T04:55:15.383Z",
+   "miss_km": 3.5331,
+   "rel_speed_kms": 14.4893
+  },
+  {
+   "a_id": "48104",
+   "a_name": "STARLINK-2439",
+   "b_id": "65291",
+   "b_name": "STARLINK-35002",
+   "tca": "2026-12-09T13:34:22.184Z",
+   "miss_km": 3.5387,
+   "rel_speed_kms": 10.2512
+  },
+  {
+   "a_id": "57402",
+   "a_name": "TIANMU-1 10",
+   "b_id": "64716",
+   "b_name": "STARLINK-34548",
+   "tca": "2026-12-08T22:22:52.314Z",
+   "miss_km": 3.5541,
+   "rel_speed_kms": 8.1095
+  },
+  {
+   "a_id": "53857",
+   "a_name": "STARLINK-4809",
+   "b_id": "100182",
+   "b_name": "STARLINK-38140",
+   "tca": "2026-12-09T11:42:31.469Z",
+   "miss_km": 3.5613,
+   "rel_speed_kms": 9.9312
+  },
+  {
+   "a_id": "48377",
+   "a_name": "STARLINK-2499",
+   "b_id": "59382",
+   "b_name": "STARLINK-31705",
+   "tca": "2026-12-09T04:25:34.933Z",
+   "miss_km": 3.5854,
+   "rel_speed_kms": 8.9909
+  },
+  {
+   "a_id": "48686",
+   "a_name": "STARLINK-2629",
+   "b_id": "61903",
+   "b_name": "2024-205K",
+   "tca": "2026-12-08T23:16:50.505Z",
+   "miss_km": 3.5894,
+   "rel_speed_kms": 14.7741
+  },
+  {
+   "a_id": "65253",
+   "a_name": "STARLINK-34933",
+   "b_id": "65824",
+   "b_name": "STARLINK-35281",
+   "tca": "2026-12-09T02:50:10.876Z",
+   "miss_km": 3.5956,
+   "rel_speed_kms": 13.6677
+  },
+  {
+   "a_id": "52746",
+   "a_name": "GHGSAT-C4",
+   "b_id": "69841",
+   "b_name": "STARLINK-37433",
+   "tca": "2026-12-09T03:02:54.870Z",
+   "miss_km": 3.6106,
+   "rel_speed_kms": 14.766
+  },
+  {
+   "a_id": "61230",
+   "a_name": "2024-173D",
+   "b_id": "66383",
+   "b_name": "STARLINK-35690",
+   "tca": "2026-12-08T20:06:30.381Z",
+   "miss_km": 3.6286,
+   "rel_speed_kms": 7.6935
+  },
+  {
+   "a_id": "53726",
+   "a_name": "STARLINK-4697",
+   "b_id": "69354",
+   "b_name": "STARLINK-37652",
+   "tca": "2026-12-08T23:12:26.741Z",
+   "miss_km": 3.6369,
+   "rel_speed_kms": 5.8062
+  },
+  {
+   "a_id": "54868",
+   "a_name": "STARLINK-5379",
+   "b_id": "55305",
+   "b_name": "STARLINK-5316",
+   "tca": "2026-12-09T13:59:20.203Z",
+   "miss_km": 3.6392,
+   "rel_speed_kms": 5.472
+  },
+  {
+   "a_id": "48377",
+   "a_name": "STARLINK-2499",
+   "b_id": "66383",
+   "b_name": "STARLINK-35690",
+   "tca": "2026-12-09T11:21:39.604Z",
+   "miss_km": 3.6516,
+   "rel_speed_kms": 11.2737
+  },
+  {
+   "a_id": "53693",
+   "a_name": "STARLINK-4566",
+   "b_id": "65468",
+   "b_name": "STARLINK-35033",
+   "tca": "2026-12-09T07:26:17.370Z",
+   "miss_km": 3.6689,
+   "rel_speed_kms": 14.5556
+  },
+  {
+   "a_id": "56295",
+   "a_name": "STARLINK-30083",
+   "b_id": "59332",
+   "b_name": "STARLINK-31594",
+   "tca": "2026-12-09T03:11:28.666Z",
+   "miss_km": 3.6734,
+   "rel_speed_kms": 1.326
+  },
+  {
+   "a_id": "52606",
+   "a_name": "STARLINK-3928",
+   "b_id": "57849",
+   "b_name": "STARLINK-30430",
+   "tca": "2026-12-09T14:03:30.362Z",
+   "miss_km": 3.6822,
+   "rel_speed_kms": 2.5831
+  },
+  {
+   "a_id": "65716",
+   "a_name": "GEESAT-6 04",
+   "b_id": "67382",
+   "b_name": "AETHER-11",
+   "tca": "2026-12-09T08:56:57.221Z",
+   "miss_km": 3.71,
+   "rel_speed_kms": 13.0713
+  },
+  {
+   "a_id": "47357",
+   "a_name": "STARLINK-2050",
+   "b_id": "55076",
+   "b_name": "YAM-5",
+   "tca": "2026-12-09T09:53:37.834Z",
+   "miss_km": 3.7125,
+   "rel_speed_kms": 14.7889
+  },
+  {
+   "a_id": "65479",
+   "a_name": "STARLINK-35096",
+   "b_id": "67555",
+   "b_name": "STARLINK-36559",
+   "tca": "2026-12-09T15:13:54.724Z",
+   "miss_km": 3.7184,
+   "rel_speed_kms": 14.6968
+  },
+  {
+   "a_id": "58973",
+   "a_name": "STARLINK-31365",
+   "b_id": "67654",
+   "b_name": "STARLINK-36620",
+   "tca": "2026-12-09T03:39:07.341Z",
+   "miss_km": 3.7307,
+   "rel_speed_kms": 10.7087
+  },
+  {
+   "a_id": "55670",
+   "a_name": "STARLINK-5423",
+   "b_id": "59306",
+   "b_name": "STARLINK-31480",
+   "tca": "2026-12-09T09:07:48.392Z",
+   "miss_km": 3.7417,
+   "rel_speed_kms": 7.8605
+  },
+  {
+   "a_id": "62782",
+   "a_name": "STARLINK-33585",
+   "b_id": "67981",
+   "b_name": "STARLINK-36874",
+   "tca": "2026-12-09T10:30:06.479Z",
+   "miss_km": 3.7466,
+   "rel_speed_kms": 13.7232
+  },
+  {
+   "a_id": "66025",
+   "a_name": "STARLINK-35280",
+   "b_id": "100228",
+   "b_name": "STARLINK-37375",
+   "tca": "2026-12-09T12:57:59.943Z",
+   "miss_km": 3.7643,
+   "rel_speed_kms": 13.5878
+  },
+  {
+   "a_id": "43189",
+   "a_name": "S-NET C",
+   "b_id": "66745",
+   "b_name": "AC1-002",
+   "tca": "2026-12-09T01:54:09.754Z",
+   "miss_km": 3.7847,
+   "rel_speed_kms": 14.9487
+  },
+  {
+   "a_id": "65420",
+   "a_name": "STARLINK-35138",
+   "b_id": "69567",
+   "b_name": "STARLINK-37934",
+   "tca": "2026-12-09T01:42:57.345Z",
+   "miss_km": 3.7899,
+   "rel_speed_kms": 6.4859
+  },
+  {
+   "a_id": "57860",
+   "a_name": "STARLINK-30272",
+   "b_id": "68158",
+   "b_name": "STARLINK-37069",
+   "tca": "2026-12-08T21:53:49.638Z",
+   "miss_km": 3.7907,
+   "rel_speed_kms": 10.9326
+  },
+  {
+   "a_id": "61903",
+   "a_name": "2024-205K",
+   "b_id": "64478",
+   "b_name": "STARLINK-34490",
+   "tca": "2026-12-09T07:18:04.674Z",
+   "miss_km": 3.7972,
+   "rel_speed_kms": 14.1435
+  },
+  {
+   "a_id": "58646",
+   "a_name": "TIANMU-1 12",
+   "b_id": "59895",
+   "b_name": "STARLINK-31964",
+   "tca": "2026-12-09T10:14:21.384Z",
+   "miss_km": 3.8003,
+   "rel_speed_kms": 7.0732
+  },
+  {
+   "a_id": "64619",
+   "a_name": "STARLINK-34416",
+   "b_id": "68839",
+   "b_name": "STARLINK-37475",
+   "tca": "2026-12-09T12:43:33.246Z",
+   "miss_km": 3.8108,
+   "rel_speed_kms": 13.9433
+  },
+  {
+   "a_id": "40071",
+   "a_name": "DX1",
+   "b_id": "69932",
+   "b_name": "LEMUR-2-NURAY",
+   "tca": "2026-12-08T21:21:38.179Z",
+   "miss_km": 3.8143,
+   "rel_speed_kms": 9.0954
+  },
+  {
+   "a_id": "58466",
+   "a_name": "UHETSAT",
+   "b_id": "65408",
+   "b_name": "STARLINK-35008",
+   "tca": "2026-12-08T19:48:14.263Z",
+   "miss_km": 3.8368,
+   "rel_speed_kms": 5.9724
+  },
+  {
+   "a_id": "63241",
+   "a_name": "TRANSPORTER-13 OBJECT AH",
+   "b_id": "64954",
+   "b_name": "STARLINK-34761",
+   "tca": "2026-12-08T21:32:55.589Z",
+   "miss_km": 3.8449,
+   "rel_speed_kms": 4.5183
+  },
+  {
+   "a_id": "64679",
+   "a_name": "STARLINK-34489",
+   "b_id": "65291",
+   "b_name": "STARLINK-35002",
+   "tca": "2026-12-09T04:11:05.993Z",
+   "miss_km": 3.8586,
+   "rel_speed_kms": 12.1644
+  },
+  {
+   "a_id": "54007",
+   "a_name": "STARLINK-5132",
+   "b_id": "101462",
+   "b_name": "KUIPER-00675",
+   "tca": "2026-12-09T12:56:35.391Z",
+   "miss_km": 3.8695,
+   "rel_speed_kms": 5.8886
+  },
+  {
+   "a_id": "57849",
+   "a_name": "STARLINK-30430",
+   "b_id": "64596",
+   "b_name": "STARLINK-34510",
+   "tca": "2026-12-09T11:44:43.829Z",
+   "miss_km": 3.8713,
+   "rel_speed_kms": 4.9755
+  },
+  {
+   "a_id": "56495",
+   "a_name": "STARLINK-5529",
+   "b_id": "100634",
+   "b_name": "STARLINK-38415",
+   "tca": "2026-12-08T20:46:39.604Z",
+   "miss_km": 3.8739,
+   "rel_speed_kms": 11.4728
+  },
+  {
+   "a_id": "61215",
+   "a_name": "STARLINK-32436",
+   "b_id": "65291",
+   "b_name": "STARLINK-35002",
+   "tca": "2026-12-09T07:38:06.040Z",
+   "miss_km": 3.8823,
+   "rel_speed_kms": 11.2283
+  },
+  {
+   "a_id": "59757",
+   "a_name": "STARLINK-11114 [DTC]",
+   "b_id": "60910",
+   "b_name": "STARLINK-11250 [DTC]",
+   "tca": "2026-12-09T06:06:17.487Z",
+   "miss_km": 3.9213,
+   "rel_speed_kms": 7.5061
+  },
+  {
+   "a_id": "54868",
+   "a_name": "STARLINK-5379",
+   "b_id": "55305",
+   "b_name": "STARLINK-5316",
+   "tca": "2026-12-09T15:33:32.397Z",
+   "miss_km": 3.9216,
+   "rel_speed_kms": 5.487
+  },
+  {
+   "a_id": "55477",
+   "a_name": "STARLINK-5685",
+   "b_id": "67360",
+   "b_name": "STARLINK-36469",
+   "tca": "2026-12-09T18:06:30.202Z",
+   "miss_km": 3.9495,
+   "rel_speed_kms": 7.5991
+  },
+  {
+   "a_id": "52551",
+   "a_name": "STARLINK-3969",
+   "b_id": "64668",
+   "b_name": "STARLINK-34395",
+   "tca": "2026-12-09T03:22:18.692Z",
+   "miss_km": 3.9624,
+   "rel_speed_kms": 2.5218
+  },
+  {
+   "a_id": "55305",
+   "a_name": "STARLINK-5316",
+   "b_id": "62184",
+   "b_name": "STARLINK-32581",
+   "tca": "2026-12-09T03:21:04.970Z",
+   "miss_km": 3.9668,
+   "rel_speed_kms": 12.4343
+  },
+  {
+   "a_id": "52566",
+   "a_name": "STARLINK-3938",
+   "b_id": "52995",
+   "b_name": "STARLINK-4296",
+   "tca": "2026-12-09T10:26:27.813Z",
+   "miss_km": 3.9702,
+   "rel_speed_kms": 4.4209
+  },
+  {
+   "a_id": "55402",
+   "a_name": "STARLINK-5071",
+   "b_id": "59154",
+   "b_name": "STARLINK-31270",
+   "tca": "2026-12-09T08:36:13.593Z",
+   "miss_km": 3.9826,
+   "rel_speed_kms": 9.575
+  },
+  {
+   "a_id": "60100",
+   "a_name": "STARLINK-31996",
+   "b_id": "62759",
+   "b_name": "STARLINK-33589",
+   "tca": "2026-12-09T08:57:31.233Z",
+   "miss_km": 4.0113,
+   "rel_speed_kms": 7.1526
+  },
+  {
+   "a_id": "57402",
+   "a_name": "TIANMU-1 10",
+   "b_id": "69680",
+   "b_name": "STARLINK-37994",
+   "tca": "2026-12-08T22:20:55.780Z",
+   "miss_km": 4.0129,
+   "rel_speed_kms": 14.8515
+  },
+  {
+   "a_id": "58466",
+   "a_name": "UHETSAT",
+   "b_id": "66261",
+   "b_name": "STARLINK-35536",
+   "tca": "2026-12-09T02:37:37.397Z",
+   "miss_km": 4.0252,
+   "rel_speed_kms": 7.2256
+  },
+  {
+   "a_id": "52469",
+   "a_name": "STARLINK-3828",
+   "b_id": "66063",
+   "b_name": "STARLINK-35562",
+   "tca": "2026-12-09T04:42:41.045Z",
+   "miss_km": 4.046,
+   "rel_speed_kms": 12.136
+  },
+  {
+   "a_id": "53178",
+   "a_name": "STARLINK-4280",
+   "b_id": "68751",
+   "b_name": "STARLINK-37277",
+   "tca": "2026-12-08T22:48:19.783Z",
+   "miss_km": 4.049,
+   "rel_speed_kms": 14.4359
+  },
+  {
+   "a_id": "54083",
+   "a_name": "STARLINK-5178",
+   "b_id": "60055",
+   "b_name": "STARLINK-31788",
+   "tca": "2026-12-09T01:23:57.397Z",
+   "miss_km": 4.0526,
+   "rel_speed_kms": 7.3783
+  },
+  {
+   "a_id": "53857",
+   "a_name": "STARLINK-4809",
+   "b_id": "69716",
+   "b_name": "STARLINK-38060",
+   "tca": "2026-12-09T14:08:46.270Z",
+   "miss_km": 4.0842,
+   "rel_speed_kms": 11.3778
+  },
+  {
+   "a_id": "42837",
+   "a_name": "LEMUR-2-GREENBERG",
+   "b_id": "53547",
+   "b_name": "STARLINK-4474",
+   "tca": "2026-12-08T21:48:55.668Z",
+   "miss_km": 4.0952,
+   "rel_speed_kms": 10.3676
+  },
+  {
+   "a_id": "56361",
+   "a_name": "STARLINK-5550",
+   "b_id": "62660",
+   "b_name": "FLOCK 4G-6",
+   "tca": "2026-12-08T20:50:47.149Z",
+   "miss_km": 4.1132,
+   "rel_speed_kms": 10.5333
+  },
+  {
+   "a_id": "65479",
+   "a_name": "STARLINK-35096",
+   "b_id": "100254",
+   "b_name": "STARLINK-38252",
+   "tca": "2026-12-09T03:23:13.276Z",
+   "miss_km": 4.1244,
+   "rel_speed_kms": 7.0356
+  },
+  {
+   "a_id": "48686",
+   "a_name": "STARLINK-2629",
+   "b_id": "58162",
+   "b_name": "STARLINK-30816",
+   "tca": "2026-12-09T13:11:58.779Z",
+   "miss_km": 4.1317,
+   "rel_speed_kms": 11.6234
+  },
+  {
+   "a_id": "56495",
+   "a_name": "STARLINK-5529",
+   "b_id": "56826",
+   "b_name": "STARLINK-30114",
+   "tca": "2026-12-09T09:57:51.622Z",
+   "miss_km": 4.1538,
+   "rel_speed_kms": 11.7716
+  },
+  {
+   "a_id": "60100",
+   "a_name": "STARLINK-31996",
+   "b_id": "69226",
+   "b_name": "STARLINK-37736",
+   "tca": "2026-12-09T08:31:33.569Z",
+   "miss_km": 4.1561,
+   "rel_speed_kms": 14.603
+  },
+  {
+   "a_id": "60135",
+   "a_name": "STARLINK-32043",
+   "b_id": "65652",
+   "b_name": "STARLINK-35328",
+   "tca": "2026-12-09T11:21:59.955Z",
+   "miss_km": 4.1653,
+   "rel_speed_kms": 11.5877
+  },
+  {
+   "a_id": "58663",
+   "a_name": "TIANMU-1 22",
+   "b_id": "62315",
+   "b_name": "STARLINK-32627",
+   "tca": "2026-12-09T08:53:46.466Z",
+   "miss_km": 4.1855,
+   "rel_speed_kms": 12.4422
+  },
+  {
+   "a_id": "53285",
+   "a_name": "STARLINK-4173",
+   "b_id": "69226",
+   "b_name": "STARLINK-37736",
+   "tca": "2026-12-08T19:51:36.489Z",
+   "miss_km": 4.1916,
+   "rel_speed_kms": 5.7602
+  },
+  {
+   "a_id": "53574",
+   "a_name": "STARLINK-4559",
+   "b_id": "69354",
+   "b_name": "STARLINK-37652",
+   "tca": "2026-12-08T23:26:32.107Z",
+   "miss_km": 4.1989,
+   "rel_speed_kms": 9.4744
+  },
+  {
+   "a_id": "55670",
+   "a_name": "STARLINK-5423",
+   "b_id": "59306",
+   "b_name": "STARLINK-31480",
+   "tca": "2026-12-09T06:46:31.299Z",
+   "miss_km": 4.2204,
+   "rel_speed_kms": 7.8295
+  },
+  {
+   "a_id": "57782",
+   "a_name": "STARLINK-30376",
+   "b_id": "67266",
+   "b_name": "SITRO-AIS-65",
+   "tca": "2026-12-09T15:02:24.875Z",
+   "miss_km": 4.2641,
+   "rel_speed_kms": 7.4981
+  },
+  {
+   "a_id": "65674",
+   "a_name": "STARLINK-35254",
+   "b_id": "100036",
+   "b_name": "STARLINK-37560",
+   "tca": "2026-12-09T01:03:02.369Z",
+   "miss_km": 4.27,
+   "rel_speed_kms": 7.103
+  },
+  {
+   "a_id": "62606",
+   "a_name": "STARLINK-32783",
+   "b_id": "101484",
+   "b_name": "KUIPER-00712",
+   "tca": "2026-12-09T01:22:14.655Z",
+   "miss_km": 4.2714,
+   "rel_speed_kms": 5.7478
+  },
+  {
+   "a_id": "56361",
+   "a_name": "STARLINK-5550",
+   "b_id": "62660",
+   "b_name": "FLOCK 4G-6",
+   "tca": "2026-12-08T20:03:47.842Z",
+   "miss_km": 4.2742,
+   "rel_speed_kms": 10.5044
+  },
+  {
+   "a_id": "53726",
+   "a_name": "STARLINK-4697",
+   "b_id": "69354",
+   "b_name": "STARLINK-37652",
+   "tca": "2026-12-08T22:25:33.928Z",
+   "miss_km": 4.275,
+   "rel_speed_kms": 5.7955
+  },
+  {
+   "a_id": "65663",
+   "a_name": "STARLINK-35190",
+   "b_id": "68717",
+   "b_name": "STARLINK-36685",
+   "tca": "2026-12-09T17:07:52.341Z",
+   "miss_km": 4.2773,
+   "rel_speed_kms": 14.6967
+  },
+  {
+   "a_id": "63712",
+   "a_name": "STARLINK-33783",
+   "b_id": "64805",
+   "b_name": "STARLINK-34624",
+   "tca": "2026-12-09T17:48:07.769Z",
+   "miss_km": 4.2826,
+   "rel_speed_kms": 12.4406
+  },
+  {
+   "a_id": "56782",
+   "a_name": "STARLINK-6352",
+   "b_id": "63653",
+   "b_name": "STARLINK-33866",
+   "tca": "2026-12-09T17:14:54.804Z",
+   "miss_km": 4.2891,
+   "rel_speed_kms": 9.2774
+  },
+  {
+   "a_id": "62304",
+   "a_name": "STARLINK-32597",
+   "b_id": "68217",
+   "b_name": "STARLINK-37011",
+   "tca": "2026-12-08T21:57:52.615Z",
+   "miss_km": 4.2927,
+   "rel_speed_kms": 13.4273
+  },
+  {
+   "a_id": "62624",
+   "a_name": "FLOCK 4G-7",
+   "b_id": "63864",
+   "b_name": "STARLINK-33863",
+   "tca": "2026-12-09T12:51:29.168Z",
+   "miss_km": 4.2962,
+   "rel_speed_kms": 15.144
+  },
+  {
+   "a_id": "58028",
+   "a_name": "STARLINK-30514",
+   "b_id": "62759",
+   "b_name": "STARLINK-33589",
+   "tca": "2026-12-08T20:31:42.867Z",
+   "miss_km": 4.3125,
+   "rel_speed_kms": 10.2322
+  },
+  {
+   "a_id": "53153",
+   "a_name": "STARLINK-4098",
+   "b_id": "65241",
+   "b_name": "STARLINK-34969",
+   "tca": "2026-12-09T10:47:24.465Z",
+   "miss_km": 4.3172,
+   "rel_speed_kms": 6.8343
+  },
+  {
+   "a_id": "53562",
+   "a_name": "STARLINK-4565",
+   "b_id": "67665",
+   "b_name": "STARLINK-36399",
+   "tca": "2026-12-09T10:47:13.236Z",
+   "miss_km": 4.3259,
+   "rel_speed_kms": 14.1554
+  },
+  {
+   "a_id": "62382",
+   "a_name": "HAWK-11A",
+   "b_id": "67901",
+   "b_name": "STARLINK-36336",
+   "tca": "2026-12-09T07:55:05.721Z",
+   "miss_km": 4.3276,
+   "rel_speed_kms": 13.5065
+  },
+  {
+   "a_id": "53178",
+   "a_name": "STARLINK-4280",
+   "b_id": "69521",
+   "b_name": "STARLINK-37586",
+   "tca": "2026-12-09T12:02:33.976Z",
+   "miss_km": 4.3363,
+   "rel_speed_kms": 11.4986
+  },
+  {
+   "a_id": "68084",
+   "a_name": "STARLINK-37037",
+   "b_id": "100217",
+   "b_name": "STARLINK-38226",
+   "tca": "2026-12-09T05:07:06.041Z",
+   "miss_km": 4.3376,
+   "rel_speed_kms": 8.5721
+  },
+  {
+   "a_id": "53562",
+   "a_name": "STARLINK-4565",
+   "b_id": "67665",
+   "b_name": "STARLINK-36399",
+   "tca": "2026-12-09T17:02:49.047Z",
+   "miss_km": 4.3384,
+   "rel_speed_kms": 14.2042
+  },
+  {
+   "a_id": "63241",
+   "a_name": "TRANSPORTER-13 OBJECT AH",
+   "b_id": "67721",
+   "b_name": "STARLINK-36772",
+   "tca": "2026-12-09T06:48:05.735Z",
+   "miss_km": 4.34,
+   "rel_speed_kms": 14.8537
+  },
+  {
+   "a_id": "63085",
+   "a_name": "STARLINK-32505",
+   "b_id": "63900",
+   "b_name": "STARLINK-34118",
+   "tca": "2026-12-09T13:55:53.302Z",
+   "miss_km": 4.347,
+   "rel_speed_kms": 6.6656
+  },
+  {
+   "a_id": "52153",
+   "a_name": "TIANPING 2A",
+   "b_id": "62904",
+   "b_name": "COSMOS 2583",
+   "tca": "2026-12-08T23:22:35.869Z",
+   "miss_km": 4.349,
+   "rel_speed_kms": 13.1063
+  },
+  {
+   "a_id": "63712",
+   "a_name": "STARLINK-33783",
+   "b_id": "65663",
+   "b_name": "STARLINK-35190",
+   "tca": "2026-12-09T08:36:18.395Z",
+   "miss_km": 4.3517,
+   "rel_speed_kms": 5.7314
+  },
+  {
+   "a_id": "53562",
+   "a_name": "STARLINK-4565",
+   "b_id": "67665",
+   "b_name": "STARLINK-36399",
+   "tca": "2026-12-09T09:13:19.254Z",
+   "miss_km": 4.3518,
+   "rel_speed_kms": 14.143
+  },
+  {
+   "a_id": "65468",
+   "a_name": "STARLINK-35033",
+   "b_id": "100393",
+   "b_name": "STARLINK-38291",
+   "tca": "2026-12-09T10:27:35.053Z",
+   "miss_km": 4.3573,
+   "rel_speed_kms": 13.9113
+  },
+  {
+   "a_id": "56349",
+   "a_name": "STARLINK-5887",
+   "b_id": "61714",
+   "b_name": "STARLINK-32440",
+   "tca": "2026-12-09T07:40:18.422Z",
+   "miss_km": 4.36,
+   "rel_speed_kms": 10.1126
+  },
+  {
+   "a_id": "56732",
+   "a_name": "2023-069B",
+   "b_id": "100240",
+   "b_name": "SPACEMOBILE-013",
+   "tca": "2026-12-09T03:13:39.929Z",
+   "miss_km": 4.3667,
+   "rel_speed_kms": 3.924
+  },
+  {
+   "a_id": "67544",
+   "a_name": "STARLINK-36565",
+   "b_id": "68975",
+   "b_name": "STARLINK-36667",
+   "tca": "2026-12-09T14:00:25.817Z",
+   "miss_km": 4.3722,
+   "rel_speed_kms": 14.6692
+  },
+  {
+   "a_id": "32790",
+   "a_name": "CANX-2",
+   "b_id": "65055",
+   "b_name": "PRSC-S1",
+   "tca": "2026-12-09T02:36:19.207Z",
+   "miss_km": 4.3748,
+   "rel_speed_kms": 9.1828
+  },
+  {
+   "a_id": "62782",
+   "a_name": "STARLINK-33585",
+   "b_id": "67981",
+   "b_name": "STARLINK-36874",
+   "tca": "2026-12-09T11:17:06.730Z",
+   "miss_km": 4.3763,
+   "rel_speed_kms": 13.6915
+  },
+  {
+   "a_id": "58663",
+   "a_name": "TIANMU-1 22",
+   "b_id": "61068",
+   "b_name": "STARLINK-32385",
+   "tca": "2026-12-09T06:09:25.083Z",
+   "miss_km": 4.3764,
+   "rel_speed_kms": 14.4256
+  },
+  {
+   "a_id": "62234",
+   "a_name": "STARLINK-32652",
+   "b_id": "64954",
+   "b_name": "STARLINK-34761",
+   "tca": "2026-12-09T07:21:40.616Z",
+   "miss_km": 4.3906,
+   "rel_speed_kms": 14.7581
+  },
+  {
+   "a_id": "53178",
+   "a_name": "STARLINK-4280",
+   "b_id": "65927",
+   "b_name": "STARLINK-35494",
+   "tca": "2026-12-09T05:13:00.375Z",
+   "miss_km": 4.3935,
+   "rel_speed_kms": 3.4067
+  },
+  {
+   "a_id": "53562",
+   "a_name": "STARLINK-4565",
+   "b_id": "67665",
+   "b_name": "STARLINK-36399",
+   "tca": "2026-12-09T12:21:07.207Z",
+   "miss_km": 4.4026,
+   "rel_speed_kms": 14.1678
+  }
+ ],
+ "closest_track": {
+  "t_s": [
+   -60.0,
+   -58.0,
+   -56.0,
+   -54.0,
+   -52.0,
+   -50.0,
+   -48.0,
+   -46.0,
+   -44.0,
+   -42.0,
+   -40.0,
+   -38.0,
+   -36.0,
+   -34.0,
+   -32.0,
+   -30.0,
+   -28.0,
+   -26.0,
+   -24.0,
+   -22.0,
+   -20.0,
+   -18.0,
+   -16.0,
+   -14.0,
+   -12.0,
+   -10.0,
+   -8.0,
+   -6.0,
+   -4.0,
+   -2.0,
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0,
+   10.0,
+   12.0,
+   14.0,
+   16.0,
+   18.0,
+   20.0,
+   22.0,
+   24.0,
+   26.0,
+   28.0,
+   30.0,
+   32.0,
+   34.0,
+   36.0,
+   38.0,
+   40.0,
+   42.0,
+   44.0,
+   46.0,
+   48.0,
+   50.0,
+   52.0,
+   54.0,
+   56.0,
+   58.0,
+   60.0
+  ],
+  "rel_km": [
+   [
+    -53.6192,
+    6.9146,
+    -58.4171
+   ],
+   [
+    -51.8353,
+    6.6649,
+    -56.4743
+   ],
+   [
+    -50.0512,
+    6.4152,
+    -54.5312
+   ],
+   [
+    -48.2668,
+    6.1655,
+    -52.5878
+   ],
+   [
+    -46.4822,
+    5.9158,
+    -50.6442
+   ],
+   [
+    -44.6973,
+    5.666,
+    -48.7003
+   ],
+   [
+    -42.9122,
+    5.4162,
+    -46.7562
+   ],
+   [
+    -41.1269,
+    5.1663,
+    -44.8119
+   ],
+   [
+    -39.3414,
+    4.9165,
+    -42.8673
+   ],
+   [
+    -37.5557,
+    4.6666,
+    -40.9225
+   ],
+   [
+    -35.7698,
+    4.4166,
+    -38.9776
+   ],
+   [
+    -33.9838,
+    4.1667,
+    -37.0324
+   ],
+   [
+    -32.1976,
+    3.9168,
+    -35.087
+   ],
+   [
+    -30.4112,
+    3.6668,
+    -33.1415
+   ],
+   [
+    -28.6246,
+    3.4168,
+    -31.1958
+   ],
+   [
+    -26.8379,
+    3.1668,
+    -29.25
+   ],
+   [
+    -25.0511,
+    2.9167,
+    -27.304
+   ],
+   [
+    -23.2642,
+    2.6667,
+    -25.3579
+   ],
+   [
+    -21.4771,
+    2.4167,
+    -23.4117
+   ],
+   [
+    -19.6899,
+    2.1666,
+    -21.4653
+   ],
+   [
+    -17.9027,
+    1.9165,
+    -19.5189
+   ],
+   [
+    -16.1153,
+    1.6664,
+    -17.5723
+   ],
+   [
+    -14.3279,
+    1.4163,
+    -15.6257
+   ],
+   [
+    -12.5404,
+    1.1662,
+    -13.679
+   ],
+   [
+    -10.7528,
+    0.9161,
+    -11.7322
+   ],
+   [
+    -8.9652,
+    0.666,
+    -9.7853
+   ],
+   [
+    -7.1775,
+    0.4159,
+    -7.8385
+   ],
+   [
+    -5.3898,
+    0.1658,
+    -5.8915
+   ],
+   [
+    -3.6021,
+    -0.0844,
+    -3.9446
+   ],
+   [
+    -1.8143,
+    -0.3345,
+    -1.9976
+   ],
+   [
+    -0.0265,
+    -0.5846,
+    -0.0506
+   ],
+   [
+    1.7612,
+    -0.8347,
+    1.8963
+   ],
+   [
+    3.549,
+    -1.0848,
+    3.8433
+   ],
+   [
+    5.3367,
+    -1.3349,
+    5.7903
+   ],
+   [
+    7.1244,
+    -1.585,
+    7.7372
+   ],
+   [
+    8.9121,
+    -1.8351,
+    9.6841
+   ],
+   [
+    10.6997,
+    -2.0852,
+    11.6309
+   ],
+   [
+    12.4873,
+    -2.3353,
+    13.5777
+   ],
+   [
+    14.2749,
+    -2.5854,
+    15.5244
+   ],
+   [
+    16.0623,
+    -2.8354,
+    17.471
+   ],
+   [
+    17.8497,
+    -3.0854,
+    19.4176
+   ],
+   [
+    19.637,
+    -3.3355,
+    21.364
+   ],
+   [
+    21.4242,
+    -3.5855,
+    23.3103
+   ],
+   [
+    23.2112,
+    -3.8354,
+    25.2566
+   ],
+   [
+    24.9982,
+    -4.0854,
+    27.2027
+   ],
+   [
+    26.7851,
+    -4.3354,
+    29.1486
+   ],
+   [
+    28.5718,
+    -4.5853,
+    31.0945
+   ],
+   [
+    30.3583,
+    -4.8352,
+    33.0401
+   ],
+   [
+    32.1448,
+    -5.0851,
+    34.9856
+   ],
+   [
+    33.931,
+    -5.3349,
+    36.931
+   ],
+   [
+    35.7171,
+    -5.5847,
+    38.8761
+   ],
+   [
+    37.5031,
+    -5.8345,
+    40.821
+   ],
+   [
+    39.2888,
+    -6.0843,
+    42.7658
+   ],
+   [
+    41.0743,
+    -6.3341,
+    44.7103
+   ],
+   [
+    42.8597,
+    -6.5838,
+    46.6547
+   ],
+   [
+    44.6448,
+    -6.8334,
+    48.5987
+   ],
+   [
+    46.4297,
+    -7.0831,
+    50.5426
+   ],
+   [
+    48.2144,
+    -7.3327,
+    52.4862
+   ],
+   [
+    49.9988,
+    -7.5823,
+    54.4295
+   ],
+   [
+    51.783,
+    -7.8318,
+    56.3726
+   ],
+   [
+    53.567,
+    -8.0813,
+    58.3154
+   ]
+  ],
+  "frame": "TEME, b minus a, t relative to TCA"
+ },
+ "elapsed_s": 6.08,
+ "disclaimer": "Educational screen of SGP4-propagated public elements. Element errors are typically kilometres, no covariance is available and no collision probability is computed. A listed approach is not a collision warning and absence is not clearance."
+}

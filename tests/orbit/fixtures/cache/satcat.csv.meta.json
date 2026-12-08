@@ -1,0 +1,6 @@
+{
+ "url": "https://celestrak.org/pub/satcat.csv",
+ "retrieved_utc": "2026-12-08T22:50:47Z",
+ "bytes": 2419,
+ "note": "EXCERPT of real CelesTrak download for offline tests"
+}

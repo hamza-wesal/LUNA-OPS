@@ -1,0 +1,273 @@
+{
+ "query": {
+  "alt_km": 200.0,
+  "inc_deg": 28.5,
+  "raan_deg": 0.0,
+  "ecc": 0.0
+ },
+ "band_km": [
+  175.0,
+  225.0
+ ],
+ "neighbours_count": 87,
+ "density_percentile": 36.8,
+ "nearby": [
+  {
+   "id": "101513",
+   "name": "CZ-2F R/B",
+   "type": "ROCKET BODY",
+   "perigee_km": 169.5,
+   "apogee_km": 238.4,
+   "inc_deg": 41.46
+  },
+  {
+   "id": "62607",
+   "name": "STARLINK-32784",
+   "type": "PAYLOAD",
+   "perigee_km": 196.1,
+   "apogee_km": 213.3,
+   "inc_deg": 42.96
+  },
+  {
+   "id": "57470",
+   "name": "STARLINK-30186",
+   "type": "PAYLOAD",
+   "perigee_km": 201.2,
+   "apogee_km": 215.4,
+   "inc_deg": 42.98
+  },
+  {
+   "id": "48556",
+   "name": "STARLINK-2151",
+   "type": "PAYLOAD",
+   "perigee_km": 195.7,
+   "apogee_km": 198.5,
+   "inc_deg": 53.15
+  },
+  {
+   "id": "48597",
+   "name": "STARLINK-2255",
+   "type": "PAYLOAD",
+   "perigee_km": 193.0,
+   "apogee_km": 193.9,
+   "inc_deg": 53.15
+  },
+  {
+   "id": "48593",
+   "name": "STARLINK-2250",
+   "type": "PAYLOAD",
+   "perigee_km": 192.5,
+   "apogee_km": 193.9,
+   "inc_deg": 53.15
+  },
+  {
+   "id": "67685",
+   "name": "GXIBA-1",
+   "type": "PAYLOAD",
+   "perigee_km": 220.9,
+   "apogee_km": 229.9,
+   "inc_deg": 51.6
+  },
+  {
+   "id": "47778",
+   "name": "STARLINK-2211",
+   "type": "PAYLOAD",
+   "perigee_km": 180.1,
+   "apogee_km": 182.1,
+   "inc_deg": 53.13
+  },
+  {
+   "id": "44961",
+   "name": "STARLINK-1080",
+   "type": "PAYLOAD",
+   "perigee_km": 177.8,
+   "apogee_km": 179.8,
+   "inc_deg": 53.02
+  },
+  {
+   "id": "45375",
+   "name": "STARLINK-1302",
+   "type": "PAYLOAD",
+   "perigee_km": 217.6,
+   "apogee_km": 225.9,
+   "inc_deg": 53.02
+  },
+  {
+   "id": "101258",
+   "name": "ELECTRON R/B",
+   "type": "ROCKET BODY",
+   "perigee_km": 212.9,
+   "apogee_km": 401.6,
+   "inc_deg": 42.03
+  },
+  {
+   "id": "28738",
+   "name": "CZ-2D R/B",
+   "type": "ROCKET BODY",
+   "perigee_km": 215.2,
+   "apogee_km": 216.8,
+   "inc_deg": 97.31
+  },
+  {
+   "id": "61774",
+   "name": "SITRO-AIS 46",
+   "type": "PAYLOAD",
+   "perigee_km": 220.8,
+   "apogee_km": 226.2,
+   "inc_deg": 97.23
+  },
+  {
+   "id": "101554",
+   "name": "LIJIAN-1 R/B",
+   "type": "ROCKET BODY",
+   "perigee_km": 203.5,
+   "apogee_km": 1080.8,
+   "inc_deg": 99.84
+  },
+  {
+   "id": "22913",
+   "name": "ARIANE 44LP+ R/B",
+   "type": "ROCKET BODY",
+   "perigee_km": 214.3,
+   "apogee_km": 1687.7,
+   "inc_deg": 6.73
+  },
+  {
+   "id": "25968",
+   "name": "ATLAS 2A CENTAUR R/B",
+   "type": "ROCKET BODY",
+   "perigee_km": 171.0,
+   "apogee_km": 2261.9,
+   "inc_deg": 26.74
+  },
+  {
+   "id": "25054",
+   "name": "SL-12 R/B(AUX MOTOR)",
+   "type": "ROCKET BODY",
+   "perigee_km": 194.4,
+   "apogee_km": 3364.1,
+   "inc_deg": 46.56
+  },
+  {
+   "id": "43229",
+   "name": "PODSAT",
+   "type": "PAYLOAD",
+   "perigee_km": 193.0,
+   "apogee_km": 6842.0,
+   "inc_deg": 26.82
+  },
+  {
+   "id": "37607",
+   "name": "ARIANE 5 R/B",
+   "type": "ROCKET BODY",
+   "perigee_km": 120.0,
+   "apogee_km": 7777.6,
+   "inc_deg": 2.42
+  },
+  {
+   "id": "56565",
+   "name": "CZ-3B R/B",
+   "type": "ROCKET BODY",
+   "perigee_km": 138.2,
+   "apogee_km": 8629.5,
+   "inc_deg": 28.13
+  },
+  {
+   "id": "43563",
+   "name": "FALCON 9 R/B",
+   "type": "ROCKET BODY",
+   "perigee_km": 189.5,
+   "apogee_km": 8716.9,
+   "inc_deg": 26.99
+  },
+  {
+   "id": "20559",
+   "name": "CZ-3 R/B",
+   "type": "ROCKET BODY",
+   "perigee_km": 216.2,
+   "apogee_km": 8792.6,
+   "inc_deg": 30.78
+  },
+  {
+   "id": "20316",
+   "name": "ARIANE 44L R/B",
+   "type": "ROCKET BODY",
+   "perigee_km": 161.8,
+   "apogee_km": 9455.4,
+   "inc_deg": 7.22
+  },
+  {
+   "id": "44205",
+   "name": "CZ-3B R/B",
+   "type": "ROCKET BODY",
+   "perigee_km": 150.3,
+   "apogee_km": 9780.7,
+   "inc_deg": 28.19
+  },
+  {
+   "id": "44077",
+   "name": "CZ-3B R/B",
+   "type": "ROCKET BODY",
+   "perigee_km": 144.6,
+   "apogee_km": 9894.3,
+   "inc_deg": 26.8
+  }
+ ],
+ "shell_profile": [
+  {
+   "alt_lo": 100.0,
+   "alt_hi": 150.0,
+   "count": 0,
+   "density_per_1e9_km3": 0.0
+  },
+  {
+   "alt_lo": 150.0,
+   "alt_hi": 200.0,
+   "count": 5,
+   "density_per_1e9_km3": 0.1853
+  },
+  {
+   "alt_lo": 200.0,
+   "alt_hi": 250.0,
+   "count": 22,
+   "density_per_1e9_km3": 0.803
+  },
+  {
+   "alt_lo": 250.0,
+   "alt_hi": 300.0,
+   "count": 75,
+   "density_per_1e9_km3": 2.6967
+  },
+  {
+   "alt_lo": 300.0,
+   "alt_hi": 350.0,
+   "count": 267,
+   "density_per_1e9_km3": 9.4574
+  },
+  {
+   "alt_lo": 350.0,
+   "alt_hi": 400.0,
+   "count": 1174,
+   "density_per_1e9_km3": 40.9709
+  },
+  {
+   "alt_lo": 400.0,
+   "alt_hi": 450.0,
+   "count": 812,
+   "density_per_1e9_km3": 27.9226
+  },
+  {
+   "alt_lo": 450.0,
+   "alt_hi": 500.0,
+   "count": 9932,
+   "density_per_1e9_km3": 336.5705
+  }
+ ],
+ "caveats": [
+  "Neighbours are objects whose perigee-apogee range overlaps the band; this is not a conjunction prediction.",
+  "Only the downloaded CelesTrak groups are counted; most tracked debris and all untracked debris are absent.",
+  "Density percentile ranks this 50 km shell (by mean altitude) among shells from 100 to 2000 km.",
+  "RAAN is recorded but not used: plane orientation drifts and differs per object.",
+  "Atmospheric drag lifetime of a low parking orbit is not modelled."
+ ]
+}

@@ -1,0 +1,4 @@
+stages,achieved,perigee_km,apogee_km,ideal_dv_ms,gravity_loss_ms,drag_loss_ms,steering_loss_ms,remaining_dv_ms,remaining_prop_kg
+1,False,-1034.029,74.062,8553.27,371.63,560.37,496.13,0.0,0.0
+2,True,193.812,206.186,11873.88,859.06,20.49,608.46,3004.84,16122.2
+3,True,194.477,205.517,13252.71,891.38,19.48,613.66,4343.11,17657.8

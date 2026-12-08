@@ -1,0 +1,11 @@
+scenario,mask_deg,grid_mean_pct,grid_worst_pct,site_availability_pct,longest_gap_h,gaps,handovers_per_day,site_mean_visible
+config default,10,100.0,100.0,100.0,0.0,0,6.29,2.29
+frozen-inclination variant,10,99.83,95.68,100.0,0.0,0,6.29,2.18
+"frozen, 1 plane, 120 deg phasing",10,100.0,100.0,100.0,0.0,0,6.14,2.17
+single relay,10,74.23,71.28,75.992,2.83,15,0.0,0.76
+3 x 1000 km circular polar,10,64.44,54.32,68.75,0.42,142,0.0,0.69
+config default,30,100.0,100.0,100.0,0.0,0,6.29,2.0
+frozen-inclination variant,30,83.78,31.45,100.0,0.0,0,6.29,1.65
+"frozen, 1 plane, 120 deg phasing",30,77.18,0.0,100.0,0.0,0,6.14,1.63
+single relay,30,62.6,57.94,66.369,3.92,15,0.0,0.66
+3 x 1000 km circular polar,30,34.81,8.38,44.345,0.67,142,0.0,0.44

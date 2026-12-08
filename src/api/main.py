@@ -1,0 +1,311 @@
+"""LUNA-OPS local API. Thin wrappers over the domain services (docs/interfaces.md).
+
+Binds to localhost only; services are imported lazily so one failing subsystem
+does not take down the rest of the dashboard.
+"""
+from __future__ import annotations
+
+import importlib
+import json
+import logging
+import threading
+from functools import lru_cache
+from typing import Any
+
+from fastapi import Body, FastAPI, HTTPException, Query
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+
+from common.paths import CONFIGS, OUTPUTS, PROJECT_ROOT
+
+log = logging.getLogger("luna-ops")
+app = FastAPI(title="LUNA-OPS", version="1.0.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+app.add_middleware(GZipMiddleware, minimum_size=2000, compresslevel=5)
+
+_heavy_lock = threading.Lock()  # one heavy computation at a time (4 GB laptop)
+
+
+def svc(name: str):
+    try:
+        return importlib.import_module(name)
+    except Exception as exc:  # surfaced to the UI instead of crashing the app
+        log.exception("import %s failed", name)
+        raise HTTPException(503, f"subsystem '{name}' unavailable: {exc}") from exc
+
+
+def run(fn, *args, **kwargs) -> Any:
+    try:
+        return fn(*args, **kwargs)
+    except HTTPException:
+        raise
+    except KeyError as exc:
+        raise HTTPException(404, f"not found: {exc}") from exc
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(400, str(exc)) from exc
+    except Exception as exc:
+        log.exception("%s failed", getattr(fn, "__name__", fn))
+        raise HTTPException(500, f"{type(exc).__name__}: {exc}") from exc
+
+
+def scenario() -> dict:
+    return json.loads((CONFIGS / "mission.json").read_text())
+
+
+@app.get("/api/config")
+def config():
+    return scenario()
+
+
+# ---------------------------------------------------------------- Earth orbit
+@app.get("/api/orbit/status")
+def orbit_status():
+    return run(svc("orbit.service").catalog_status)
+
+
+@app.post("/api/orbit/refresh")
+def orbit_refresh():
+    with _heavy_lock:
+        return run(svc("orbit.service").refresh, force=True)
+
+
+@app.get("/api/orbit/objects")
+def orbit_objects():
+    return run(svc("orbit.service").objects_table)
+
+
+@app.get("/api/orbit/positions")
+def orbit_positions(t: str | None = None):
+    return run(svc("orbit.service").positions, t)
+
+
+@app.get("/api/orbit/object/{cat_id}")
+def orbit_object(cat_id: str, t: str | None = None):
+    return run(svc("orbit.service").object_detail, cat_id, t)
+
+
+@app.get("/api/orbit/track/{cat_id}")
+def orbit_track(cat_id: str, t: str | None = None,
+                minutes: float | None = Query(None, gt=0, le=2880),
+                step_s: float = Query(30, ge=5, le=600)):
+    return run(svc("orbit.service").ground_track, cat_id, t, minutes, step_s)
+
+
+def _station(lat: float, lon: float, alt_m: float) -> dict:
+    return {"lat": lat, "lon": lon, "alt_m": alt_m}
+
+
+@app.get("/api/orbit/passes/{cat_id}")
+def orbit_passes(cat_id: str, lat: float = Query(..., ge=-90, le=90), lon: float = Query(..., ge=-180, le=180),
+                 alt_m: float = 0, t: str | None = None, hours: float = Query(24, gt=0, le=72),
+                 mask: float = Query(10, ge=0, le=80)):
+    return run(svc("orbit.service").passes, cat_id, _station(lat, lon, alt_m), t, hours, mask)
+
+
+@app.get("/api/orbit/profile/{cat_id}")
+def orbit_profile(cat_id: str, start: str, end: str, lat: float = Query(..., ge=-90, le=90),
+                  lon: float = Query(..., ge=-180, le=180), alt_m: float = 0,
+                  freq_hz: float | None = Query(None, gt=0, le=3e11)):
+    return run(svc("orbit.service").pass_profile, cat_id, _station(lat, lon, alt_m), start, end, freq_hz)
+
+
+@lru_cache(maxsize=1)
+def _analytics(stamp: str):
+    return svc("orbit.service").population_analytics()
+
+
+@app.get("/api/orbit/analytics")
+def orbit_analytics():
+    status = run(svc("orbit.service").catalog_status)
+    return run(_analytics, str(status.get("retrieved_utc")))
+
+
+@app.get("/api/orbit/parking")
+def orbit_parking(alt_km: float = Query(..., ge=120, le=50000), inc_deg: float = Query(..., ge=0, le=180),
+                  raan_deg: float = Query(0, ge=0, le=360), ecc: float = Query(0, ge=0, lt=0.9)):
+    return run(svc("orbit.service").parking_orbit_report, alt_km, inc_deg, raan_deg, ecc)
+
+
+@app.get("/api/traffic/socrates")
+def traffic_socrates():
+    return run(svc("space_traffic.service").socrates)
+
+
+@app.get("/api/traffic/screen")
+def traffic_screen(group: str = Query("stations", max_length=60, pattern=r"^[\w\-]+$"),
+                   hours: float = Query(24, gt=0, le=48), threshold_km: float = Query(10, gt=0, le=100),
+                   max_objects: int = Query(300, ge=2, le=600)):
+    with _heavy_lock:
+        return run(svc("space_traffic.service").screen, group, hours, threshold_km, max_objects)
+
+
+# ---------------------------------------------------------------- Rocket & transfer
+@app.get("/api/rocket/default")
+def rocket_default():
+    return run(svc("rocket.service").default_vehicle)
+
+
+def _check_vehicle(vehicle: dict | None) -> None:
+    if vehicle is None:
+        return
+    stages = vehicle.get("stages")
+    if not isinstance(stages, list) or not 1 <= len(stages) <= 5:
+        raise HTTPException(400, "vehicle.stages must be a list of 1-5 stages")
+
+
+@app.post("/api/rocket/simulate")
+def rocket_simulate(body: dict = Body(default={})):
+    vehicle = body.get("vehicle")
+    _check_vehicle(vehicle)
+    target = body.get("target_alt_km", 200)
+    if not isinstance(target, (int, float)) or not 140 <= target <= 1000:
+        raise HTTPException(400, "target_alt_km must be between 140 and 1000")
+    return run(svc("rocket.service").simulate, vehicle, target)
+
+
+@app.get("/api/transfer")
+def transfer(parking_alt_km: float = Query(200, ge=140, le=2000), dv_offset_ms: float = Query(0, ge=-200, le=500),
+             perilune_alt_km: float = Query(100, ge=10, le=10000)):
+    return run(svc("mission.transfer").translunar, parking_alt_km, dv_offset_ms, perilune_alt_km)
+
+
+# ---------------------------------------------------------------- Lunar relays
+def _check_constellation(cfg: dict | None) -> None:
+    if cfg is None:
+        return
+    sats = cfg.get("satellites")
+    if not isinstance(sats, list) or not 1 <= len(sats) <= 24:
+        raise HTTPException(400, "constellation.satellites must be a list of 1-24 satellites")
+
+
+def _num(body: dict, key: str, default: float, lo: float, hi: float) -> float:
+    value = body.get(key, default)
+    if not isinstance(value, (int, float)) or not lo <= value <= hi:
+        raise HTTPException(400, f"{key} must be between {lo} and {hi}")
+    return value
+
+
+@app.post("/api/lunar/propagate")
+def lunar_propagate(body: dict = Body(default={})):
+    cfg = body.get("config")
+    _check_constellation(cfg)
+    return run(svc("lunar_orbit.service").propagate, cfg,
+               _num(body, "duration_h", 24, 1, 168), _num(body, "step_s", 300, 30, 3600))
+
+
+@app.post("/api/lunar/coverage")
+def lunar_coverage(body: dict = Body(default={})):
+    cfg, site = body.get("config"), body.get("site")
+    _check_constellation(cfg)
+    return run(svc("lunar_orbit.service").coverage, cfg, site,
+               _num(body, "duration_h", 72, 1, 240), _num(body, "step_s", 300, 60, 3600))
+
+
+# ---------------------------------------------------------------- Terrain & rover
+@app.get("/api/terrain/meta")
+def terrain_meta():
+    return run(svc("terrain.service").terrain_meta)
+
+
+@lru_cache(maxsize=4)
+def _terrain_grid(size: int, constellation_json: str):
+    return svc("terrain.service").terrain_grid(size, json.loads(constellation_json))
+
+
+@app.get("/api/terrain/grid")
+def terrain_grid(size: int = Query(256, ge=64, le=400)):
+    with _heavy_lock:
+        return run(_terrain_grid, size, json.dumps(scenario()["constellation"]))
+
+
+@app.get("/api/rover/default")
+def rover_default():
+    return run(svc("rover.service").default_rover)
+
+
+@lru_cache(maxsize=8)
+def _plan(request_json: str, constellation_json: str):
+    return svc("rover.service").plan(json.loads(request_json), json.loads(constellation_json))
+
+
+@app.post("/api/rover/plan")
+def rover_plan(body: dict = Body(default={})):
+    constellation = body.get("constellation") or scenario()["constellation"]
+    _check_constellation(constellation)
+    with _heavy_lock:
+        return run(_plan, json.dumps(body.get("request"), sort_keys=True),
+                   json.dumps(constellation, sort_keys=True))
+
+
+# ---------------------------------------------------------------- Integrated mission
+@lru_cache(maxsize=2)
+def _mission(scenario_json: str):
+    sc = json.loads(scenario_json)
+    rocket = svc("rocket.service")
+    vehicle = rocket.default_vehicle()
+    alt = sc["parking_orbit"]["alt_km"]
+    ascent = rocket.simulate(vehicle, alt)
+    transfer_result = svc("mission.transfer").translunar(
+        alt, vehicle_remaining_dv_ms=ascent.get("dv", {}).get("remaining_ms"))
+    coverage = svc("lunar_orbit.service").coverage(sc["constellation"], None, sc["surface_duration_h"], 300)
+    rover_summary, rover_error = None, None
+    try:
+        plan = _plan(json.dumps(None), json.dumps(sc["constellation"], sort_keys=True))
+        full = next(s for s in plan["strategies"] if s["key"] == "full")
+        if full["found"]:
+            m = full["metrics"]
+            rover_summary = {"strategy": full["label"], "events": full["events"],
+                             **{k: m[k] for k in ("length_m", "time_h", "comm_pct", "feasible")},
+                             "energy_wh": m["energy_net_wh"]}
+    except Exception as exc:  # mission view still works without the rover
+        log.exception("rover phase unavailable")
+        rover_error = str(exc)
+    timeline = svc("mission.timeline").build_timeline(ascent, transfer_result, coverage, rover_summary)
+    return {
+        "scenario": sc,
+        "timeline": timeline,
+        "summary": {
+            "orbit": ascent["orbit"], "payload_kg": ascent["payload_kg"],
+            "dv_tli_ms": transfer_result["dv_tli_ms"], "tof_h": transfer_result["tof_h"],
+            "reaches_moon": transfer_result["reaches_moon"], "arrival": transfer_result["arrival"],
+            "relay_availability_pct": coverage["availability_pct"],
+            "relay_longest_gap_s": coverage["longest_gap_s"], "handovers": len(coverage["handovers"]),
+            "rover": rover_summary, "rover_error": rover_error,
+        },
+    }
+
+
+@app.get("/api/mission")
+def mission():
+    with _heavy_lock:
+        return run(_mission, json.dumps(scenario(), sort_keys=True))
+
+
+# ---------------------------------------------------------------- Experiments
+@app.get("/api/experiments")
+def experiments():
+    domains = []
+    for name in ("orbit", "mission", "rover"):
+        folder = OUTPUTS / name
+        files = sorted(p for p in folder.rglob("*") if p.is_file()) if folder.exists() else []
+        summary = folder / "SUMMARY.md"
+        domains.append({
+            "domain": name,
+            "summary_md": summary.read_text() if summary.exists() else None,
+            "figures": [f"/outputs/{p.relative_to(OUTPUTS)}" for p in files if p.suffix == ".png"],
+            "data": [f"/outputs/{p.relative_to(OUTPUTS)}" for p in files if p.suffix in (".csv", ".json")],
+        })
+    return {"domains": domains, "reproduce": "./scripts/run_experiments.sh"}
+
+
+app.mount("/outputs", StaticFiles(directory=str(OUTPUTS)), name="outputs")
+
+_DIST = PROJECT_ROOT / "frontend" / "dist"
+if _DIST.exists():
+    app.mount("/", StaticFiles(directory=str(_DIST), html=True), name="ui")
+else:
+    @app.get("/")
+    def no_ui():
+        return JSONResponse({"detail": "UI not built: run ./scripts/setup.sh"}, status_code=503)

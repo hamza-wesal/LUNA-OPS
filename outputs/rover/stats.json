@@ -1,0 +1,2721 @@
+{
+ "n_pairs": 4,
+ "start_offsets_h": [
+  0.0
+ ],
+ "seed": 42,
+ "weights": {
+  "slope": 4.0,
+  "rough": 1.0,
+  "climb": 1.0,
+  "shadow": 2.0,
+  "comm": 2.0
+ },
+ "cases": {
+  "1relay_m10": {
+   "name": "Illustrative frozen-condition elliptical relay set",
+   "mask_deg": 10.0,
+   "satellites": [
+    {
+     "id": "LR-1",
+     "alt_peri_km": 500,
+     "alt_apo_km": 8000,
+     "inc_deg": 52.85,
+     "raan_deg": 0,
+     "argp_deg": 90,
+     "mean_anomaly_deg": 0
+    }
+   ]
+  },
+  "2relay_m10": {
+   "name": "Illustrative frozen-condition elliptical relay set",
+   "mask_deg": 10.0,
+   "satellites": [
+    {
+     "id": "LR-1",
+     "alt_peri_km": 500,
+     "alt_apo_km": 8000,
+     "inc_deg": 52.85,
+     "raan_deg": 0,
+     "argp_deg": 90,
+     "mean_anomaly_deg": 0
+    },
+    {
+     "id": "LR-3",
+     "alt_peri_km": 500,
+     "alt_apo_km": 8000,
+     "inc_deg": 52.85,
+     "raan_deg": 90,
+     "argp_deg": 90,
+     "mean_anomaly_deg": 90
+    }
+   ]
+  },
+  "3relay_m10": {
+   "name": "Illustrative frozen-condition elliptical relay set",
+   "mask_deg": 10.0,
+   "satellites": [
+    {
+     "id": "LR-1",
+     "alt_peri_km": 500,
+     "alt_apo_km": 8000,
+     "inc_deg": 52.85,
+     "raan_deg": 0,
+     "argp_deg": 90,
+     "mean_anomaly_deg": 0
+    },
+    {
+     "id": "LR-2",
+     "alt_peri_km": 500,
+     "alt_apo_km": 8000,
+     "inc_deg": 52.85,
+     "raan_deg": 0,
+     "argp_deg": 90,
+     "mean_anomaly_deg": 180
+    },
+    {
+     "id": "LR-3",
+     "alt_peri_km": 500,
+     "alt_apo_km": 8000,
+     "inc_deg": 52.85,
+     "raan_deg": 90,
+     "argp_deg": 90,
+     "mean_anomaly_deg": 90
+    }
+   ]
+  },
+  "1relay_m0_terrain": {
+   "name": "Illustrative frozen-condition elliptical relay set",
+   "mask_deg": 0.0,
+   "satellites": [
+    {
+     "id": "LR-1",
+     "alt_peri_km": 500,
+     "alt_apo_km": 8000,
+     "inc_deg": 52.85,
+     "raan_deg": 0,
+     "argp_deg": 90,
+     "mean_anomaly_deg": 0
+    }
+   ]
+  },
+  "3relay_m45": {
+   "name": "Illustrative frozen-condition elliptical relay set",
+   "mask_deg": 45.0,
+   "satellites": [
+    {
+     "id": "LR-1",
+     "alt_peri_km": 500,
+     "alt_apo_km": 8000,
+     "inc_deg": 52.85,
+     "raan_deg": 0,
+     "argp_deg": 90,
+     "mean_anomaly_deg": 0
+    },
+    {
+     "id": "LR-2",
+     "alt_peri_km": 500,
+     "alt_apo_km": 8000,
+     "inc_deg": 52.85,
+     "raan_deg": 0,
+     "argp_deg": 90,
+     "mean_anomaly_deg": 180
+    },
+    {
+     "id": "LR-3",
+     "alt_peri_km": 500,
+     "alt_apo_km": 8000,
+     "inc_deg": 52.85,
+     "raan_deg": 90,
+     "argp_deg": 90,
+     "mean_anomaly_deg": 90
+    }
+   ]
+  }
+ },
+ "spatial_controllability": {
+  "1relay_m10": {
+   "availability_pct": 71.47651318923425,
+   "cell_min_pct": 67.36111111111111,
+   "cell_max_pct": 71.875,
+   "time_location_matters_pct": 4.166666666666666
+  },
+  "2relay_m10": {
+   "availability_pct": 97.43016479099678,
+   "cell_min_pct": 92.01388888888889,
+   "cell_max_pct": 97.56944444444444,
+   "time_location_matters_pct": 2.430555555555556
+  },
+  "3relay_m10": {
+   "availability_pct": 100.0,
+   "cell_min_pct": 100.0,
+   "cell_max_pct": 100.0,
+   "time_location_matters_pct": 0.0
+  },
+  "1relay_m0_terrain": {
+   "availability_pct": 74.4104107121591,
+   "cell_min_pct": 67.36111111111111,
+   "cell_max_pct": 77.08333333333334,
+   "time_location_matters_pct": 9.722222222222223
+  },
+  "3relay_m45": {
+   "availability_pct": 43.47432490770513,
+   "cell_min_pct": 35.76388888888889,
+   "cell_max_pct": 50.0,
+   "time_location_matters_pct": 16.319444444444446
+  }
+ },
+ "sun": {
+  "sun_elevation_deg_site_centre_at_0_24_48_72h": [
+   0.7914153232786962,
+   0.6553560900635798,
+   0.5245222921332816,
+   0.40361602227612814
+  ],
+  "lit_fraction_passable_epoch_window": 0.3550089038933652,
+  "best_72h_window_start_within_1y": "2027-09-30",
+  "lit_fraction_best_window": 0.5192338927815467
+ },
+ "max_slope_sensitivity": [
+  {
+   "max_slope_deg": 10.0,
+   "passable_fraction": 0.31349609375,
+   "pairs_connected": 0,
+   "n_pairs": 4
+  },
+  {
+   "max_slope_deg": 15.0,
+   "passable_fraction": 0.619560546875,
+   "pairs_connected": 4,
+   "n_pairs": 4
+  },
+  {
+   "max_slope_deg": 20.0,
+   "passable_fraction": 0.866396484375,
+   "pairs_connected": 4,
+   "n_pairs": 4
+  }
+ ],
+ "comm": {
+  "1relay_m10": {
+   "comm_w2": {
+    "comm_pct": {
+     "mean": 0.08145940391093731,
+     "ci95": [
+      -0.3841317746604034,
+      0.46699853045857154
+     ],
+     "median": 0.16151145593464378,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": -0.5372975687394046,
+     "ci95": [
+      -4.652669529663669,
+      3.8913700522596315
+     ],
+     "median": -0.8505932288141764,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -0.6227072029222569,
+     "ci95": [
+      -1.5008898432212305,
+      0.07500000000001705
+     ],
+     "median": -0.31982117703037716,
+     "pairs_up": 1,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": -42.6776695296644,
+     "ci95": [
+      -128.03300858899456,
+      20.710678118656233
+     ],
+     "median": -20.71067811865487,
+     "pairs_up": 1,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": -1.301742534652945,
+     "ci95": [
+      -4.717450294730469,
+      1.2689230925137878
+     ],
+     "median": -0.45670040174215387,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 3.0973488615086637,
+     "ci95": [
+      -4.115400982408175,
+      13.877231632644396
+     ],
+     "median": -1.230309168691747,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -0.15046365425354136,
+     "ci95": [
+      -0.5656505076597602,
+      0.11425954489915036
+     ],
+     "median": -1.4210854715202004e-14,
+     "pairs_up": 1,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": 2.1638022184596224,
+     "ci95": [
+      -1.4312778954842855,
+      6.063288364706494
+     ],
+     "median": 1.7166900892658674,
+     "pairs_up": 2,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 100.0,
+    "mean_wait_h": 0.0
+   },
+   "comm_w20": {
+    "comm_pct": {
+     "mean": 0.38994707357960934,
+     "ci95": [
+      -0.20444705567353338,
+      0.8052343789542995
+     ],
+     "median": 0.5690538974580619,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": -2.379072483520133,
+     "ci95": [
+      -7.5567420131838645,
+      3.679665712334426
+     ],
+     "median": -3.260141149710961,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -2.9272787321101035,
+     "ci95": [
+      -4.177076300849592,
+      -1.5821609406725727
+     ],
+     "median": -3.0225989548081458,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": 6.066017177979802,
+     "ci95": [
+      -70.7106781186585,
+      82.84271247461811
+     ],
+     "median": -4.547473508864641e-13,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 0.7382254175975902,
+     "ci95": [
+      -2.4046620491496924,
+      3.881112884344873
+     ],
+     "median": 0.7348507049875934,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 12.795369626684845,
+     "ci95": [
+      -4.287984419624308,
+      33.948299957906215
+     ],
+     "median": 5.280056954021973,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -0.29760393504039406,
+     "ci95": [
+      -0.8171353038418019,
+      4.263256414560601e-14
+     ],
+     "median": -0.050451000852962835,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": -10.229980762556838,
+     "ci95": [
+      -21.934811585389674,
+      1.4748500602759975
+     ],
+     "median": -10.584895802924542,
+     "pairs_up": 1,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 100.0,
+    "mean_wait_h": 0.0
+   },
+   "schedule_only": {
+    "comm_pct": {
+     "mean": 9.075115180442719,
+     "ci95": [
+      5.626140478540002,
+      12.524089882345436
+     ],
+     "median": 9.264854419575464,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": -99.68720338559292,
+     "ci95": [
+      -103.07777777777784,
+      -95.40365355603133
+     ],
+     "median": -100.58017882296963,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -5.500621358749385,
+     "ci95": [
+      -6.7119208361534675,
+      -3.820254169486823
+     ],
+     "median": -6.017099659123019,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 53.563034417282495,
+     "ci95": [
+      42.92890379080313,
+      64.19716504376186
+     ],
+     "median": 52.6048341237929,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -0.23086047983579316,
+     "ci95": [
+      -0.46172095967158633,
+      0.0
+     ],
+     "median": -0.21211506437433414,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": -30.170832059399704,
+     "ci95": [
+      -47.309641218803094,
+      -10.864830512005703
+     ],
+     "median": -34.76168392400773,
+     "pairs_up": 0,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 0.0,
+    "mean_wait_h": 3.75
+   },
+   "schedule+comm_w2": {
+    "comm_pct": {
+     "mean": 9.003708723935755,
+     "ci95": [
+      5.621465620771957,
+      12.385951827099554
+     ],
+     "median": 9.195265614176911,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": -100.33799904566766,
+     "ci95": [
+      -102.8488936605506,
+      -97.87063090207275
+     ],
+     "median": -99.8984086798505,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -4.850823790009983,
+     "ci95": [
+      -6.7119208361534675,
+      -2.2068643262656096
+     ],
+     "median": -5.793097750458358,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": -42.67766952966463,
+     "ci95": [
+      -85.35533905932925,
+      0.0
+     ],
+     "median": -29.289321881345586,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": -1.8605695016979809,
+     "ci95": [
+      -3.701501866451707,
+      -0.019637136944254507
+     ],
+     "median": -1.431067450255199,
+     "pairs_up": 0,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 55.146239600384035,
+     "ci95": [
+      47.28939042060006,
+      63.003088780168014
+     ],
+     "median": 55.36799662728117,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -0.27657640354122215,
+     "ci95": [
+      -0.5531528070824443,
+      0.0
+     ],
+     "median": -0.20006692758372324,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": -27.80486111583126,
+     "ci95": [
+      -46.62184423270325,
+      -8.987877998959277
+     ],
+     "median": -30.717539022970684,
+     "pairs_up": 0,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 75.0,
+    "mean_wait_h": 3.75
+   },
+   "no_comm_mean": {
+    "comm_pct": 68.17498521249271,
+    "blackout_min": 388.73850788467627,
+    "longest_blackout_min": 198.70065928202547,
+    "length_m": 11407.006665852616,
+    "energy_drive_wh": 429.6590671016847,
+    "energy_net_wh": 626.976557291533,
+    "illumination_pct": 41.71285618682358,
+    "min_battery_wh": 223.93337623414598
+   }
+  },
+  "2relay_m10": {
+   "comm_w2": {
+    "comm_pct": {
+     "mean": 0.24009190093486765,
+     "ci95": [
+      -0.10393852261648107,
+      0.5841223244862164
+     ],
+     "median": 0.22841885421153307,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": -2.4644821177030423,
+     "ci95": [
+      -6.631148784369708,
+      1.7021845489636238
+     ],
+     "median": -2.552777777777777,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -3.240574392184854,
+     "ci95": [
+      -6.631148784369708,
+      0.15000000000000036
+     ],
+     "median": -2.7027777777777775,
+     "pairs_up": 1,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": -10.35533905932789,
+     "ci95": [
+      -31.066017177983667,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": -0.5010388489505004,
+     "ci95": [
+      -1.5049680220439399,
+      0.12167097942662508
+     ],
+     "median": -0.11062433434776153,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": -1.3789700260921336,
+     "ci95": [
+      -8.269221489348865,
+      2.8684014253747137
+     ],
+     "median": 1.397828386834135,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": 0.019433642344676372,
+     "ci95": [
+      -0.0073852034434711555,
+      0.06568613047751448
+     ],
+     "median": -1.4210854715202004e-14,
+     "pairs_up": 1,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": 1.8305461714090967,
+     "ci95": [
+      -2.4469251505187373,
+      8.202875397959701
+     ],
+     "median": -0.26431173321367396,
+     "pairs_up": 1,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 100.0,
+    "mean_wait_h": 0.0
+   },
+   "comm_w20": {
+    "comm_pct": {
+     "mean": 0.03356421440657442,
+     "ci95": [
+      -0.2450114876460745,
+      0.31213991645922334
+     ],
+     "median": 0.02291583769656569,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": 0.9127966144070783,
+     "ci95": [
+      -2.552777777777777,
+      4.378371006591934
+     ],
+     "median": 0.7015913201494755,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -1.9024811633707008,
+     "ci95": [
+      -2.6035734378525133,
+      -0.952683594631285
+     ],
+     "median": -2.151186457628304,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": 20.710678118654414,
+     "ci95": [
+      0.0,
+      41.42135623730883
+     ],
+     "median": 14.64466094067302,
+     "pairs_up": 2,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 1.1542055854512796,
+     "ci95": [
+      0.22206106390740388,
+      2.393430851514154
+     ],
+     "median": 0.6433279443430138,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 8.46700422388281,
+     "ci95": [
+      -4.122828989782704,
+      28.263123190116374
+     ],
+     "median": 1.2607184713147603,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -0.10846645463490834,
+     "ci95": [
+      -0.4187204642216438,
+      0.09332110031693297
+     ],
+     "median": -1.4210854715202004e-14,
+     "pairs_up": 1,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": -7.153237369358251,
+     "ci95": [
+      -20.07338463827081,
+      -0.18703831158595108
+     ],
+     "median": -0.9865644170646135,
+     "pairs_up": 0,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 100.0,
+    "mean_wait_h": 0.0
+   },
+   "schedule_only": {
+    "comm_pct": {
+     "mean": 0.4861465975686876,
+     "ci95": [
+      0.15946126642963776,
+      0.7341580951439504
+     ],
+     "median": 0.5648204311324747,
+     "pairs_up": 3,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": -4.94275894114848,
+     "ci95": [
+      -7.243945398776786,
+      -1.6271845489636254
+     ],
+     "median": -5.957146875705029,
+     "pairs_up": 0,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -4.94275894114848,
+     "ci95": [
+      -7.243945398776786,
+      -1.6271845489636254
+     ],
+     "median": -5.957146875705029,
+     "pairs_up": 0,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 4.798441235519164,
+     "ci95": [
+      0.6779935620681954,
+      11.235185612945628
+     ],
+     "median": 2.4821445315436677,
+     "pairs_up": 3,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -0.057148717959968565,
+     "ci95": [
+      -0.1714461538799057,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": -2.4966873279126887,
+     "ci95": [
+      -5.80082587262698,
+      0.0
+     ],
+     "median": -1.1261574074073906,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 0.0,
+    "mean_wait_h": 3.5
+   },
+   "schedule+comm_w2": {
+    "comm_pct": {
+     "mean": 0.08957017550886803,
+     "ci95": [
+      -0.33611032929167806,
+      0.5152506803094141
+     ],
+     "median": 0.109397645034079,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": 0.650296614407075,
+     "ci95": [
+      -4.179962326741404,
+      5.480555555555554
+     ],
+     "median": 0.07499999999999751,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -2.089981163370702,
+     "ci95": [
+      -4.179962326741404,
+      0.0
+     ],
+     "median": -1.477184548963626,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": -3.033008588991379,
+     "ci95": [
+      -35.35533905932789,
+      36.61165235168164
+     ],
+     "median": -14.64466094067211,
+     "pairs_up": 1,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": -0.12115269678425022,
+     "ci95": [
+      -1.7725304664346595,
+      1.7346698710289132
+     ],
+     "median": -0.6485753340434144,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": -1.2739781442605818,
+     "ci95": [
+      -9.728375683180843,
+      7.18041939465968
+     ],
+     "median": -2.3808750293765115,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -0.06576719938887621,
+     "ci95": [
+      -0.2629877286441573,
+      0.06568613047752159
+     ],
+     "median": 7.105427357601002e-15,
+     "pairs_up": 1,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": 1.0285094313291978,
+     "ci95": [
+      -3.49966864705263,
+      7.606607543050714
+     ],
+     "median": -1.4568474430316485,
+     "pairs_up": 1,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 100.0,
+    "mean_wait_h": 3.5
+   },
+   "no_comm_mean": {
+    "comm_pct": 97.64330686735863,
+    "blackout_min": 29.10207630084954,
+    "longest_blackout_min": 21.783130902072756,
+    "length_m": 11407.006665852616,
+    "energy_drive_wh": 429.6590671016847,
+    "energy_net_wh": 776.8250704514608,
+    "illumination_pct": 41.71285618682358,
+    "min_battery_wh": 126.39421065622099
+   }
+  },
+  "3relay_m10": {
+   "comm_w2": {
+    "comm_pct": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 0.0,
+    "mean_wait_h": 0.0
+   },
+   "comm_w20": {
+    "comm_pct": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 0.0,
+    "mean_wait_h": 0.0
+   },
+   "schedule_only": {
+    "comm_pct": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 0.0,
+    "mean_wait_h": 0.0
+   },
+   "schedule+comm_w2": {
+    "comm_pct": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 0.0,
+    "mean_wait_h": 0.0
+   },
+   "no_comm_mean": {
+    "comm_pct": 99.9999999999999,
+    "blackout_min": 0.0,
+    "longest_blackout_min": 0.0,
+    "length_m": 11407.006665852616,
+    "energy_drive_wh": 429.6590671016847,
+    "energy_net_wh": 788.9509355768146,
+    "illumination_pct": 41.71285618682358,
+    "min_battery_wh": 118.21998159842843
+   }
+  },
+  "1relay_m0_terrain": {
+   "comm_w2": {
+    "comm_pct": {
+     "mean": 0.09443755365802176,
+     "ci95": [
+      0.014203764973956368,
+      0.1917209485374194
+     ],
+     "median": 0.07738794746268951,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": -1.6133898432212277,
+     "ci95": [
+      -3.9416666666666487,
+      0.32659132014944703
+     ],
+     "median": -0.9255932288141366,
+     "pairs_up": 1,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": 1.2289783003737043,
+     "ci95": [
+      1.4210854715202004e-14,
+      2.4579566007473943
+     ],
+     "median": 1.2255932288141622,
+     "pairs_up": 2,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": -21.966991411010895,
+     "ci95": [
+      -96.96699141101362,
+      31.06601717798094
+     ],
+     "median": 0.0,
+     "pairs_up": 1,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": -0.5566499954622515,
+     "ci95": [
+      -3.0857084741357,
+      1.3598337968795988
+     ],
+     "median": 0.055924690869346705,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 7.797563762777713,
+     "ci95": [
+      1.2228385362086556,
+      15.308492307877884
+     ],
+     "median": 5.54448955944838,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -0.17673061528269596,
+     "ci95": [
+      -0.4259857079507414,
+      -1.4210854715202004e-14
+     ],
+     "median": -0.0694707585982357,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": -2.26220737500892,
+     "ci95": [
+      -5.236527252754165,
+      0.0
+     ],
+     "median": -1.0333965815150634,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 100.0,
+    "mean_wait_h": 0.0
+   },
+   "comm_w20": {
+    "comm_pct": {
+     "mean": 0.010857185276119452,
+     "ci95": [
+      -0.2683199070949627,
+      0.2900342776472016
+     ],
+     "median": -0.009239655301449545,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": 0.3815255169556693,
+     "ci95": [
+      -3.5809604180766996,
+      5.412580118178894
+     ],
+     "median": -1.3339546920826848,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": 1.9000941831464715,
+     "ci95": [
+      -0.03336146326853395,
+      3.833549829561477
+     ],
+     "median": 1.8454144058445223,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": 28.033008588990924,
+     "ci95": [
+      -62.132034355965516,
+      118.19805153394736
+     ],
+     "median": 26.77669529663808,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 1.7465608807150517,
+     "ci95": [
+      -1.616953848143055,
+      5.110075609573158
+     ],
+     "median": 1.6420759883172593,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 10.714144485517636,
+     "ci95": [
+      -4.9728599776763645,
+      29.693910291902
+     ],
+     "median": 7.421383142327272,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -0.1158837044349843,
+     "ci95": [
+      -0.29259140590958044,
+      4.973799150320701e-14
+     ],
+     "median": -0.03670647159696472,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": -7.895617531409066,
+     "ci95": [
+      -20.37163454411769,
+      4.580399481299558
+     ],
+     "median": -9.023662034241518,
+     "pairs_up": 1,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 100.0,
+    "mean_wait_h": 0.0
+   },
+   "schedule_only": {
+    "comm_pct": {
+     "mean": 7.974290963226029,
+     "ci95": [
+      4.888996141869541,
+      11.059585784582517
+     ],
+     "median": 7.770726751073376,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": -87.72549904566768,
+     "ci95": [
+      -94.42073915018685,
+      -81.69823437852517
+     ],
+     "median": -87.05752360829099,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -4.397937764118083,
+     "ci95": [
+      -9.14328611675137,
+      2.7738936605505558
+     ],
+     "median": -7.01192083615345,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 54.47518665321536,
+     "ci95": [
+      37.97611031583426,
+      70.97426299059646
+     ],
+     "median": 52.893088153177814,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -0.35388536136940996,
+     "ci95": [
+      -0.7077707227388199,
+      0.0
+     ],
+     "median": -0.2496058952972522,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": -32.85970543781782,
+     "ci95": [
+      -53.48422264544915,
+      -10.176959743996818
+     ],
+     "median": -34.917933924007485,
+     "pairs_up": 0,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 0.0,
+    "mean_wait_h": 3.75
+   },
+   "schedule+comm_w2": {
+    "comm_pct": {
+     "mean": 7.559946779199851,
+     "ci95": [
+      4.850355792250866,
+      10.269537766148837
+     ],
+     "median": 7.346003272854723,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": -85.2714265621475,
+     "ci95": [
+      -93.26048975236176,
+      -77.28236337193322
+     ],
+     "median": -85.41051788229699,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -0.6432720517837467,
+     "ci95": [
+      -5.11232569867461,
+      6.389468052735424
+     ],
+     "median": -3.411139241046328,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": -42.67766952966463,
+     "ci95": [
+      -85.35533905932925,
+      0.0
+     ],
+     "median": -29.289321881345586,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": -1.8445544444375912,
+     "ci95": [
+      -3.49325342155349,
+      -0.23507090854874946
+     ],
+     "median": -1.2855238812394987,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 54.63026427714851,
+     "ci95": [
+      39.479942974769074,
+      69.78058557952795
+     ],
+     "median": 53.10306633564335,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -0.40365842965305987,
+     "ci95": [
+      -0.8073168593061197,
+      0.0
+     ],
+     "median": -0.35308587949872106,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": -29.522515348718844,
+     "ci95": [
+      -49.861073352493506,
+      -9.395095613697997
+     ],
+     "median": -29.311377079965027,
+     "pairs_up": 0,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 100.0,
+    "mean_wait_h": 3.75
+   },
+   "no_comm_mean": {
+    "comm_pct": 71.92084462964726,
+    "blackout_min": 343.6471518973843,
+    "longest_blackout_min": 177.19332404002745,
+    "length_m": 11407.006665852616,
+    "energy_drive_wh": 429.6590671016847,
+    "energy_net_wh": 645.7646222862379,
+    "illumination_pct": 41.71285618682358,
+    "min_battery_wh": 214.13795092360675
+   }
+  },
+  "3relay_m45": {
+   "comm_w2": {
+    "comm_pct": {
+     "mean": 0.10382159337265762,
+     "ci95": [
+      -0.8531231814294777,
+      0.9414098126848316
+     ],
+     "median": 0.223178148862619,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": -14.175593228814137,
+     "ci95": [
+      -37.6752024312605,
+      3.0535734378525063
+     ],
+     "median": -7.905150693034415,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -0.4632956600747562,
+     "ci95": [
+      -4.303371006591945,
+      3.2884840263676907
+     ],
+     "median": -0.3750000000000142,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": -153.03300858899297,
+     "ci95": [
+      -332.3223304703413,
+      -35.355339059328344
+     ],
+     "median": -76.77669529663717,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": -5.514370577153812,
+     "ci95": [
+      -12.001915285518422,
+      -1.1503221249504065
+     ],
+     "median": -2.736516000550182,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 23.90137401557942,
+     "ci95": [
+      -5.593897752545587,
+      70.45559511305237
+     ],
+     "median": 6.842424686231482,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -0.5986451136451381,
+     "ci95": [
+      -1.6597498540342839,
+      0.0
+     ],
+     "median": -0.09079032460075354,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": 2.4687181673421676,
+     "ci95": [
+      -2.246110300734202,
+      7.607065732275039
+     ],
+     "median": 2.0451990704856655,
+     "pairs_up": 2,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 100.0,
+    "mean_wait_h": 0.0
+   },
+   "comm_w20": {
+    "comm_pct": {
+     "mean": 0.18807474240603916,
+     "ci95": [
+      -1.053625434789124,
+      1.4337811317014868
+     ],
+     "median": 0.18406853030575476,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": -21.497424653482767,
+     "ci95": [
+      -59.107038627590825,
+      -0.5776835946312957
+     ],
+     "median": -4.807551738226181,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -0.25159132014950814,
+     "ci95": [
+      -3.0022787321101063,
+      1.6485028629969491
+     ],
+     "median": 0.5990019086646328,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": -282.32233047033856,
+     "ci95": [
+      -570.7106781186585,
+      6.066017177981394
+     ],
+     "median": -256.0660171779823,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": -9.861109412851789,
+     "ci95": [
+      -20.61752704046171,
+      0.8953082147581313
+     ],
+     "median": -9.690195169996258,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 96.24130292810193,
+     "ci95": [
+      13.178745107883401,
+      206.65000603413415
+     ],
+     "median": 52.747167215469005,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -2.061985118167847,
+     "ci95": [
+      -4.405577213724531,
+      0.0
+     ],
+     "median": -1.1869187605193403,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": -24.491743847639768,
+     "ci95": [
+      -65.69564931872966,
+      3.221094717968711
+     ],
+     "median": -8.40748286742847,
+     "pairs_up": 1,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 100.0,
+    "mean_wait_h": 0.0
+   },
+   "schedule_only": {
+    "comm_pct": {
+     "mean": 4.3697552721758655,
+     "ci95": [
+      2.579397589385998,
+      6.160112954965733
+     ],
+     "median": 4.469616371582028,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": -47.814953033435486,
+     "ci95": [
+      -53.23091822317386,
+      -39.54670911158699
+     ],
+     "median": -50.66723176554561,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -0.40109227448186147,
+     "ci95": [
+      -3.825781595107145,
+      3.023597046143422
+     ],
+     "median": -0.5505932288141935,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "median": 0.0,
+     "pairs_up": 0,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 80.99435143270026,
+     "ci95": [
+      21.111346568977524,
+      140.877356296423
+     ],
+     "median": 73.99310473138524,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -1.1785278414921176,
+     "ci95": [
+      -2.3570556829842353,
+      0.0
+     ],
+     "median": -1.1668942277894025,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": -34.702457687857226,
+     "ci95": [
+      -58.781410168556135,
+      -10.623505207158317
+     ],
+     "median": -37.83259184358759,
+     "pairs_up": 0,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 0.0,
+    "mean_wait_h": 9.0
+   },
+   "schedule+comm_w2": {
+    "comm_pct": {
+     "mean": 3.5358896267782125,
+     "ci95": [
+      1.411045618975681,
+      5.660733634580744
+     ],
+     "median": 3.919469914623825,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "blackout_min": {
+     "mean": -47.75374773917787,
+     "ci95": [
+      -52.92100763465868,
+      -42.58648784369706
+     ],
+     "median": -46.91545207910315,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "longest_blackout_min": {
+     "mean": -1.6404802090384507,
+     "ci95": [
+      -7.267650693034405,
+      1.525593228814074
+     ],
+     "median": 0.9740019086645759,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "length_m": {
+     "mean": -201.77669529663763,
+     "ci95": [
+      -544.4543648263018,
+      1.2563132923539797
+     ],
+     "median": -62.13203435596506,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": -7.485394840146455,
+     "ci95": [
+      -20.931609597112853,
+      0.6223678202193241
+     ],
+     "median": -1.4480895973088934,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 97.54785102601952,
+     "ci95": [
+      15.816753452284388,
+      179.27894859975464
+     ],
+     "median": 77.75235287525294,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -1.9794864241038406,
+     "ci95": [
+      -3.988016491570467,
+      0.0
+     ],
+     "median": -1.3002951871607031,
+     "pairs_up": 0,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "min_battery_wh": {
+     "mean": -27.58399633720758,
+     "ci95": [
+      -46.13025548671732,
+      -9.037737187697843
+     ],
+     "median": -27.580199275943045,
+     "pairs_up": 0,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "routes_changed_pct": 100.0,
+    "mean_wait_h": 9.0
+   },
+   "no_comm_mean": {
+    "comm_pct": 41.953620589094164,
+    "blackout_min": 740.5895677575962,
+    "longest_blackout_min": 239.73107845953177,
+    "length_m": 11407.006665852616,
+    "energy_drive_wh": 429.6590671016847,
+    "energy_net_wh": 480.37194901114975,
+    "illumination_pct": 41.71285618682358,
+    "min_battery_wh": 304.4175590998161
+   }
+  }
+ },
+ "strategies_vs_shortest": {
+  "shortest": {
+   "mean": {
+    "comm_pct": 67.174436869413,
+    "blackout_min": 387.1473261987097,
+    "longest_blackout_min": 195.43588054991534,
+    "length_m": 10868.097936200014,
+    "time_h": 20.18235728925933,
+    "energy_drive_wh": 407.0755233923819,
+    "energy_net_wh": 795.2251679203334,
+    "illumination_pct": 37.13699826322784,
+    "min_battery_wh": 232.24241988451095,
+    "slope_exposure_m": 5362.373734152917,
+    "risk_cost": 8085.857872267288
+   },
+   "feasible_pct": 75.0,
+   "paired_diff": null
+  },
+  "terrain": {
+   "mean": {
+    "comm_pct": 68.76612094772007,
+    "blackout_min": 385.9005229039762,
+    "longest_blackout_min": 194.83737768691833,
+    "length_m": 11443.618318204295,
+    "time_h": 21.32251077445245,
+    "energy_drive_wh": 431.5245886727521,
+    "energy_net_wh": 871.1432733443976,
+    "illumination_pct": 35.26446654376504,
+    "min_battery_wh": 168.05677252226587,
+    "slope_exposure_m": 2080.850467894193,
+    "risk_cost": 5724.706524391938
+   },
+   "feasible_pct": 75.0,
+   "paired_diff": {
+    "length_m": {
+     "mean": 575.5203820042816,
+     "ci95": [
+      258.5786437626912,
+      1044.4543648262977
+     ],
+     "median": 391.4213562373084,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "slope_exposure_m": {
+     "mean": -3281.5232662587237,
+     "ci95": [
+      -5896.840725563926,
+      -961.3961030678929
+     ],
+     "median": -2314.2135623730956,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 24.449065280370178,
+     "ci95": [
+      11.650369612964624,
+      43.2457170093228
+     ],
+     "median": 16.95748271733214,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 75.9181054240641,
+     "ci95": [
+      -54.97476078554854,
+      208.53785163098064
+     ],
+     "median": 74.19122542676018,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -1.8725317194628035,
+     "ci95": [
+      -8.903327166083205,
+      2.4783630165256394
+     ],
+     "median": 0.863625034187331,
+     "pairs_up": 2,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "comm_pct": {
+     "mean": 1.5916840783070612,
+     "ci95": [
+      1.0612665714226353,
+      2.4444471781709467
+     ],
+     "median": 1.2303598073892346,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    }
+   }
+  },
+  "energy_solar": {
+   "mean": {
+    "comm_pct": 67.45740280419635,
+    "blackout_min": 386.36132333571265,
+    "longest_blackout_min": 197.29747664172652,
+    "length_m": 10962.031919022034,
+    "time_h": 20.380684109300105,
+    "energy_drive_wh": 412.1329631404535,
+    "energy_net_wh": 619.7577473669279,
+    "illumination_pct": 41.086315645423035,
+    "min_battery_wh": 263.37066413006005,
+    "slope_exposure_m": 4765.254326381661,
+    "risk_cost": 7535.7673075999155
+   },
+   "feasible_pct": 75.0,
+   "paired_diff": {
+    "length_m": {
+     "mean": 93.93398282201974,
+     "ci95": [
+      4.547473508864641e-13,
+      281.8019484660574
+     ],
+     "median": 1.3642420526593924e-12,
+     "pairs_up": 1,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "slope_exposure_m": {
+     "mean": -597.1194077712564,
+     "ci95": [
+      -1880.6349186104057,
+      686.3961030678927
+     ],
+     "median": -422.4873734152926,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 5.057439748071658,
+     "ci95": [
+      1.375518253674187,
+      11.497022681038743
+     ],
+     "median": 2.299778309502045,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": -175.46742055340547,
+     "ci95": [
+      -354.33766289667943,
+      1.051594250849348
+     ],
+     "median": -116.79183870928455,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": 3.949317382195199,
+     "ci95": [
+      -2.842170943040401e-14,
+      7.898634764390426
+     ],
+     "median": 2.7491144272108485,
+     "pairs_up": 2,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "comm_pct": {
+     "mean": 0.2829659347833484,
+     "ci95": [
+      -0.13288569741945366,
+      0.7251958451526512
+     ],
+     "median": 0.15086549046082354,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    }
+   }
+  },
+  "full": {
+   "mean": {
+    "comm_pct": 68.25644461640366,
+    "blackout_min": 388.2012103159368,
+    "longest_blackout_min": 198.0779520791032,
+    "length_m": 11364.328996322953,
+    "time_h": 21.1694286968944,
+    "energy_drive_wh": 428.3573245670317,
+    "energy_net_wh": 630.0739061530417,
+    "illumination_pct": 41.56239253257004,
+    "min_battery_wh": 226.09717845260565,
+    "slope_exposure_m": 2165.317459305202,
+    "risk_cost": 5842.121124024052
+   },
+   "feasible_pct": 75.0,
+   "paired_diff": {
+    "length_m": {
+     "mean": 496.23106012293783,
+     "ci95": [
+      100.00000000000091,
+      934.6194077712555
+     ],
+     "median": 347.48737341529204,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "slope_exposure_m": {
+     "mean": -3197.0562748477146,
+     "ci95": [
+      -5711.117420860563,
+      -911.3961030678929
+     ],
+     "median": -2299.568901432423,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 21.28180117464987,
+     "ci95": [
+      6.200165436592158,
+      37.68430488471118
+     ],
+     "median": 16.000310678825116,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": -165.1512617672918,
+     "ci95": [
+      -383.23323876234576,
+      1.0642953919555111
+     ],
+     "median": -90.26422332079687,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": 4.4253942693422,
+     "ci95": [
+      -8.526512829121202e-14,
+      8.850788538684485
+     ],
+     "median": 3.0101996366184185,
+     "pairs_up": 2,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "comm_pct": {
+     "mean": 1.0820077469906444,
+     "ci95": [
+      0.22783913430959046,
+      1.8908907854769943
+     ],
+     "median": 1.1272933211853484,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    }
+   }
+  },
+  "only_slope": {
+   "mean": {
+    "comm_pct": 68.80975764433933,
+    "blackout_min": 385.99872915256617,
+    "longest_blackout_min": 194.79987768691834,
+    "length_m": 11545.395013500933,
+    "time_h": 21.50598613611289,
+    "energy_drive_wh": 434.9605785983312,
+    "energy_net_wh": 880.5562100580314,
+    "illumination_pct": 35.024383843503884,
+    "min_battery_wh": 154.7458831645001,
+    "slope_exposure_m": 2067.4621202458748,
+    "risk_cost": 5905.540328874765
+   },
+   "feasible_pct": 75.0,
+   "paired_diff": {
+    "length_m": {
+     "mean": 677.2970773009188,
+     "ci95": [
+      229.28932188134604,
+      1152.2970773009179
+     ],
+     "median": 532.8427124746177,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "slope_exposure_m": {
+     "mean": -3294.9116139070425,
+     "ci95": [
+      -5912.373734152918,
+      -911.3961030678929
+     ],
+     "median": -2380.634918610405,
+     "pairs_up": 0,
+     "pairs_down": 4,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 27.885055205949286,
+     "ci95": [
+      10.81504039096356,
+      47.02903458597906
+     ],
+     "median": 22.052526924343596,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 85.3310421376982,
+     "ci95": [
+      -63.62904165619199,
+      241.84583148812334
+     ],
+     "median": 77.77633658116326,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -2.1126144197239505,
+     "ci95": [
+      -10.305387079162925,
+      3.069799317247563
+     ],
+     "median": 0.8977445027435103,
+     "pairs_up": 2,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "comm_pct": {
+     "mean": 1.635320774926317,
+     "ci95": [
+      0.6868140636759605,
+      2.5861593876196096
+     ],
+     "median": 1.357740483732016,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    }
+   }
+  },
+  "only_climb": {
+   "mean": {
+    "comm_pct": 67.10237922675117,
+    "blackout_min": 388.8263044990834,
+    "longest_blackout_min": 198.01286266761838,
+    "length_m": 10878.453275259342,
+    "time_h": 20.23965884307291,
+    "energy_drive_wh": 409.781087546638,
+    "energy_net_wh": 1018.9143434283562,
+    "illumination_pct": 30.862387358187455,
+    "min_battery_wh": 154.88787192109652,
+    "slope_exposure_m": 5216.663056034262,
+    "risk_cost": 7826.148654131159
+   },
+   "feasible_pct": 75.0,
+   "paired_diff": {
+    "length_m": {
+     "mean": 10.355339059329026,
+     "ci95": [
+      1.3642420526593924e-12,
+      31.066017177982758
+     ],
+     "median": 2.7284841053187847e-12,
+     "pairs_up": 1,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "slope_exposure_m": {
+     "mean": -145.7106781186551,
+     "ci95": [
+      -1612.9572490807413,
+      1442.2465709620858
+     ],
+     "median": -266.42135623730974,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 2.7055641542561517,
+     "ci95": [
+      1.7044274923364071,
+      3.8466848884203415
+     ],
+     "median": 2.4397957541977746,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 223.68917550802274,
+     "ci95": [
+      76.24825065324524,
+      371.13010036280025
+     ],
+     "median": 238.1263009732653,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -6.274610905040383,
+     "ci95": [
+      -11.373546460854765,
+      -1.5472657980720879
+     ],
+     "median": -5.482612768868285,
+     "pairs_up": 0,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "comm_pct": {
+     "mean": -0.07205764266184644,
+     "ci95": [
+      -0.45323082576639706,
+      0.25756444786986776
+     ],
+     "median": -0.020506550089010034,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    }
+   }
+  },
+  "only_shadow": {
+   "mean": {
+    "comm_pct": 67.31959572411365,
+    "blackout_min": 386.8814411271502,
+    "longest_blackout_min": 196.72870554427507,
+    "length_m": 10962.031919022034,
+    "time_h": 20.349434109300113,
+    "energy_drive_wh": 410.1524120442758,
+    "energy_net_wh": 617.2117970681427,
+    "illumination_pct": 41.08910271856466,
+    "min_battery_wh": 266.24645654730546,
+    "slope_exposure_m": 5245.064030267288,
+    "risk_cost": 8085.508802595661
+   },
+   "feasible_pct": 75.0,
+   "paired_diff": {
+    "length_m": {
+     "mean": 93.93398282201952,
+     "ci95": [
+      0.0,
+      281.8019484660572
+     ],
+     "median": 9.094947017729282e-13,
+     "pairs_up": 1,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "slope_exposure_m": {
+     "mean": -117.30970388562838,
+     "ci95": [
+      -1509.5562748477148,
+      1386.180553784104
+     ],
+     "median": -228.55339059327434,
+     "pairs_up": 1,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 3.0768886518940093,
+     "ci95": [
+      -0.7379530613926875,
+      10.19831335988222
+     ],
+     "median": -0.2785643757776768,
+     "pairs_up": 1,
+     "pairs_down": 2,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": -178.01337085219075,
+     "ci95": [
+      -357.4374773715428,
+      -1.6398069428355484
+     ],
+     "median": -118.28169243763148,
+     "pairs_up": 0,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": 3.9521044553368263,
+     "ci95": [
+      0.0,
+      7.904208910673653
+     ],
+     "median": 2.740516906535877,
+     "pairs_up": 2,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "comm_pct": {
+     "mean": 0.14515885470065015,
+     "ci95": [
+      -0.21994322757517892,
+      0.6510741098142709
+     ],
+     "median": 0.0043456818628584415,
+     "pairs_up": 2,
+     "pairs_down": 1,
+     "n_pairs": 4
+    }
+   }
+  },
+  "only_comm": {
+   "mean": {
+    "comm_pct": 67.37415015514257,
+    "blackout_min": 385.364115178458,
+    "longest_blackout_min": 196.95056509887894,
+    "length_m": 10906.486283848335,
+    "time_h": 20.2571968219414,
+    "energy_drive_wh": 408.7228794955399,
+    "energy_net_wh": 1035.9953207299302,
+    "illumination_pct": 29.982262971452432,
+    "min_battery_wh": 146.87885191049017,
+    "slope_exposure_m": 4639.886360737624,
+    "risk_cost": 7936.026233038245
+   },
+   "feasible_pct": 75.0,
+   "paired_diff": {
+    "length_m": {
+     "mean": 38.38834764832018,
+     "ci95": [
+      9.094947017729282e-13,
+      93.1980515339485
+     ],
+     "median": 14.644660940674385,
+     "pairs_up": 2,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "slope_exposure_m": {
+     "mean": -722.4873734152925,
+     "ci95": [
+      -1125.3679656440372,
+      -220.34271247461947
+     ],
+     "median": -821.7514421272208,
+     "pairs_up": 1,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "energy_drive_wh": {
+     "mean": 1.6473561031580743,
+     "ci95": [
+      0.028971258532308752,
+      4.3371994697233305
+     ],
+     "median": 0.5758975812185838,
+     "pairs_up": 3,
+     "pairs_down": 1,
+     "n_pairs": 4
+    },
+    "energy_net_wh": {
+     "mean": 240.77015280959674,
+     "ci95": [
+      52.89425247500611,
+      428.64605314418736
+     ],
+     "median": 263.27192260863575,
+     "pairs_up": 4,
+     "pairs_down": 0,
+     "n_pairs": 4
+    },
+    "illumination_pct": {
+     "mean": -7.154735291775406,
+     "ci95": [
+      -14.504215542790387,
+      -1.1218498624749547
+     ],
+     "median": -5.013943509182204,
+     "pairs_up": 0,
+     "pairs_down": 3,
+     "n_pairs": 4
+    },
+    "comm_pct": {
+     "mean": 0.19971328572956715,
+     "ci95": [
+      -0.1742948198446932,
+      0.5737213913038275
+     ],
+     "median": 0.2081707382717113,
+     "pairs_up": 2,
+     "pairs_down": 2,
+     "n_pairs": 4
+    }
+   }
+  }
+ },
+ "astar_vs_dijkstra": {
+  "max_abs_cost_diff_m": 0.0,
+  "astar_expanded": 10521.0,
+  "dijkstra_expanded": 30817.25,
+  "astar_s": 0.032322014500095975,
+  "dijkstra_s": 0.06818645974271931
+ },
+ "unconstrained_straight_line": {
+  "pairs_crossing_impassable": 4,
+  "mean_fraction_impassable": 0.19656079945788457,
+  "mean_shortest_over_straight": 1.5437832985813085
+ },
+ "runtime_s": 85.47820520401001
+}

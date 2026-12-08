@@ -1,0 +1,98 @@
+import { useEffect, useState } from "react";
+import { cached, post, useAsync, fmt, shortUtc } from "../api";
+import MoonGlobe from "../components/MoonGlobe";
+import TerrainView from "../components/TerrainView";
+import { Panel, Metric, Table, Status, Plot, SERIES } from "../components/ui";
+import { TransferPlot } from "./RocketLab";
+import { STRATEGY_COLORS } from "./RoverLab";
+
+export default function MissionControl() {
+  const mission = useAsync(() => cached("/api/mission"), []);
+  const analytics = useAsync(() => cached("/api/orbit/analytics"), []);
+  const status = useAsync(() => cached("/api/orbit/status"), []);
+  const [chosen, setPhase] = useState<number | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const m = mission.data;
+  const phases: any[] = m?.timeline.phases ?? [];
+  // Open on the rover traverse (3D terrain); "Play mission" restarts from launch.
+  const phase = chosen ?? Math.max(0, phases.findIndex((x) => x.id === "rover"));
+  useEffect(() => {
+    if (!playing || !phases.length) return;
+    const id = setInterval(() => setPhase((c) => { const i = c ?? 0; if (i >= phases.length - 1) { setPlaying(false); return i; } return i + 1; }), 4500);
+    return () => clearInterval(id);
+  }, [playing, phases.length]);
+  const p = phases[phase];
+  const s = m?.summary, a = analytics.data;
+  return (
+    <>
+      <Status loading={mission.loading} error={mission.error} />
+      <div className="metrics six">
+        <Metric label="Catalogued objects (real)" value={a ? a.total.toLocaleString() : "—"} />
+        <Metric label="In low Earth orbit (real)" value={a ? a.by_regime.LEO.toLocaleString() : "—"} />
+        <Metric label="Parking orbit (sim)" value={s ? `${fmt(s.orbit.perigee_km, 0)} × ${fmt(s.orbit.apogee_km, 0)}` : "—"} unit="km" tone={s?.orbit.achieved ? "good" : s ? "bad" : undefined} />
+        <Metric label="TLI Δv / flight time (sim)" value={s ? `${fmt(s.dv_tli_ms, 0)} m/s · ${fmt(s.tof_h, 0)} h` : "—"} />
+        <Metric label="Relay availability (sim)" value={s ? fmt(s.relay_availability_pct) : "—"} unit="%" />
+        <Metric label="Rover traverse (sim)" value={s?.rover ? `${fmt(s.rover.length_m / 1000, 1)} km · ${fmt(s.rover.time_h, 1)} h` : "—"} tone={s?.rover ? (s.rover.feasible ? "good" : "bad") : undefined} />
+      </div>
+      {s?.rover_error && <div className="note bad">Rover phase unavailable: {s.rover_error}</div>}
+      {m && <>
+        <div className="timeline">
+          <button className="primary" onClick={() => { if (!playing) setPhase(chosen === null || phase >= phases.length - 1 ? 0 : phase); setPlaying(!playing); }}>{playing ? "❚❚ Pause" : "▶ Play mission"}</button>
+          {phases.map((x, i) => (
+            <button key={x.id} className={`phase ${i === phase ? "on" : ""} ${i < phase ? "done" : ""}`} onClick={() => { setPlaying(false); setPhase(i); }}>
+              <small>{x.t_rel_h < 1 ? `T+${fmt(x.t_rel_h * 60, 0)} min` : `T+${fmt(x.t_rel_h, 0)} h`}</small>{x.name}
+            </button>))}
+        </div>
+        <div className="split wide">
+          <Panel className="viewport" title={<>Phase {phase + 1}: {p.name} <span className="tag sim">SIMULATED</span></>} extra={<span className="muted">{shortUtc(p.start_utc)}</span>}>
+            <p className="phase-desc">{p.description}</p>
+            <PhaseView view={p.view} mission={m} />
+          </Panel>
+          <Panel title="Integrated event log">
+            <Table max={560} cols={["T+ h", "Phase", "Event"]} rows={m.timeline.events.map((e: any) => [
+              <span className={e.phase === p.id ? "hl" : ""}>{fmt(e.t_rel_h, 2)}</span>, e.phase, <span className={`ev ${e.kind}`}>{e.text}</span>])} />
+          </Panel>
+        </div>
+        <Panel title="How the pieces connect">
+          <div className="chain">
+            <div><span className="tag real">REAL</span><b>Earth orbital environment</b><p>{status.data ? `CelesTrak GP, retrieved ${shortUtc(status.data.retrieved_utc)}` : "CelesTrak GP"}. Parking-orbit neighbourhood population gives launch context only.</p><a href="#/earth">Open →</a></div>
+            <div><span className="tag sim">SIM</span><b>Launch and transfer</b><p>Two-body ascent with drag and staging, then a planar Earth–Moon integration.</p><a href="#/rocket">Open →</a></div>
+            <div><span className="tag sim">SIM</span><b>Lunar relays</b><p>Hypothetical Moon-centred constellation. Unrelated to the Earth catalogue.</p><a href="#/lunar">Open →</a></div>
+            <div><span className="tag real">REAL DEM</span><b>Rover exploration</b><p>LOLA terrain; route cost couples slope, energy, sunlight and relay visibility.</p><a href="#/rover">Open →</a></div>
+          </div>
+        </Panel>
+      </>}
+    </>
+  );
+}
+
+function PhaseView({ view, mission }: { view: string; mission: any }) {
+  const sc = mission.scenario;
+  const ascent = useAsync(async () => (view === "rocket" ? post("/api/rocket/simulate", {}) : null), [view]);
+  const transfer = useAsync(async () => (view === "transfer" ? cached(`/api/transfer?parking_alt_km=${sc.parking_orbit.alt_km}`) : null), [view]);
+  const lunar = useAsync(async () => view === "lunar" ? Promise.all([post("/api/lunar/propagate", { duration_h: 24, step_s: 300, config: sc.constellation }), post("/api/lunar/coverage", { config: sc.constellation })]) : null, [view]);
+  const rover = useAsync(async () => view === "rover" ? Promise.all([cached("/api/terrain/grid?size=256"), cached("/api/rover/default").then((d) => post("/api/rover/plan", { request: d }))]) : null, [view]);
+  const [tick, setTick] = useState(0);
+  useEffect(() => { const id = setInterval(() => setTick((t) => t + 1), 60); return () => clearInterval(id); }, []);
+  if (view === "rocket") {
+    const x = ascent.data?.series;
+    return x ? <div className="stage-wrap tall"><Plot height={260} data={[{ x: x.downrange_km, y: x.alt_km, line: { color: SERIES[1], width: 3 }, name: "trajectory" }]} layout={{ xaxis: { title: "downrange km" }, yaxis: { title: "altitude km" } }} />
+      <Plot height={250} data={[{ x: x.t_s, y: x.vel_ms, name: "velocity m/s" }, { x: x.t_s, y: x.alt_km, name: "altitude km", yaxis: "y2" }]} layout={{ xaxis: { title: "t (s)" }, yaxis: { title: "m/s" }, yaxis2: { overlaying: "y", side: "right", showgrid: false } }} /></div>
+      : <Status loading error={ascent.error} />;
+  }
+  if (view === "transfer") return transfer.data ? <div className="stage-wrap tall"><TransferPlot tr={transfer.data} height={520} /></div> : <Status loading error={transfer.error} />;
+  if (view === "lunar") {
+    if (!lunar.data) return <Status loading error={lunar.error} />;
+    const [orb, cov] = lunar.data;
+    return <div className="stage-wrap tall"><MoonGlobe sats={orb.satellites} index={Math.floor(tick) % orb.t_s.length} site={cov.site} grid={cov.grid} mask={sc.constellation.mask_deg} /></div>;
+  }
+  if (!rover.data) return <Status loading error={rover.error} />;
+  const [grid, plan] = rover.data;
+  const full = plan.strategies.find((s: any) => s.key === "full" && s.found) ?? plan.strategies.find((s: any) => s.found);
+  const f = (tick % 300) / 299;
+  return <div className="stage-wrap tall">
+    <TerrainView grid={grid} overlay="elevation" start={plan.start} goal={plan.goal}
+      routes={full ? [{ key: full.key, color: STRATEGY_COLORS[full.key], uv: full.path_uv }] : []}
+      rover={full ? { uv: full.path_uv, fraction: f, blackout: full.profile.visible_relays[Math.floor(f * (full.profile.visible_relays.length - 1))] === 0 } : null} />
+  </div>;
+}

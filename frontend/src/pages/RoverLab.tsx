@@ -1,0 +1,96 @@
+import { useEffect, useMemo, useState } from "react";
+import { cached, post, useAsync, fmt } from "../api";
+import TerrainView, { Overlay, RAMPS, range } from "../components/TerrainView";
+import { Panel, Metric, Plot, Table, Status, Num, SERIES } from "../components/ui";
+
+export const STRATEGY_COLORS: Record<string, string> = { shortest: "#ffffff", terrain: "#E69F00", energy_solar: "#F0E442", full: "#2ee6c8", dijkstra: "#CC79A7", rrt_star: "#CC79A7" };
+const OVERLAYS: [Overlay, string][] = [["elevation", "Elevation"], ["slope", "Slope"], ["roughness", "Roughness"], ["hazard", "Hazards"], ["illumination", "Illumination"], ["comm", "Relay availability"]];
+
+export default function RoverLab() {
+  const meta = useAsync(() => cached("/api/terrain/meta"), []);
+  const grid = useAsync(() => cached("/api/terrain/grid?size=256"), []);
+  const def = useAsync(() => cached("/api/rover/default"), []);
+  const [overlay, setOverlay] = useState<Overlay>("elevation");
+  const [rover, setRover] = useState<any>();
+  const [request, setRequest] = useState<any>();
+  const [picking, setPicking] = useState<"start" | "goal" | null>(null);
+  const [hidden, setHidden] = useState<Record<string, boolean>>({});
+  const [key, setKey] = useState("full");
+  const [fraction, setFraction] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  useEffect(() => { if (def.data) { setRover(structuredClone(def.data)); setRequest(def.data); } }, [def.data]);
+  const plan = useAsync(async () => (request ? post("/api/rover/plan", { request }) : null), [request]);
+  useEffect(() => {
+    if (!playing) return;
+    const id = setInterval(() => setFraction((f) => (f >= 1 ? 0 : f + 0.004)), 50);
+    return () => clearInterval(id);
+  }, [playing]);
+
+  const strategies: any[] = plan.data?.strategies ?? [];
+  const active = strategies.find((s) => s.key === key && s.found) ?? strategies.find((s) => s.found);
+  const routes = useMemo(() => strategies.filter((s) => s.found && !hidden[s.key]).map((s) => ({ key: s.key, color: STRATEGY_COLORS[s.key] ?? "#CC79A7", uv: s.path_uv })), [plan.data, hidden]); // eslint-disable-line
+  const prof = active?.profile;
+  const at = prof ? Math.min(prof.t_s.length - 1, Math.floor(fraction * (prof.t_s.length - 1))) : 0;
+  if (!rover) return <Status loading={def.loading} error={def.error} />;
+  const m = meta.data, g = grid.data;
+  const values = g ? (overlay === "elevation" ? g.elevation_m : null) : null;
+  const [elo, ehi] = values ? range(values) : [0, 0];
+  const num = (label: string, k: string, step = 1) => <Num key={k} label={label} value={rover[k]} step={step} onChange={(v) => setRover({ ...rover, [k]: v })} />;
+  return (
+    <>
+      {m && <div className={`note ${m.is_synthetic ? "bad" : ""}`}>
+        <span className={`tag ${m.is_synthetic ? "sim" : "real"}`}>{m.is_synthetic ? "SYNTHETIC TEST TERRAIN" : "REAL LOLA ELEVATION"}</span>{" "}
+        {m.product} · working grid {fmt(m.resolution_m)} m/px (native {fmt(m.native_resolution_m)} m) · centre {fmt(m.center.lat, 3)}°, {fmt(m.center.lon, 2)}° · relief {fmt(m.elev_min_m, 0)} to {fmt(m.elev_max_m, 0)} m
+      </div>}
+      <div className="split wide">
+        <Panel className="viewport" title="Reconstructed surface and candidate routes"
+          extra={OVERLAYS.map(([k, l]) => <button key={k} className={overlay === k ? "on" : ""} onClick={() => setOverlay(k)}>{l}</button>)}>
+          <div className="stage-wrap tall">
+            {g && <TerrainView grid={g} overlay={overlay} routes={routes} start={rover.start} goal={rover.goal}
+              rover={active ? { uv: active.path_uv, fraction, blackout: prof.visible_relays[at] === 0 } : null}
+              onPickUv={picking ? (u, v) => { setRover({ ...rover, [picking]: [u, v] }); setPicking(picking === "start" ? "goal" : null); } : undefined} />}
+            <div className="colorbar"><span>{overlay === "elevation" ? `${fmt(elo, 0)} m` : overlay === "slope" ? "0°" : overlay === "hazard" ? "safe" : "low"}</span>
+              <i style={{ background: `linear-gradient(90deg, ${RAMPS[overlay].join(",")})` }} />
+              <span>{overlay === "elevation" ? `${fmt(ehi, 0)} m` : overlay === "slope" ? "≥30°" : overlay === "hazard" ? "hazard" : "high"}</span></div>
+            <div className="overlay-legend">{strategies.map((s) => <span key={s.key} className="click" style={{ opacity: hidden[s.key] ? 0.4 : 1 }} onClick={() => setHidden({ ...hidden, [s.key]: !hidden[s.key] })}><i style={{ background: STRATEGY_COLORS[s.key] }} />{s.label}</span>)}</div>
+            <Status loading={grid.loading || plan.loading} error={grid.error || plan.error} />
+          </div>
+          <div className="timebar">
+            <button onClick={() => setPlaying(!playing)}>{playing ? "Pause" : "Drive"}</button>
+            <input type="range" min={0} max={1} step={0.002} value={fraction} onChange={(e) => { setPlaying(false); setFraction(Number(e.target.value)); }} />
+            <span className="mono">{prof ? `T+${fmt(prof.t_s[at] / 3600, 2)} h · ${fmt(prof.dist_m[at] / 1000, 2)} km · slope ${fmt(prof.slope_deg[at])}° · battery ${fmt(prof.battery_wh[at], 0)} Wh · relays ${prof.visible_relays[at]} · ${prof.sunlit[at] ? "sunlit" : "shadow"}` : "—"}</span>
+          </div>
+        </Panel>
+        <Panel title={<>Rover and cost weights <span className="tag sim">SIMULATED ROVER</span></>}
+          extra={<><button onClick={() => { setRover(structuredClone(def.data)); setRequest(def.data); }}>Reset</button><button className="primary" disabled={plan.loading} onClick={() => setRequest(structuredClone(rover))}>Plan routes</button></>}>
+          <div className="toolbar">
+            <button className={picking === "start" ? "on" : ""} onClick={() => setPicking(picking === "start" ? null : "start")}>Set start on map</button>
+            <button className={picking === "goal" ? "on" : ""} onClick={() => setPicking(picking === "goal" ? null : "goal")}>Set goal on map</button>
+          </div>
+          <div className="fields">
+            {num("Mass kg", "mass_kg", 10)}{num("Speed m/s", "speed_mps", 0.05)}{num("Max slope °", "max_slope_deg")}
+            {num("Length m", "length_m", 0.1)}{num("Width m", "width_m", 0.1)}{num("Battery Wh", "battery_wh", 100)}
+            {num("Solar W", "solar_w", 10)}{num("Hotel load W", "hotel_w", 5)}{num("Comm load W", "comm_w", 5)}
+          </div>
+          <h4>Weights</h4>
+          <div className="fields">{Object.entries(rover.weights).map(([k, v]: any) => <Num key={k} label={k.replace(/_/g, " ")} value={v} step={0.25} onChange={(x) => setRover({ ...rover, weights: { ...rover.weights, [k]: x } })} />)}</div>
+          <ul className="muted">{plan.data?.assumptions?.map((a: string) => <li key={a}>{a}</li>)}</ul>
+        </Panel>
+      </div>
+      <Panel title="Route comparison (identical start, goal, rover and relay set)">
+        <Table cols={["Strategy", "Length km", "Time h", "Max slope", "Slope exposure m", "Risk cost", "Net energy Wh", "Min battery Wh", "Sunlit %", "Relay %", "Blackout min", "Feasible"]}
+          selected={strategies.findIndex((s) => s.key === active?.key)} onRow={(i) => { setKey(strategies[i].key); setFraction(0); }}
+          rows={strategies.map((s) => { const x = s.metrics; const name = <><i className="swatch" style={{ background: STRATEGY_COLORS[s.key] }} />{s.label}</>;
+            return !s.found ? [name, "no path", "", "", "", "", "", "", "", "", "", "no"] :
+              [name, fmt(x.length_m / 1000, 2), fmt(x.time_h, 2), `${fmt(x.max_slope_deg)}°`, fmt(x.slope_exposure_m, 0), fmt(x.risk_cost, 0), fmt(x.energy_net_wh, 0), fmt(x.min_battery_wh, 0), fmt(x.illumination_pct), fmt(x.comm_pct), fmt(x.blackout_min, 0), x.feasible ? "yes" : "NO"]; })} />
+        <p className="muted">A single start/goal pair is an illustration. See Mission Analytics for the statistics over many pairs.</p>
+      </Panel>
+      {prof && <div className="grid3">
+        <Panel title="Elevation profile"><Plot height={200} data={strategies.filter((s) => s.found).map((s) => ({ x: s.profile.dist_m.map((d: number) => d / 1000), y: s.profile.elev_m, name: s.label, line: { color: STRATEGY_COLORS[s.key], width: 1.4 } }))} layout={{ showlegend: false, xaxis: { title: "km" }, yaxis: { title: "m" } }} /></Panel>
+        <Panel title="Battery state"><Plot height={200} data={strategies.filter((s) => s.found).map((s) => ({ x: s.profile.t_s.map((d: number) => d / 3600), y: s.profile.battery_wh, name: s.label, line: { color: STRATEGY_COLORS[s.key], width: 1.4 } }))} layout={{ showlegend: false, xaxis: { title: "hours" }, yaxis: { title: "Wh" } }} /></Panel>
+        <Panel title={`Visible relays · ${active.label}`}><Plot height={200} data={[{ x: prof.t_s.map((d: number) => d / 3600), y: prof.visible_relays, line: { shape: "hv", color: SERIES[0] } }]} layout={{ xaxis: { title: "hours" }, yaxis: { dtick: 1, rangemode: "tozero" } }} /></Panel>
+      </div>}
+      {active && <Panel title="Route events"><Table max={200} cols={["T+ h", "Type", "Event"]} rows={active.events.map((e: any) => [fmt(e.t_s / 3600, 2), e.kind, e.text])} /></Panel>}
+    </>
+  );
+}

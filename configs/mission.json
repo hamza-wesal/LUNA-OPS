@@ -7,12 +7,12 @@
   "ground_station": {"name": "Delhi (demonstration, manually entered)", "lat": 28.6139, "lon": 77.2090, "alt_m": 216},
   "parking_orbit": {"alt_km": 200, "inc_deg": 28.5, "raan_deg": 0, "ecc": 0.0},
   "constellation": {
-    "name": "Illustrative polar relay set",
+    "name": "Illustrative frozen-condition elliptical relay set",
     "mask_deg": 10,
     "satellites": [
-      {"id": "LR-1", "alt_peri_km": 500, "alt_apo_km": 8000, "inc_deg": 90, "raan_deg": 0,   "argp_deg": 90, "mean_anomaly_deg": 0},
-      {"id": "LR-2", "alt_peri_km": 500, "alt_apo_km": 8000, "inc_deg": 90, "raan_deg": 0,   "argp_deg": 90, "mean_anomaly_deg": 180},
-      {"id": "LR-3", "alt_peri_km": 500, "alt_apo_km": 8000, "inc_deg": 90, "raan_deg": 90,  "argp_deg": 90, "mean_anomaly_deg": 90}
+      {"id": "LR-1", "alt_peri_km": 500, "alt_apo_km": 8000, "inc_deg": 52.85, "raan_deg": 0,   "argp_deg": 90, "mean_anomaly_deg": 0},
+      {"id": "LR-2", "alt_peri_km": 500, "alt_apo_km": 8000, "inc_deg": 52.85, "raan_deg": 0,   "argp_deg": 90, "mean_anomaly_deg": 180},
+      {"id": "LR-3", "alt_peri_km": 500, "alt_apo_km": 8000, "inc_deg": 52.85, "raan_deg": 90,  "argp_deg": 90, "mean_anomaly_deg": 90}
     ]
   }
 }

@@ -1,0 +1,11 @@
+station,lat_deg,id,name,passes_72h,mean_duration_s,max_duration_s,best_el_deg,total_contact_min
+"Delhi (demonstration, manually entered)",28.6139,25544,ISS (ZARYA),10,320.4,398.9,72.67,53.4
+"Delhi (demonstration, manually entered)",28.6139,43013,NOAA 20 (JPSS-1),11,518.4,645.9,82.6,95.0
+Bengaluru,12.97,25544,ISS (ZARYA),9,285.7,394.6,68.64,42.9
+Bengaluru,12.97,43013,NOAA 20 (JPSS-1),11,466.8,645.3,83.0,85.6
+Svalbard,78.23,25544,ISS (ZARYA),0,,,,0.0
+Svalbard,78.23,43013,NOAA 20 (JPSS-1),37,547.2,652.8,89.16,337.5
+Quito,-0.18,25544,ISS (ZARYA),8,324.1,399.1,72.38,43.2
+Quito,-0.18,43013,NOAA 20 (JPSS-1),10,479.7,644.2,80.02,80.0
+Punta Arenas,-53.16,25544,ISS (ZARYA),14,340.6,414.5,69.31,79.5
+Punta Arenas,-53.16,43013,NOAA 20 (JPSS-1),17,491.5,655.0,69.08,139.2
