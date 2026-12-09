@@ -40,7 +40,7 @@ export default function RoverLab() {
     <>
       {m && <div className={`note ${m.is_synthetic ? "bad" : ""}`}>
         <span className={`tag ${m.is_synthetic ? "sim" : "real"}`}>{m.is_synthetic ? "SYNTHETIC TEST TERRAIN" : "REAL LOLA ELEVATION"}</span>{" "}
-        {m.product} · working grid {fmt(m.resolution_m)} m/px (native {fmt(m.native_resolution_m)} m) · centre {fmt(m.center.lat, 3)}°, {fmt(m.center.lon, 2)}° · relief {fmt(m.elev_min_m, 0)} to {fmt(m.elev_max_m, 0)} m
+        {m.product} · working grid {fmt(m.resolution_m)} m/px (nominal product {fmt(m.nominal_resolution_m)} m, ~{fmt((m.interpolated_fraction ?? 0) * 100, 0)} % interpolated) · centre {fmt(m.center.lat, 3)}°, {fmt(m.center.lon, 2)}° · relief {fmt(m.elev_min_m, 0)} to {fmt(m.elev_max_m, 0)} m
       </div>}
       <div className="split wide">
         <Panel className="viewport" title="Reconstructed surface and candidate routes"

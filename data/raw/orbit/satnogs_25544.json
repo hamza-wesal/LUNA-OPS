@@ -1,0 +1,406 @@
+{
+ "url": "https://db.satnogs.org/api/transmitters/?format=json&satellite__norad_cat_id=25544",
+ "retrieved_utc": "2026-12-08T22:55:03Z",
+ "transmitters": [
+  {
+   "description": "Mode V APRS",
+   "downlink_low": 145825000,
+   "mode": "AFSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2019-06-16T08:49:33.586159Z"
+  },
+  {
+   "description": "Mode V/V FM (crew R2+3)",
+   "downlink_low": 145800000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2019-06-16T08:49:47.011031Z"
+  },
+  {
+   "description": "Mode V/V FM (crew R1)",
+   "downlink_low": 145800000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2019-06-16T08:49:41.562574Z"
+  },
+  {
+   "description": "TEMP Off-Frequency SSTV",
+   "downlink_low": 145480000,
+   "mode": "SSTV",
+   "status": "inactive",
+   "alive": false,
+   "updated": "2019-06-16T10:00:49.379471Z"
+  },
+  {
+   "description": "VHF-1 Soyuz Communication - FMN",
+   "downlink_low": 143625000,
+   "mode": "FMN",
+   "status": "active",
+   "alive": true,
+   "updated": "2019-06-16T10:00:49.376695Z"
+  },
+  {
+   "description": "VHF-2 Soyuz Communication - FMN",
+   "downlink_low": 130167000,
+   "mode": "FMN",
+   "status": "active",
+   "alive": true,
+   "updated": "2019-06-16T10:00:49.373635Z"
+  },
+  {
+   "description": "Tomsk-TPU-120",
+   "downlink_low": 437023000,
+   "mode": "FM",
+   "status": "inactive",
+   "alive": false,
+   "updated": "2019-06-16T10:21:44.389666Z"
+  },
+  {
+   "description": "Tanusha FM",
+   "downlink_low": 437050000,
+   "mode": "FM",
+   "status": "inactive",
+   "alive": false,
+   "updated": "2019-06-16T10:21:44.387049Z"
+  },
+  {
+   "description": "Soyuz / Orlan space suit",
+   "downlink_low": 121750000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2019-10-22T14:35:18.799014Z"
+  },
+  {
+   "description": "Mystery transmitter 137.6257MHz",
+   "downlink_low": 137625700,
+   "mode": "CW",
+   "status": "active",
+   "alive": true,
+   "updated": "2020-03-19T16:41:06.776790Z"
+  },
+  {
+   "description": "ISS CCSDS Data 1",
+   "downlink_low": 2265000000,
+   "mode": "QPSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2020-06-28T18:10:33.036249Z"
+  },
+  {
+   "description": "Mode V/V APRS",
+   "downlink_low": 145825000,
+   "mode": "AFSK",
+   "status": "inactive",
+   "alive": false,
+   "updated": "2020-09-15T19:55:47.759547Z"
+  },
+  {
+   "description": "IORS Telemetry",
+   "downlink_low": 437800000,
+   "mode": "FSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2020-09-15T19:59:24.746266Z"
+  },
+  {
+   "description": "ICARUS Animal-Tracker Experiment",
+   "downlink_low": 468100000,
+   "mode": "PSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2020-10-06T06:59:49.781822Z"
+  },
+  {
+   "description": "UHF School Contact Downlink (Backup During SSTV event)",
+   "downlink_low": 437525000,
+   "mode": "FM",
+   "status": "inactive",
+   "alive": false,
+   "updated": "2021-06-27T19:12:30.381829Z"
+  },
+  {
+   "description": "Control Module \"Zarya\"",
+   "downlink_low": 632000000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2021-07-26T13:17:12.711058Z"
+  },
+  {
+   "description": "Service Module \"Zvezda\" (Upper side band)",
+   "downlink_low": 630128000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2021-08-13T12:37:51.818946Z"
+  },
+  {
+   "description": "Mode U - Possibly Voice",
+   "downlink_low": 435400000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2022-06-06T19:52:07.352453Z"
+  },
+  {
+   "description": "Suit 1",
+   "downlink_low": 121100000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2022-08-16T13:27:59.161675Z"
+  },
+  {
+   "description": "Suit 2",
+   "downlink_low": 121275000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2022-08-16T13:28:08.640309Z"
+  },
+  {
+   "description": "Mode U/V FM Voice",
+   "downlink_low": 145800000,
+   "mode": "FM",
+   "status": "inactive",
+   "alive": false,
+   "updated": "2022-08-16T13:28:17.879999Z"
+  },
+  {
+   "description": "Mode U APRS Digi",
+   "downlink_low": 437550000,
+   "mode": "AFSK",
+   "status": "inactive",
+   "alive": false,
+   "updated": "2022-08-16T13:28:28.122540Z"
+  },
+  {
+   "description": "EMU Alt",
+   "downlink_low": 417100000,
+   "mode": "FSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2022-12-19T16:19:02.167841Z"
+  },
+  {
+   "description": "Mode S1",
+   "downlink_low": 2425000000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-01-01T16:24:22.743834Z"
+  },
+  {
+   "description": "Mode S2",
+   "downlink_low": 2375000000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-01-01T16:24:32.254334Z"
+  },
+  {
+   "description": "EVA/WVS",
+   "downlink_low": 400575000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-01-01T16:24:44.974629Z"
+  },
+  {
+   "description": "Rassvet",
+   "downlink_low": 637500000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-01-01T16:24:50.681528Z"
+  },
+  {
+   "description": "CUCU (SpaceX COTS UHF Communication Unit)",
+   "downlink_low": 400500000,
+   "mode": "BPSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-02-17T09:46:22.927919Z"
+  },
+  {
+   "description": "SpaceX Dragon Wideband Telemetry",
+   "downlink_low": 2205500000,
+   "mode": "BPSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-02-17T09:46:31.327304Z"
+  },
+  {
+   "description": "SpaceX Dragon narrowband telemetry",
+   "downlink_low": 2216000000,
+   "mode": "BPSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-02-17T09:46:38.336579Z"
+  },
+  {
+   "description": "SpaceX Falcon Wideband Telemetry",
+   "downlink_low": 2213500000,
+   "mode": "BPSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-02-17T09:46:49.565416Z"
+  },
+  {
+   "description": "Suit 3",
+   "downlink_low": 139208000,
+   "mode": "FMN",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-08-09T17:24:00.562015Z"
+  },
+  {
+   "description": "CW Soyuz-TM and Progress M1 beacon",
+   "downlink_low": 922750000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-08-23T10:47:21.861252Z"
+  },
+  {
+   "description": "Soyuz-TM and Progress M-1 TLM",
+   "downlink_low": 166000000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-08-23T10:47:04.637939Z"
+  },
+  {
+   "description": "Regul",
+   "downlink_low": 922763000,
+   "mode": "CW",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-08-23T10:54:20.557852Z"
+  },
+  {
+   "description": "TORU S1",
+   "downlink_low": 2860000000,
+   "mode": "AM",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-08-23T10:58:03.956697Z"
+  },
+  {
+   "description": "Toru S2",
+   "downlink_low": 2725000000,
+   "mode": "AM",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-08-23T10:58:03.953561Z"
+  },
+  {
+   "description": "Kvant",
+   "downlink_low": 768975000,
+   "mode": "FMN",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-08-23T11:00:44.673852Z"
+  },
+  {
+   "description": "Falcon 9 CCSDS 2272.5",
+   "downlink_low": 2272500000,
+   "mode": "GMSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-08-29T12:02:31.812481Z"
+  },
+  {
+   "description": "Falcon 9 CCSDS 2232.5",
+   "downlink_low": 2232500000,
+   "mode": "GMSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-08-29T12:02:37.744664Z"
+  },
+  {
+   "description": "EMU (695000)",
+   "downlink_low": 414200000,
+   "mode": "FSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-10-13T08:28:01.378258Z"
+  },
+  {
+   "description": "Mode U - SSTV",
+   "downlink_low": 437800000,
+   "mode": "SSTV",
+   "status": "active",
+   "alive": true,
+   "updated": "2023-12-26T16:24:47.540875Z"
+  },
+  {
+   "description": "Mode S - HamTV DVB-S",
+   "downlink_low": 2395000000,
+   "mode": "DVB-S2",
+   "status": "active",
+   "alive": true,
+   "updated": "2024-04-05T08:02:18.684858Z"
+  },
+  {
+   "description": "Mode PD120 FRAM2 Ham ISS simulation",
+   "downlink_low": 437550000,
+   "mode": "SSTV",
+   "status": "inactive",
+   "alive": false,
+   "updated": "2025-02-17T23:02:09.569094Z"
+  },
+  {
+   "description": "Mode U - Imaging",
+   "downlink_low": 437800000,
+   "mode": "SSTV",
+   "status": "inactive",
+   "alive": false,
+   "updated": "2025-02-24T22:30:43.778606Z"
+  },
+  {
+   "description": "Mode V/U FM - Voice Repeater CTCSS 67.0 Hz",
+   "downlink_low": 437800000,
+   "mode": "FM",
+   "status": "active",
+   "alive": true,
+   "updated": "2025-07-02T07:57:46.303644Z"
+  },
+  {
+   "description": "Mode V Imaging",
+   "downlink_low": 145800000,
+   "mode": "SSTV",
+   "status": "active",
+   "alive": true,
+   "updated": "2025-10-02T07:54:48.115415Z"
+  },
+  {
+   "description": "Mode U APRS test",
+   "downlink_low": 437825000,
+   "mode": "AFSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2026-02-24T15:14:14.178342Z"
+  },
+  {
+   "description": "Mode U - SSTV - Robot-36",
+   "downlink_low": 437550000,
+   "mode": "SSTV",
+   "status": "active",
+   "alive": true,
+   "updated": "2026-05-07T23:47:31.052011Z"
+  },
+  {
+   "description": "Ku Band Digital Data Downlink",
+   "downlink_low": 15003400000,
+   "mode": "QPSK",
+   "status": "active",
+   "alive": true,
+   "updated": "2026-06-27T22:16:34.630420Z"
+  }
+ ]
+}

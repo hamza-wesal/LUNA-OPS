@@ -78,7 +78,9 @@
  ],
  "newest_epoch": "2026-12-12T02:37:22Z",
  "oldest_epoch": "2026-11-09T03:23:11Z",
- "median_age_h": 11.39,
+ "median_age_h": 19.55,
+ "n_epoch_after_now": 5,
+ "epoch_note": "A few catalogue entries carry predicted elements with epochs later than the retrieval time; their data age is shown as 0.",
  "stale": false,
  "model": "SGP4",
  "disclaimer": "Positions are SGP4 propagations of public CelesTrak GP mean elements, not GPS telemetry or operator ephemerides. Accuracy is typically of order kilometres near the element epoch and degrades with age and manoeuvres. Not for operational use."

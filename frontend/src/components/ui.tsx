@@ -66,8 +66,8 @@ export function Plot({ data, layout = {}, height = 240 }: { data: any[]; layout?
 
 /** Minimal markdown renderer for our own experiment summaries (no raw HTML). */
 export function Markdown({ text }: { text: string }) {
-  const inline = (s: string) => s.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((p, i) =>
-    p.startsWith("**") ? <b key={i}>{p.slice(2, -2)}</b> : p.startsWith("`") ? <code key={i}>{p.slice(1, -1)}</code> : p);
+  const inline = (s: string) => s.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g).map((p, i) =>
+    p.startsWith("**") ? <b key={i}>{p.slice(2, -2)}</b> : /^\*[^*]+\*$/.test(p) ? <i key={i}>{p.slice(1, -1)}</i> : p.startsWith("`") ? <code key={i}>{p.slice(1, -1)}</code> : p);
   const lines = text.split("\n");
   const out: ReactNode[] = [];
   for (let i = 0; i < lines.length; i++) {

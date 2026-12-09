@@ -57,6 +57,9 @@ def catalog_status() -> dict:
         "newest_epoch": cat.epoch[int(np.argmax(cat.epoch_unix))] if has else None,
         "oldest_epoch": cat.epoch[int(np.argmin(cat.epoch_unix))] if has else None,
         "median_age_h": round(float(np.median(ages)), 2) if has else None,
+        "n_epoch_after_now": int(np.sum(ages < 0)) if has else 0,
+        "epoch_note": "A few catalogue entries carry predicted elements with epochs later than the retrieval time; "
+                      "their data age is shown as 0." if has and np.any(ages < 0) else None,
         "stale": bool(failed or not has),
         "model": "SGP4",
         "disclaimer": DISCLAIMER,
@@ -132,7 +135,7 @@ def object_detail(cat_id: str, t_utc: str | None = None) -> dict:
             "source": f"CelesTrak GP, group {group}",
             "retrieved_utc": celestrak.read_meta(group).get("retrieved_utc"),
             "element_epoch": c.epoch[i], "propagation_time": frames.iso(t, ms=True),
-            "data_age_h": round((t.timestamp() - float(c.epoch_unix[i])) / 3600.0, 2),
+            "data_age_h": max(0.0, round((t.timestamp() - float(c.epoch_unix[i])) / 3600.0, 2)),
             "model": "SGP4" if err == 0 else f"SGP4 (error code {err})",
         },
     }

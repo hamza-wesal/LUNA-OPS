@@ -24,5 +24,5 @@ This is a statement about the sources we read, not a proof that no such study ex
 H1 holds only marginally (at most +0.6 points of linked time, with intervals near zero for weight 2),
 H2 is not supported (the apparent blackout reduction comes with shorter routes over steeper ground and about 8-77 Wh
 more net energy), and H3 is not supported because the relay orbit phase affects the whole 16 km site almost at once.
-Choosing the departure time gave a larger gain than any route change. The control behaved as expected.
+Choosing the departure time gave a larger connectivity gain than any route change, at about 349-527 Wh extra net energy (hotel load while waiting), and it is not a like-for-like comparison with a planner that cannot wait. The control behaved as expected.
 This is a negative result for this site, these assumed parameters and this planner. It is not a general claim.

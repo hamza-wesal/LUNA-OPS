@@ -1,0 +1,8 @@
+{
+ "url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=weather&FORMAT=CSV",
+ "last_attempt_utc": "2026-12-08T22:50:25Z",
+ "retrieved_utc": "2026-12-08T22:50:25Z",
+ "bytes": 11051,
+ "last_modified": null,
+ "error": null
+}

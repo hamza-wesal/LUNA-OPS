@@ -56,15 +56,17 @@ Optional `"j2": true` adds first-order secular J2 rates (J2 = 2.033e-4, referenc
   (`handover_hysteresis_deg`); if it sets, take the highest. Re-acquisition after an outage is not a handover.
 * Default site (when none is given): 89.45 S, 137.3 W (assumption, Shackleton-rim region).
 
-### Frozen orbits: what the default set does not do
+### Frozen orbits
 
 In the doubly-averaged Earth third-body model the elliptical frozen condition is
 `argp = +/-90 deg, e = sqrt(1 - (5/3) cos^2 i)` (Eq. 13 of Park et al. 2026; see also Ely 2005 in `sources.md`).
-The configured relays (i = 90 deg, e = 0.626) do **not** satisfy it. The 90-day check in the experiment script
-(Earth point mass only) shows LR-1 eccentricity growing from 0.63 to 0.79 and perilune dropping below the surface,
-while the same orbit at i = 52.85 deg stays near e = 0.63-0.65 with perilune above 370 km. Over the 72 h surface
+The configured relays use i = 52.85 deg and e = 0.626, which satisfy it. (They were first drafted at i = 90 deg, which
+does not; the experiment script keeps that case as a counter-example.) The 90-day check
+(Earth point mass only) shows a polar i = 90 deg LR-1 eccentricity growing from 0.63 to 0.79 and perilune dropping below the surface,
+while the configured orbit at i = 52.85 deg stays near e = 0.63-0.65 with perilune above 370 km. Over the 72 h surface
 window the change in perilune is small (about 10 km polar, 50 km at 52.85 deg, which includes a short-period
-oscillation). The service propagator does not model this, so do not extrapolate it over weeks.
+oscillation). The service propagator does not model Earth tides, so do not extrapolate over weeks. Mission
+dates are illustrative: the Moon phase at departure is solved, not taken from an ephemeris.
 
 ## Timeline (`src/mission/timeline.py`)
 

@@ -19,7 +19,7 @@ label are checked on read). Check: the two products differ by 0.4 m median, 4.4 
 (`validation.json`). Centre 89.46 S, 222.5 E; elevation -517 to +1958 m.
 
 ## Pipeline
-1. 5 m DEM -> 50 m grid (320 x 320, block mean). Slope: gradient on a 25 m DEM, each cell takes the worst of its
+1. 5 m DEM -> 50 m grid (320 x 320, block mean). Slope: central-difference gradient on a 25 m DEM (a 50 m baseline), each cell takes the worst of its
    four values. Roughness: RMS residual of the 5 m pixels about a fitted plane. Relief: 250 m window range.
    Classes: <5, 5-10, 10-max, >max deg. Hazard: slope > `max_slope_deg` (15).
 2. Horizon: 72 grid azimuths per cell, ray marched on the sphere to 300 km, cached (`terrain_site01_50m.npz`,
@@ -74,9 +74,10 @@ Not supported by route choice; modest and costly by departure timing.
   Blackout fell by 0.3-19 min, mostly because routes got 2-280 m shorter by accepting 20-700 m more steep
   (>10 deg) ground and 0-2 points less sunlight (net energy +8 to +77 Wh worse). Not a resource-efficiency gain.
 - Choosing the departure time for the unchanged route gave +1 to +12 points of linked time (-10 to -82 min
-  blackout) for a 5-8 h average wait and about +46 to +81 Wh net energy (waiting energy is not even charged).
+  blackout) for a 5-8 h average wait and about +349 to +527 Wh net energy (the wait is charged at hotel power, with no solar
+  credit; a larger energy cost than any route change).
   Adding a comm-aware route on top changed nothing significant.
-- The larger gains therefore come from departure timing (and shorter routes), not from jointly shaped paths. The conclusion holds
+- Route shaping with a planner that cannot wait therefore gave no material gain. Departure timing helps connectivity but is not like-for-like: it is an exhaustive best of 12 delays scored exactly, against a one-shot binned search. The conclusion holds
   for this site, these assumed parameters and a 10-min/50 m resolution, and depends on perfect ephemeris knowledge.
 - The soft-objective strategies do help on their own terms: vs shortest, `full` cut distance on >10 deg slopes by
   about 2.6 km per route for +460 m length, and raised sunlit time by about 7.5 points.
@@ -87,5 +88,5 @@ Not supported by route choice; modest and costly by departure timing.
 - Horizon limited to 300 km and 5 deg azimuth spacing; no Earthshine, thermal, or scattered light.
 - Relay geometry uses the project frame without libration, while the Sun uses MOON_ME; two-body relay orbits.
 - No localisation error, no replanning, no faults, constant speed, no waiting or hibernation actions, no
-  direct-to-Earth link. Departure scheduling assumes a perfectly known ephemeris, and waiting energy is not charged.
+  direct-to-Earth link. Departure scheduling assumes a perfectly known ephemeris, and waiting is charged hotel power only (no solar credit).
 - Results apply to one 16 km site and one epoch window.

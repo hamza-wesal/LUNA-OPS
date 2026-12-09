@@ -156,7 +156,7 @@ def build_cache(verbose=False):
         raise ValueError("unexpected site DEM")
     z25 = block_reduce(z5, 5).astype(np.float32)
     z50 = block_reduce(z5, 10).astype(np.float32)
-    # slope at 25 m baseline; each 50 m cell takes the worst of its four (conservative)
+    # slope: central difference on the 25 m grid = 50 m baseline; each 50 m cell takes the worst of its four (conservative)
     slope = block_reduce(slope_deg(z25, 25.0), 2, np.max).astype(np.float32)
     rough = roughness_m(z5, 10).astype(np.float32)
     wide, wm = read_pds_polar(WIDE_IMG, WIDE_LBL)

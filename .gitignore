@@ -1,9 +1,13 @@
 .venv/
 .cache/
 node_modules/
-data/raw/
-data/processed/*.npy
-data/processed/*.npz
+frontend/dist/
 __pycache__/
 logs/
 .pytest_cache/
+# Re-downloadable terrain and ephemerides: restore with python scripts/fetch_data.py (SHA-256 checked).
+data/raw/rover/
+data/raw/textures/
+data/processed/*.npy
+data/processed/*.npz
+data/processed/rover/*.npz

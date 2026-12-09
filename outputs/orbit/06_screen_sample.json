@@ -2183,6 +2183,6 @@
   ],
   "frame": "TEME, b minus a, t relative to TCA"
  },
- "elapsed_s": 6.08,
+ "elapsed_s": 7.53,
  "disclaimer": "Educational screen of SGP4-propagated public elements. Element errors are typically kilometres, no covariance is available and no collision probability is computed. A listed approach is not a collision warning and absence is not clearance."
 }

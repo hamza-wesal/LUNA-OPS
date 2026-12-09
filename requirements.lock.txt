@@ -19,6 +19,7 @@ iniconfig==2.3.1
 jplephem==2.24
 kiwisolver==1.5.1
 lxml==6.2.1
+markdown==3.10.3
 matplotlib==3.10.9
 networkx==3.4.2
 numpy==2.2.6

@@ -47,7 +47,7 @@ Educational simulation with illustrative values; not flight software.
 ## Parking orbit (direct ascent to altitude)
 | alt_km | achieved | remaining_dv_ms | tli_dv_ms | tof_h | margin_after_tli_ms |
 |---|---|---|---|---|---|
-| 160 | True | 3930.84 | 3159.75 | 74.01 | 771.1 |
+| 160 | False | 3930.84 | 3159.75 | 74.01 | - |
 | 200 | True | 3855.67 | 3149.68 | 74.02 | 706.0 |
 | 300 | True | 3599.18 | 3124.89 | 74.05 | 474.3 |
 | 400 | True | 3260.25 | 3100.65 | 74.07 | 159.6 |
@@ -138,15 +138,15 @@ Educational simulation with illustrative values; not flight software.
 ## Scenarios
 | scenario | mask_deg | grid_mean_pct | grid_worst_pct | site_availability_pct | gaps | longest_gap_h | handovers_per_day |
 |---|---|---|---|---|---|---|---|
-| config default | 10 | 100.0 | 100.0 | 100.0 | 0 | 0.0 | 6.29 |
+| config default | 10 | 99.83 | 95.68 | 100.0 | 0 | 0.0 | 6.29 |
 | frozen-inclination variant | 10 | 99.83 | 95.68 | 100.0 | 0 | 0.0 | 6.29 |
 | frozen, 1 plane, 120 deg phasing | 10 | 100.0 | 100.0 | 100.0 | 0 | 0.0 | 6.14 |
-| single relay | 10 | 74.23 | 71.28 | 75.99 | 15 | 2.83 | 0.0 |
+| single relay | 10 | 67.86 | 45.63 | 72.52 | 15 | 3.25 | 0.0 |
 | 3 x 1000 km circular polar | 10 | 64.44 | 54.32 | 68.75 | 142 | 0.42 | 0.0 |
-| config default | 30 | 100.0 | 100.0 | 100.0 | 0 | 0.0 | 6.29 |
+| config default | 30 | 83.78 | 31.45 | 100.0 | 0 | 0.0 | 6.29 |
 | frozen-inclination variant | 30 | 83.78 | 31.45 | 100.0 | 0 | 0.0 | 6.29 |
 | frozen, 1 plane, 120 deg phasing | 30 | 77.18 | 0.0 | 100.0 | 0 | 0.0 | 6.14 |
-| single relay | 30 | 62.6 | 57.94 | 66.37 | 15 | 3.92 | 0.0 |
+| single relay | 30 | 40.92 | 0.0 | 54.66 | 15 | 5.25 | 0.0 |
 | 3 x 1000 km circular polar | 30 | 34.81 | 8.38 | 44.34 | 142 | 0.67 | 0.0 |
 
 ## Earth-tide drift over 90 days (omitted from the service propagator)

@@ -195,9 +195,9 @@ function Passes({ id, name, station, setStation }: any) {
 function Population() {
   const a = useAsync(() => cached("/api/orbit/analytics"), []);
   const x = a.data;
-  const hist = (k: string, title: string, drop = 0) => {
+  const hist = (k: string, title: string, drop = 0, xrange?: number[]) => {
     const h = x.hist[k], n = h.counts.length - drop;
-    return <Panel title={title} key={k}><Plot height={200} data={[{ type: "bar", x: h.edges.slice(0, n).map((e: number, i: number) => (e + h.edges[i + 1]) / 2), y: h.counts.slice(0, n) }]} layout={{ bargap: 0.05 }} /></Panel>;
+    return <Panel title={title} key={k}><Plot height={200} data={[{ type: "bar", x: h.edges.slice(0, n).map((e: number, i: number) => (e + h.edges[i + 1]) / 2), y: h.counts.slice(0, n) }]} layout={{ bargap: 0.05, xaxis: xrange ? { range: xrange } : {} }} /></Panel>;
   };
   const bars = (obj: Record<string, number>, title: string) => <Panel title={title}><Plot height={200} data={[{ type: "bar", x: Object.keys(obj), y: Object.values(obj), text: Object.values(obj).map(String), textposition: "auto" }]} layout={{ yaxis: { type: "log" } }} /></Panel>;
   if (!x) return <Status loading={a.loading} error={a.error} />;
@@ -218,7 +218,7 @@ function Population() {
         </Panel>
         {hist("altitude_km", "Mean altitude, below 2000 km", 1)}
         {hist("inclination_deg", "Inclination (°)")}
-        {hist("period_min", "Orbital period (min)")}
+        {hist("period_min", "Orbital period (min), 0-1500 shown", 0, [0, 1500])}
         {hist("eccentricity", "Eccentricity")}
         {hist("velocity_kms", "Orbital velocity (km/s)")}
         {hist("raan_deg", "RAAN (°)")}

@@ -47,7 +47,7 @@ General rules
 
 ## terrain / rover (Agent 3)
 `terrain/service.py`
-- `terrain_meta() -> {source, product, url, is_synthetic: bool, resolution_m, native_resolution_m, shape:[ny,nx], projection, extent_m:{xmin,xmax,ymin,ymax}, center:{lat,lon}, elev_min_m, elev_max_m}`
+- `terrain_meta() -> {source, product, url, is_synthetic: bool, resolution_m, nominal_resolution_m, interpolated_fraction, shape:[ny,nx], projection, extent_m:{xmin,xmax,ymin,ymax}, center:{lat,lon}, elev_min_m, elev_max_m}`
 - `terrain_grid(max_size=256, constellation: dict|None=None) -> {width,height,cell_m, elevation_m:[flat row-major, row 0 = ymax/top], slope_deg:[], roughness_m:[], hazard:[0/1], illumination:[0..1], comm:[0..1]}`
 
 `rover/service.py`
