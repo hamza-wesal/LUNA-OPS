@@ -9,5 +9,5 @@ fi
 . .venv/bin/activate
 if command -v uv >/dev/null; then uv pip install -r requirements.lock.txt; else pip install -r requirements.lock.txt; fi
 python scripts/fetch_data.py
-(cd frontend && npm ci --no-audit --no-fund && npm run build)
+(cd frontend && npm ci --no-audit --no-fund --prefer-offline --fetch-timeout=30000 --fetch-retries=5 && npm run build)
 echo "Setup complete. Start with ./scripts/run.sh"
