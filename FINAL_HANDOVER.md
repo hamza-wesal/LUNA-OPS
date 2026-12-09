@@ -3,6 +3,7 @@
 Educational and research software. Not flight-qualified, not operational, not validated against hardware.
 
 ## Where everything is
+* Private GitHub repo (pushed at the user's explicit request): https://github.com/hamza-wesal/LUNA-OPS (`data/raw/rover` and textures are not in it; `scripts/fetch_data.py` restores them).
 * Workspace: `/home/hw/ResearchLab/LUNA-OPS` (the directory did not exist beforehand; nothing outside it was changed).
 * Launch: `cd /home/hw/ResearchLab/LUNA-OPS && ./scripts/run.sh` then open http://127.0.0.1:8000 (localhost only). Stop with `./scripts/stop.sh`.
 * First-time install on a clean clone: `./scripts/setup.sh` (venv, data download with SHA-256 checks, UI build).
