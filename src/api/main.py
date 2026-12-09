@@ -12,20 +12,35 @@ import threading
 from functools import lru_cache
 from typing import Any
 
-from fastapi import Body, FastAPI, HTTPException, Query
+from fastapi import Body, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from common.paths import CONFIGS, OUTPUTS, PROJECT_ROOT
+from common.paths import CONFIGS, DATA_RAW, OUTPUTS, PROJECT_ROOT
 
 log = logging.getLogger("luna-ops")
-app = FastAPI(title="LUNA-OPS", version="1.0.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
+app = FastAPI(title="LUNA-OPS", version="1.0.0", docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
 app.add_middleware(GZipMiddleware, minimum_size=2000, compresslevel=5)
 
 _heavy_lock = threading.Lock()  # one heavy computation at a time (4 GB laptop)
+_refresh_lock = threading.Lock()  # network refresh must not block the dashboard
+
+
+def _utc_arg(value: str | None) -> str | None:
+    """Reject timestamps outside 1960-2100 (SGP4 is meaningless there and slow)."""
+    if value is None:
+        return None
+    from datetime import datetime
+    try:
+        year = datetime.fromisoformat(value.strip().replace("Z", "+00:00")).year
+    except ValueError as exc:
+        raise HTTPException(400, f"invalid UTC timestamp: {value!r}") from exc
+    if not 1960 <= year <= 2100:
+        raise HTTPException(400, "timestamp must be between 1960 and 2100")
+    return value
 
 
 def svc(name: str):
@@ -47,7 +62,7 @@ def run(fn, *args, **kwargs) -> Any:
         raise HTTPException(400, str(exc)) from exc
     except Exception as exc:
         log.exception("%s failed", getattr(fn, "__name__", fn))
-        raise HTTPException(500, f"{type(exc).__name__}: {exc}") from exc
+        raise HTTPException(500, "internal error; see logs/server.log") from exc
 
 
 def scenario() -> dict:
@@ -66,9 +81,16 @@ def orbit_status():
 
 
 @app.post("/api/orbit/refresh")
-def orbit_refresh():
-    with _heavy_lock:
+def orbit_refresh(x_luna_ops: str | None = Header(None)):
+    # A custom header forces a CORS preflight, so other websites cannot trigger downloads.
+    if x_luna_ops != "1":
+        raise HTTPException(403, "missing X-LUNA-OPS header")
+    if not _refresh_lock.acquire(blocking=False):
+        raise HTTPException(409, "a refresh is already running")
+    try:
         return run(svc("orbit.service").refresh, force=True)
+    finally:
+        _refresh_lock.release()
 
 
 @app.get("/api/orbit/objects")
@@ -78,19 +100,19 @@ def orbit_objects():
 
 @app.get("/api/orbit/positions")
 def orbit_positions(t: str | None = None):
-    return run(svc("orbit.service").positions, t)
+    return run(svc("orbit.service").positions, _utc_arg(t))
 
 
 @app.get("/api/orbit/object/{cat_id}")
 def orbit_object(cat_id: str, t: str | None = None):
-    return run(svc("orbit.service").object_detail, cat_id, t)
+    return run(svc("orbit.service").object_detail, cat_id, _utc_arg(t))
 
 
 @app.get("/api/orbit/track/{cat_id}")
 def orbit_track(cat_id: str, t: str | None = None,
                 minutes: float | None = Query(None, gt=0, le=2880),
                 step_s: float = Query(30, ge=5, le=600)):
-    return run(svc("orbit.service").ground_track, cat_id, t, minutes, step_s)
+    return run(svc("orbit.service").ground_track, cat_id, _utc_arg(t), minutes, step_s)
 
 
 def _station(lat: float, lon: float, alt_m: float) -> dict:
@@ -99,32 +121,35 @@ def _station(lat: float, lon: float, alt_m: float) -> dict:
 
 @app.get("/api/orbit/passes/{cat_id}")
 def orbit_passes(cat_id: str, lat: float = Query(..., ge=-90, le=90), lon: float = Query(..., ge=-180, le=180),
-                 alt_m: float = 0, t: str | None = None, hours: float = Query(24, gt=0, le=72),
+                 alt_m: float = Query(0, ge=-500, le=10000), t: str | None = None, hours: float = Query(24, gt=0, le=72),
                  mask: float = Query(10, ge=0, le=80)):
-    return run(svc("orbit.service").passes, cat_id, _station(lat, lon, alt_m), t, hours, mask)
+    return run(svc("orbit.service").passes, cat_id, _station(lat, lon, alt_m), _utc_arg(t), hours, mask)
 
 
 @app.get("/api/orbit/profile/{cat_id}")
 def orbit_profile(cat_id: str, start: str, end: str, lat: float = Query(..., ge=-90, le=90),
-                  lon: float = Query(..., ge=-180, le=180), alt_m: float = 0,
-                  freq_hz: float | None = Query(None, gt=0, le=3e11)):
-    return run(svc("orbit.service").pass_profile, cat_id, _station(lat, lon, alt_m), start, end, freq_hz)
+                  lon: float = Query(..., ge=-180, le=180),
+                  alt_m: float = Query(0, ge=-500, le=10000), freq_hz: float | None = Query(None, gt=0, le=3e11)):
+    return run(svc("orbit.service").pass_profile, cat_id, _station(lat, lon, alt_m), _utc_arg(start), _utc_arg(end), freq_hz)
 
 
 @lru_cache(maxsize=1)
-def _analytics(stamp: str):
+def _analytics(stamp: tuple):
     return svc("orbit.service").population_analytics()
 
 
 @app.get("/api/orbit/analytics")
 def orbit_analytics():
-    status = run(svc("orbit.service").catalog_status)
-    return run(_analytics, str(status.get("retrieved_utc")))
+    run(svc("orbit.service").catalog_status)
+    stamp = tuple(sorted((p.name, p.stat().st_mtime_ns) for p in (DATA_RAW / "orbit").glob("*.csv")))
+    return run(_analytics, stamp)
 
 
 @app.get("/api/orbit/parking")
 def orbit_parking(alt_km: float = Query(..., ge=120, le=50000), inc_deg: float = Query(..., ge=0, le=180),
-                  raan_deg: float = Query(0, ge=0, le=360), ecc: float = Query(0, ge=0, lt=0.9)):
+                  raan_deg: float = Query(0, ge=0, le=360), ecc: float = Query(0, ge=0, le=0.5)):
+    if alt_km * (1 - ecc) < 120:
+        raise HTTPException(400, "perigee would be below 120 km")
     return run(svc("orbit.service").parking_orbit_report, alt_km, inc_deg, raan_deg, ecc)
 
 
@@ -151,7 +176,7 @@ def _check_vehicle(vehicle: dict | None) -> None:
     if vehicle is None:
         return
     stages = vehicle.get("stages")
-    if not isinstance(stages, list) or not 1 <= len(stages) <= 5:
+    if not isinstance(stages, list) or not 1 <= len(stages) <= 5 or not all(isinstance(s, dict) for s in stages):
         raise HTTPException(400, "vehicle.stages must be a list of 1-5 stages")
 
 
@@ -160,15 +185,17 @@ def rocket_simulate(body: dict = Body(default={})):
     vehicle = body.get("vehicle")
     _check_vehicle(vehicle)
     target = body.get("target_alt_km", 200)
-    if not isinstance(target, (int, float)) or not 140 <= target <= 1000:
-        raise HTTPException(400, "target_alt_km must be between 140 and 1000")
-    return run(svc("rocket.service").simulate, vehicle, target)
+    if not isinstance(target, (int, float)) or not 160 <= target <= 1000:
+        raise HTTPException(400, "target_alt_km must be between 160 and 1000")
+    with _heavy_lock:
+        return run(svc("rocket.service").simulate, vehicle, target)
 
 
 @app.get("/api/transfer")
-def transfer(parking_alt_km: float = Query(200, ge=140, le=2000), dv_offset_ms: float = Query(0, ge=-200, le=500),
+def transfer(parking_alt_km: float = Query(200, ge=160, le=2000), dv_offset_ms: float = Query(0, ge=-200, le=500),
              perilune_alt_km: float = Query(100, ge=10, le=10000)):
-    return run(svc("mission.transfer").translunar, parking_alt_km, dv_offset_ms, perilune_alt_km)
+    with _heavy_lock:
+        return run(svc("mission.transfer").translunar, parking_alt_km, dv_offset_ms, perilune_alt_km)
 
 
 # ---------------------------------------------------------------- Lunar relays
@@ -199,6 +226,10 @@ def lunar_propagate(body: dict = Body(default={})):
 def lunar_coverage(body: dict = Body(default={})):
     cfg, site = body.get("config"), body.get("site")
     _check_constellation(cfg)
+    if site is not None:
+        if not isinstance(site, dict) or not all(isinstance(site.get(k), (int, float)) for k in ("lat", "lon")) \
+                or not -90 <= site["lat"] <= 90 or not -180 <= site["lon"] <= 360:
+            raise HTTPException(400, "site must be {lat in [-90,90], lon in [-180,360]}")
     return run(svc("lunar_orbit.service").coverage, cfg, site,
                _num(body, "duration_h", 72, 1, 240), _num(body, "step_s", 300, 60, 3600))
 

@@ -81,7 +81,7 @@ export default function LunarLab() {
           <div className="table-wrap"><table><thead><tr><th>ID</th><th>Peri km</th><th>Apo km</th><th>Inc °</th><th>RAAN °</th><th>Arg. peri °</th><th>Mean anom. °</th></tr></thead><tbody>
             {cfg.satellites.map((s: any, i: number) => <tr key={i}><td>{s.id}</td>{keys.map((k) => <td key={k}><input type="number" value={s[k]} onChange={(e) => setSat(i, k, Number(e.target.value))} /></td>)}</tr>)}
           </tbody></table></div>
-          <p className="muted">Moon-centred Keplerian propagation (never SGP4). The default inclination satisfies the frozen-orbit condition for its eccentricity; the propagator does not model Earth-tide perturbations.</p>
+          <p className="muted">Moon-centred Keplerian propagation (never SGP4). The default 52.85° inclination satisfies the frozen-orbit condition for e = 0.63; other inclinations are not frozen and would drift under Earth tides, which this propagator does not model, so results hold over days, not weeks.</p>
         </Panel>
         <Panel title="Constellation comparison" extra={<button onClick={runCompare}>Run size × inclination sweep</button>}>
           <Table cols={["Satellites", "Inclination °", "Site availability %", "Longest gap min", "Handovers / day"]}

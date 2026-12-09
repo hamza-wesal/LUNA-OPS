@@ -27,7 +27,7 @@ export default function MissionControl() {
     <>
       <Status loading={mission.loading} error={mission.error} />
       <div className="metrics six">
-        <Metric label="Catalogued objects (real)" value={a ? a.total.toLocaleString() : "—"} />
+        <Metric label="Objects in downloaded groups (real)" value={a ? a.total.toLocaleString() : "—"} />
         <Metric label="In low Earth orbit (real)" value={a ? a.by_regime.LEO.toLocaleString() : "—"} />
         <Metric label="Parking orbit (sim)" value={s ? `${fmt(s.orbit.perigee_km, 0)} × ${fmt(s.orbit.apogee_km, 0)}` : "—"} unit="km" tone={s?.orbit.achieved ? "good" : s ? "bad" : undefined} />
         <Metric label="TLI Δv / flight time (sim)" value={s ? `${fmt(s.dv_tli_ms, 0)} m/s · ${fmt(s.tof_h, 0)} h` : "—"} />
@@ -45,7 +45,7 @@ export default function MissionControl() {
         </div>
         <div className="split wide">
           <Panel className="viewport" title={<>Phase {phase + 1}: {p.name} <span className="tag sim">SIMULATED</span></>} extra={<span className="muted">{shortUtc(p.start_utc)}</span>}>
-            <p className="phase-desc">{p.description}</p>
+            <p className="phase-desc">{p.description} <span className="muted">Dates are illustrative; the Moon phase at departure is solved, not taken from an ephemeris.</span></p>
             <PhaseView view={p.view} mission={m} />
           </Panel>
           <Panel title="Integrated event log">

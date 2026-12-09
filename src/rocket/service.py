@@ -50,6 +50,8 @@ def _validate(vehicle):
     if not isinstance(v["stages"], list) or not 1 <= len(v["stages"]) <= 5:
         raise ValueError("vehicle.stages must contain 1 to 5 stages")
     for i, st in enumerate(v["stages"]):
+        if not isinstance(st, dict):
+            raise ValueError(f"stages[{i}] must be an object")
         st.setdefault("name", f"Stage {i + 1}")
         for key, lo, hi in (("dry_kg", 1, 1e7), ("prop_kg", 1, 1e7),
                             ("thrust_kN", 0.1, 1e5), ("isp_s", 50, 1000)):

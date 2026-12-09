@@ -75,7 +75,7 @@ export default function EarthIntel() {
   return (
     <>
       <div className="split wide">
-        <Panel className="viewport" title={<>Live orbital picture <span className="tag real">REAL DATA · SGP4</span></>}
+        <Panel className="viewport" title={<>Orbital picture: now, propagated <span className="tag real">REAL ELEMENTS · SGP4</span></>}
           extra={<><span className="muted">{shown.toLocaleString()} shown</span><button onClick={refresh} disabled={refreshing}>{refreshing ? "Refreshing…" : "Refresh catalogue"}</button></>}>
           <div className="toolbar">
             <select value={colorBy} onChange={(e) => setColorBy(e.target.value as any)}><option value="type">Colour: object type</option><option value="regime">Colour: orbit regime</option></select>
@@ -94,7 +94,7 @@ export default function EarthIntel() {
             <Status loading={objects.loading || !positions} error={objects.error || posError} />
           </div>
           <div className="timebar">
-            <button onClick={() => setOffset(0)} className={offset === 0 ? "on" : ""}>LIVE</button>
+            <button onClick={() => setOffset(0)} className={offset === 0 ? "on" : ""}>NOW</button>
             <input type="range" min={-180} max={1440} step={5} value={offset} onChange={(e) => setOffset(Number(e.target.value))} />
             <span className="mono">{offset === 0 ? "now" : `${offset > 0 ? "+" : ""}${offset} min preview`} · {shortUtc(positions?.t_utc)}</span>
           </div>

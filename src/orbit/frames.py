@@ -29,8 +29,9 @@ def parse_utc(t=None) -> datetime:
 
 def iso(dt: datetime, ms: bool = False) -> str:
     if ms:
-        return dt.strftime("%Y-%m-%dT%H:%M:%S.") + f"{dt.microsecond // 1000:03d}Z"
-    return (dt + timedelta(microseconds=500000)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return f"{dt.year:04d}" + dt.strftime("-%m-%dT%H:%M:%S.") + f"{dt.microsecond // 1000:03d}Z"
+    dt = dt + timedelta(microseconds=500000)
+    return f"{dt.year:04d}" + dt.strftime("-%m-%dT%H:%M:%SZ")
 
 
 def jd_pair(dt: datetime, offsets_s=0.0):

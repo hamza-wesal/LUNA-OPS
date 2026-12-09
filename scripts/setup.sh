@@ -8,5 +8,6 @@ if [ ! -x .venv/bin/python ]; then
 fi
 . .venv/bin/activate
 if command -v uv >/dev/null; then uv pip install -r requirements.lock.txt; else pip install -r requirements.lock.txt; fi
+python scripts/fetch_data.py
 (cd frontend && npm ci --no-audit --no-fund && npm run build)
 echo "Setup complete. Start with ./scripts/run.sh"

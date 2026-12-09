@@ -143,7 +143,7 @@ def translunar(parking_alt_km=200, dv_offset_ms=0.0, perilune_alt_km=100,
     impact = reaches and peri_alt < 0
     v_inf = loi = None
     if reaches:
-        v_inf = math.sqrt(max(2 * res["energy_moon"], 0.0))
+        v_inf = math.sqrt(2 * res["energy_moon"]) if res["energy_moon"] > 0 else None  # None: captured, not a flyby
         if not impact:
             v_p = math.sqrt(2 * (res["energy_moon"] + MU_MOON / res["rp"]))
             loi = (v_p - math.sqrt(MU_MOON / res["rp"])) * 1000.0

@@ -56,7 +56,7 @@ export default function RocketLab() {
             <Num label="Payload kg" value={vehicle.payload_kg} step={100} min={0} onChange={(v) => setVehicle({ ...vehicle, payload_kg: v })} />
             <Num label="Fairing kg" value={vehicle.fairing_kg} step={50} onChange={(v) => setVehicle({ ...vehicle, fairing_kg: v })} />
             <Num label="Fairing sep. km" value={vehicle.fairing_jettison_alt_km} step={5} onChange={(v) => setVehicle({ ...vehicle, fairing_jettison_alt_km: v })} />
-            <Num label="Parking alt km" value={target} step={10} min={140} max={1000} onChange={setTarget} />
+            <Num label="Parking alt km" value={target} step={10} min={160} max={1000} onChange={setTarget} />
           </div>
           <div className="table-wrap"><table><thead><tr><th>Stage</th><th>Dry kg</th><th>Propellant kg</th><th>Thrust kN</th><th>Isp s</th><th>Burn s</th><th /></tr></thead><tbody>
             {vehicle.stages.map((s: any, i: number) => (
@@ -111,8 +111,9 @@ export default function RocketLab() {
               <Metric label="Arrival v∞" value={fmt(tr.arrival.v_inf_kms, 3)} unit="km/s" />
               <Metric label="Perilune altitude" value={fmt(tr.arrival.perilune_alt_km, 0)} unit="km" tone={tr.arrival.impact ? "bad" : undefined} />
               <Metric label="Lunar orbit insertion Δv" value={fmt(tr.arrival.loi_dv_ms, 0)} unit="m/s" />
-              <Metric label="Vehicle margin after TLI" value={fmt(margin, 0)} unit="m/s" tone={margin == null ? undefined : margin >= 0 ? "good" : "bad"} />
+              <Metric label="Ideal Δv margin after TLI" value={fmt(margin, 0)} unit="m/s" tone={margin == null ? undefined : margin >= 0 ? "good" : "bad"} />
             </div>
+            <p className="muted">Margin = remaining ideal Δv minus TLI Δv; impulsive, no gravity or steering losses on the burn.</p>
             {tr.arrival.impact && <div className="note bad">This departure impacts the Moon.</div>}
             {!tr.reaches_moon && <div className="note warn">This departure does not reach the Moon's sphere of influence.</div>}
             <p className="muted">{tr.method}. LOI and descent are not budgeted against this vehicle.</p>

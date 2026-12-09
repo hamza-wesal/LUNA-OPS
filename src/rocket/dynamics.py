@@ -224,7 +224,7 @@ def ascent(v: dict, target_alt_m: float, kick_deg: float, dt: float = 0.5,
     perigee = p / (1 + ecc) - RE
     apogee = p / (1 - ecc) - RE if ecc < 1 - 1e-9 else None
     achieved = (status in ("cutoff", "depleted") and apogee is not None
-                and perigee >= max(130e3, target_alt_m - 30e3)
+                and perigee >= max(160e3, target_alt_m - 30e3)
                 and apogee <= target_alt_m + 60e3)
     return {"status": status, "achieved": achieved, "perigee_m": perigee, "apogee_m": apogee,
             "r_m": r, "v_ms": math.sqrt(v2), "v0_ms": v0, "t_s": t, "stage": stage,

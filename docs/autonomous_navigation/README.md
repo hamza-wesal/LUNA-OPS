@@ -65,6 +65,22 @@ and with choosing a departure delay (0-11 h) for the unchanged route. 36 seeded 
 cases (including full coverage as a control and stressed cases); bootstrap CIs over pairs. Relay cases were chosen
 after a coverage survey, deliberately including those where location matters most.
 
+## Result on the research question (36 pairs x 3 departures; current 52.85 deg relay set; details in SUMMARY.md)
+Not supported by route choice; modest and costly by departure timing.
+- With 3 relays and a 10 deg mask availability is 100 % everywhere, so there is nothing to optimise.
+- With gaps (1 relay: 71 % available; 3 relays at a 45 deg mask: 43 %), the relay-orbit phase affects the whole
+  site almost simultaneously (cells differ by only a few points; location matters in 4-16 % of time steps).
+- Comm-aware routing (w_comm 2 or 20) gained at most +0.6 points of linked time (CI includes ~0 for w=2).
+  Blackout fell by 0.3-19 min, mostly because routes got 2-280 m shorter by accepting 20-700 m more steep
+  (>10 deg) ground and 0-2 points less sunlight (net energy +8 to +77 Wh worse). Not a resource-efficiency gain.
+- Choosing the departure time for the unchanged route gave +1 to +12 points of linked time (-10 to -82 min
+  blackout) for a 5-8 h average wait and about +46 to +81 Wh net energy (waiting energy is not even charged).
+  Adding a comm-aware route on top changed nothing significant.
+- The larger gains therefore come from departure timing (and shorter routes), not from jointly shaped paths. The conclusion holds
+  for this site, these assumed parameters and a 10-min/50 m resolution, and depends on perfect ephemeris knowledge.
+- The soft-objective strategies do help on their own terms: vs shortest, `full` cut distance on >10 deg slopes by
+  about 2.6 km per route for +460 m length, and raised sunlit time by about 7.5 points.
+
 ## Limitations
 - 50 m planning cells; ~90 % of the 5 m pixels are interpolated. Rocks and small craters that would stop a real
   rover are invisible. Slope uncertainty is a few degrees near the 15 deg limit.

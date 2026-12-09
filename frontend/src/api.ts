@@ -10,7 +10,7 @@ async function handle(r: Response) {
 }
 export const get = (url: string): Promise<any> => fetch(url).then(handle);
 export const post = (url: string, body: unknown = {}): Promise<any> =>
-  fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(handle);
+  fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "X-LUNA-OPS": "1" }, body: JSON.stringify(body) }).then(handle);
 
 const cache = new Map<string, Promise<any>>();
 /** GET once per session (catalogue tables, mission chain, terrain). */

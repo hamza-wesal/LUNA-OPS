@@ -1,6 +1,6 @@
   t0=40 h pair 1/36
-  t0=17 h pair 1/36
   t0=0 h pair 1/36
+  t0=17 h pair 1/36
   t0=40 h pair 7/36
   t0=17 h pair 7/36
   t0=0 h pair 7/36
@@ -13,5 +13,7 @@
   t0=40 h pair 25/36
   t0=17 h pair 25/36
   t0=0 h pair 25/36
-  t0=17 h pair 31/36
   t0=40 h pair 31/36
+  t0=17 h pair 31/36
+  t0=0 h pair 31/36
+done in 1858 s -> /home/hw/ResearchLab/LUNA-OPS/outputs/rover
