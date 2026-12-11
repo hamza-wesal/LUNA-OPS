@@ -1,0 +1,18 @@
+.lf-head { margin-bottom:10px; }
+.lf-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.lf-cell { min-width:0; display:flex; flex-direction:column; scroll-margin-top:60px; } .lf-cell > .panel { margin:0; flex:1; }
+.lf-wide { grid-column:1 / -1; }
+.lf-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; } .lf-two > * { min-width:0; }
+.lf-src { margin-top:8px; padding-top:6px; border-top:1px solid var(--line); font-size:11px; color:var(--muted); }
+.lf a { color:var(--accent); }
+.lf-hero { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; background:linear-gradient(110deg,var(--panel2),#102834); border:1px solid var(--line); border-radius:6px; padding:12px 16px; margin-bottom:10px; }
+.lf-hero > div:first-child { flex:1 1 280px; min-width:0; } .lf-hero h4, .lf-moon h4 { margin:2px 0 4px; font-size:17px; } .lf-hero p { margin:6px 0; max-width:70ch; }
+.lf-kicker { color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+.lf-clock { font:600 30px var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.lf-moon { display:flex; gap:16px; align-items:center; margin-bottom:8px; } .lf-moon svg { width:96px; height:96px; flex:none; }
+.lf-news { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr)); gap:8px; max-height:420px; overflow:auto; }
+.lf-news li { background:var(--panel2); border:1px solid var(--line); border-radius:5px; padding:8px 10px; overflow-wrap:anywhere; } .lf-news p { margin:5px 0 0; font-size:12px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.lf-range { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted); } .lf-range input { width:110px; padding:0; }
+.lf-search { width:130px; }
+@media (max-width:1150px) { .lf-grid, .lf-two { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:500px) { .lf-clock { font-size:24px; } .lf-hero { padding:10px; } .lf .metrics.three { gap:4px; } }

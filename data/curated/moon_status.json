@@ -1,0 +1,24 @@
+{
+"as_of": "2026-12-11",
+"orbiters": [
+ {"id": "lro", "name": "Lunar Reconnaissance Orbiter", "country": "USA", "horizons": -85, "color": "#7cc7ff", "note": "Operating since 2009 in a low polar orbit.", "source": "https://science.nasa.gov/mission/lro/"},
+ {"id": "ch2", "name": "Chandrayaan-2 orbiter", "country": "India", "horizons": -152, "color": "#ffb347", "note": "Operating in a polar orbit roughly 100 km up.", "source": "https://en.wikipedia.org/wiki/Chandrayaan-2"},
+ {"id": "danuri", "name": "Danuri (KPLO)", "country": "South Korea", "horizons": -155, "color": "#8ce0a4", "note": "Operating; imaged the Falcon 9 impact crater in August 2026.", "source": "https://en.wikipedia.org/wiki/Danuri"},
+ {"id": "p1", "name": "ARTEMIS P1", "country": "USA", "horizons": -192, "color": "#d9a6ff", "note": "High elliptical orbit studying the space environment.", "source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-004B"},
+ {"id": "p2", "name": "ARTEMIS P2", "country": "USA", "horizons": -193, "color": "#ff8fb1", "note": "Twin of P1.", "source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-004C"},
+ {"id": "queqiao2", "name": "Queqiao-2", "country": "China", "color": "#f4e76e", "kepler": {"peri_alt_km": 254, "apo_alt_km": 16941, "inc_deg": 119.25, "argp_deg": 90, "raan_deg": 0}, "note": "No public ephemeris. The 254 × 16,941 km orbit drawn comes from a single amateur observer's report cited in the article, which also gives 1,992 × 18,679 km and a planned 200 × 16,000 km at 62.4°. Dashed outline only: orientation is illustrative and its position along the orbit is unknown.", "source": "https://en.wikipedia.org/wiki/Queqiao-2_relay_satellite"},
+ {"id": "capstone", "name": "CAPSTONE", "country": "USA", "horizons": -1176, "color": "#9aa8bb", "list_only": true, "note": "Near-rectilinear halo orbit. NASA declared the mission complete on 6 July 2026; Advanced Space still flies it. The public JPL ephemeris stops in August 2026, so it is not drawn.", "source": "https://en.wikipedia.org/wiki/CAPSTONE"},
+ {"id": "queqiao1", "name": "Queqiao (relay 1)", "country": "China", "color": "#9aa8bb", "list_only": true, "note": "Halo orbit about the Earth-Moon L2 point, beyond the far side. No public ephemeris; current status not independently confirmed.", "source": "https://en.wikipedia.org/wiki/Queqiao_relay_satellite"},
+ {"id": "droa", "name": "DRO-A", "country": "China", "color": "#9aa8bb", "list_only": true, "note": "Distant retrograde orbit of the Moon. No public ephemeris; listed as operational.", "source": "https://en.wikipedia.org/wiki/List_of_missions_to_the_Moon"}
+],
+"rovers_summary": "No lunar rover is confirmed to be driving today.",
+"rovers": [
+ {"name": "Yutu-2", "mission": "chang-e-4-and-yutu-2-rover", "state": "uncertain", "note": "Landed 2019. Sources conflict: reports based on orbital images say it stopped in March 2024, while the cited article says images showed small movements again as of September 2025. No recent official status has been found.", "source": "https://en.wikipedia.org/wiki/Yutu-2", "check": "checked"},
+ {"name": "Pragyan", "mission": "chandrayaan-3-vikram-and-pragyan", "state": "defunct", "note": "Went to sleep in September 2023 and never woke.", "source": "https://en.wikipedia.org/wiki/Chandrayaan-3", "check": "checked"},
+ {"name": "Yutu", "mission": "chang-e-3-and-yutu-rover", "state": "defunct", "note": "Immobile from 2014; contact ended 2016.", "source": "https://en.wikipedia.org/wiki/Yutu_(rover)", "check": "partial"},
+ {"name": "Lunokhod 2", "mission": "lunokhod-2-luna-21", "state": "defunct", "note": "Failed 1973. Its laser reflector is still usable.", "source": "https://en.wikipedia.org/wiki/Lunokhod_2", "check": "partial"},
+ {"name": "Lunokhod 1", "mission": "lunokhod-1-luna-17", "state": "defunct", "note": "Ended 1971; relocated by LRO and ranged by laser in 2010.", "source": "https://en.wikipedia.org/wiki/Lunokhod_1", "check": "partial"},
+ {"name": "Apollo 15, 16, 17 Lunar Roving Vehicles", "mission": "apollo-17", "state": "defunct", "note": "Parked where the crews left them.", "source": "https://en.wikipedia.org/wiki/Lunar_Roving_Vehicle"},
+ {"name": "LEV-1 and LEV-2 (SORA-Q)", "mission": "slim-with-lev-1-lev-2", "state": "defunct", "note": "Short-lived hoppers released by SLIM in 2024.", "source": "https://en.wikipedia.org/wiki/Smart_Lander_for_Investigating_Moon", "check": "partial"}
+]
+}

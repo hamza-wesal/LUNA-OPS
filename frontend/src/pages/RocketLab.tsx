@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import { cached, get, post, useAsync, fmt } from "../api";
 import { Panel, Metric, Plot, Table, Status, Num, NumInput, SERIES } from "../components/ui";
+import RocketView, { liveStats } from "../components/RocketView";
+import { PRESETS } from "../data/rockets";
 
+// Same limits as the server (src/rocket/service.py).
+const LIMITS: Record<string, { min: number; max: number }> = {
+  dry_kg: { min: 1, max: 1e7 }, prop_kg: { min: 1, max: 1e7 }, thrust_kN: { min: 0.1, max: 1e5 }, isp_s: { min: 50, max: 1000 },
+};
 
 export function AscentPlots({ sim }: { sim: any }) {
   const s = sim.series;
@@ -40,10 +46,11 @@ export default function RocketLab() {
   const [busy, setBusy] = useState(false);
   const [offset, setOffset] = useState(0);
   const [perilune, setPerilune] = useState(100);
+  const [preset, setPreset] = useState("default");
 
   const simulate = async (v: any, alt = target) => {
     setBusy(true); setError(undefined);
-    try { setSim({ ...(await post("/api/rocket/simulate", { vehicle: v, target_alt_km: alt })), target_alt_km: alt, payload: v.payload_kg }); }
+    try { setSim({ ...(await post("/api/rocket/simulate", { vehicle: v, target_alt_km: alt })), target_alt_km: alt, payload: v.payload_kg, vehicle: structuredClone(v) }); }
     catch (e: any) { setError(e.message); setSim(undefined); }
     finally { setBusy(false); }
   };
@@ -56,23 +63,54 @@ export default function RocketLab() {
 
   if (!vehicle) return <Status label="Loading the default vehicle…" loading={def.loading} error={def.error} />;
   const setStage = (i: number, k: string, v: any) => setVehicle({ ...vehicle, stages: vehicle.stages.map((s: any, j: number) => (j === i ? { ...s, [k]: v } : s)) });
+  const load = (id: string) => {
+    const p = PRESETS.find((x) => x.id === id);
+    const v = { ...structuredClone(def.data), ...structuredClone(p?.vehicle ?? {}) };
+    setPreset(id); setVehicle(v); simulate(v);
+  };
+  const live = liveStats(vehicle), chosen = PRESETS.find((x) => x.id === preset);
+  // A preset stops being "that rocket" once any number is changed.
+  const base = def.data && { ...def.data, ...(chosen?.vehicle ?? {}) };
+  const modified = !!base && JSON.stringify(vehicle) !== JSON.stringify(base);
   const o = sim?.orbit, tr = orbitOk ? transfer.data : undefined;
   const margin = sim?.dv?.remaining_ms != null && tr ? sim.dv.remaining_ms - tr.dv_tli_ms : null;
   return (
     <>
+      <div className="rl-top">
+        <Panel title="Your rocket, live" className="viewport"><RocketView vehicle={vehicle} sim={sim} /></Panel>
+        <Panel title="Design at a glance">
+          <div className="rl-presets" role="group" aria-label="Presets">
+            {[{ id: "default", label: "LUNA-OPS default" }, ...PRESETS].map((p) => <button key={p.id} className={preset === p.id ? "on" : ""} onClick={() => load(p.id)}>{p.label}{preset === p.id && modified ? " · modified" : ""}</button>)}
+          </div>
+          {chosen && <p className="muted">Approximate. {chosen.note} Sources: {chosen.sources.map(([n, u], i) => <span key={u}>{i ? "; " : ""}<a href={u} target="_blank" rel="noopener noreferrer">{n}</a></span>)}.</p>}
+          <label className="rl-slider"><span>Diameter: {fmt(vehicle.diameter_m, 1)} m</span><input type="range" min={0.8} max={12} step={0.1} value={vehicle.diameter_m} onChange={(e) => setVehicle({ ...vehicle, diameter_m: Number(e.target.value) })} /></label>
+          {vehicle.stages.map((s: any, i: number) => <label className="rl-slider" key={i}><span>{s.name} propellant: {fmt(s.prop_kg / 1000, 1)} t</span>
+            <input type="range" min={0} max={1} step={0.002} value={Math.log(Math.max(500, s.prop_kg) / 500) / Math.log(8000)} onChange={(e) => setStage(i, "prop_kg", Math.round((500 * 8000 ** Number(e.target.value)) / 100) * 100)} /></label>)}
+          <div className="metrics two">
+            <Metric label="Liftoff mass" value={fmt(live.liftoff / 1000, 1)} unit="t" />
+            <Metric label="Liftoff thrust / weight" value={fmt(live.twr, 2)} tone={live.twr > 1.15 ? "good" : live.twr > 1 ? "warn" : "bad"} />
+            {live.stages.map((x: any, i: number) => <Metric key={i} label={`Stage ${i + 1} Δv · T/W ${fmt(x.twr, 2)}`} value={fmt(x.dv, 0)} unit="m/s" />)}
+            <Metric label="Total ideal Δv" value={fmt(live.dv, 0)} unit="m/s" />
+          </div>
+          <button className="primary" disabled={busy} onClick={() => simulate(vehicle)}>{busy ? "Integrating…" : "Simulate ascent"}</button>
+          <p className="muted">Reaching low orbit typically takes about 9,000 to 9,500 m/s including losses.</p>
+        </Panel>
+      </div>
       <div className="split">
         <Panel title={<>Vehicle configuration <span className="tag sim">ASSUMED VALUES</span></>}
-          extra={<><button onClick={() => { const v = structuredClone(def.data); setVehicle(v); simulate(v); }}>Reset</button><button className="primary" disabled={busy} onClick={() => simulate(vehicle)}>{busy ? "Integrating…" : "Simulate ascent"}</button></>}>
+          extra={<><button onClick={() => load("default")}>Reset</button><button className="primary" disabled={busy} onClick={() => simulate(vehicle)}>{busy ? "Integrating…" : "Simulate ascent"}</button></>}>
           <div className="toolbar">
-            <Num label="Payload kg" value={vehicle.payload_kg} step={100} min={0} onChange={(v) => setVehicle({ ...vehicle, payload_kg: v })} />
-            <Num label="Fairing kg" value={vehicle.fairing_kg} step={50} onChange={(v) => setVehicle({ ...vehicle, fairing_kg: v })} />
-            <Num label="Fairing sep. km" value={vehicle.fairing_jettison_alt_km} step={5} onChange={(v) => setVehicle({ ...vehicle, fairing_jettison_alt_km: v })} />
+            <Num label="Diameter m" value={vehicle.diameter_m} step={0.1} min={0.1} max={30} onChange={(v) => setVehicle({ ...vehicle, diameter_m: v })} />
+            <Num label="Payload kg" value={vehicle.payload_kg} step={100} min={0} max={1000000} onChange={(v) => setVehicle({ ...vehicle, payload_kg: v })} />
+            <Num label="Fairing kg" value={vehicle.fairing_kg} step={50} min={0} max={100000} onChange={(v) => setVehicle({ ...vehicle, fairing_kg: v })} />
+            <Num label="Fairing sep. km" value={vehicle.fairing_jettison_alt_km} step={5} min={0} max={2000} onChange={(v) => setVehicle({ ...vehicle, fairing_jettison_alt_km: v })} />
             <Num label="Parking alt km" value={target} step={10} min={160} max={1000} onChange={setTarget} />
           </div>
-          <div className="table-wrap"><table><thead><tr><th>Stage</th><th>Dry kg</th><th>Propellant kg</th><th>Thrust kN</th><th>Isp s</th><th>Burn s</th><th /></tr></thead><tbody>
+          <div className="table-wrap"><table><thead><tr><th>Stage</th><th>Dry kg</th><th>Propellant kg</th><th>Thrust kN</th><th>Isp s</th><th>Engines</th><th>Burn s</th><th /></tr></thead><tbody>
             {vehicle.stages.map((s: any, i: number) => (
               <tr key={i}><td>{s.name ?? i + 1}</td>
-                {["dry_kg", "prop_kg", "thrust_kN", "isp_s"].map((k) => <td key={k}><NumInput aria-label={`stage ${i + 1} ${k.replace(/_/g, " ")}`} value={s[k]} onChange={(v) => setStage(i, k, v)} /></td>)}
+                {["dry_kg", "prop_kg", "thrust_kN", "isp_s"].map((k) => <td key={k}><NumInput aria-label={`stage ${i + 1} ${k.replace(/_/g, " ")}`} {...LIMITS[k]} value={s[k]} onChange={(v) => setStage(i, k, v)} /></td>)}
+                <td><NumInput aria-label={`stage ${i + 1} engine count (drawing only)`} min={1} max={40} value={s.engines ?? (i === 0 && vehicle.stages.length > 1 ? 9 : 1)} onChange={(v) => setStage(i, "engines", Math.max(1, Math.min(40, Math.round(v))))} /></td>
                 <td className="mono">{fmt((s.prop_kg * s.isp_s * 9.80665) / (s.thrust_kN * 1000), 0)}</td>
                 <td>{vehicle.stages.length > 1 && <button aria-label={`Remove stage ${i + 1}`} title="Remove stage" onClick={() => setVehicle({ ...vehicle, stages: vehicle.stages.filter((_: any, j: number) => j !== i) })}>×</button>}</td></tr>))}
           </tbody></table></div>
@@ -109,7 +147,7 @@ export default function RocketLab() {
         <Panel title="Translunar transfer" extra={<span className="tag sim">PLANAR SIMPLIFIED MODEL</span>}>
           <div className="toolbar">
             <label className="field grow"><span>TLI Δv offset: {offset} m/s</span><input type="range" min={-30} max={60} step={0.5} value={offset} onChange={(e) => setOffset(Number(e.target.value))} /></label>
-            <Num label="Target perilune km" value={perilune} min={10} step={10} onChange={setPerilune} />
+            <Num label="Target perilune km" value={perilune} min={10} max={5000} step={10} onChange={setPerilune} />
           </div>
           <Status label="Integrating the transfer to the Moon…" loading={transfer.loading} error={transfer.error} />
           {sim && !orbitOk && <div className="note bad">The ascent above did not reach orbit, so there is no transfer to show.</div>}

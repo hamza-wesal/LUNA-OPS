@@ -460,6 +460,11 @@ def experiments():
     return {"domains": domains, "reproduce": "./scripts/run_experiments.sh"}
 
 
+from src.api import atlas, feeds  # noqa: E402
+
+app.include_router(atlas.router)
+app.include_router(feeds.router)
+
 app.mount("/outputs", StaticFiles(directory=str(OUTPUTS)), name="outputs")
 
 _DIST = PROJECT_ROOT / "frontend" / "dist"

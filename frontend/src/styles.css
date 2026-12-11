@@ -113,8 +113,25 @@ a.chip { text-decoration:none; }
 @media (max-width:1000px) { .hero-moon { right:-150px; opacity:.45; } }
 @media (max-width:700px) {
   nav { flex-direction:column; flex-wrap:nowrap; }
-  .links-nav { flex-direction:row; overflow-x:auto; position:relative; scrollbar-width:none; }
-  .links-nav a { white-space:nowrap; flex:none; }
+  .links-nav { display:none; width:100%; } .links-nav.open { display:flex; }
+  .links-nav a { padding:10px 8px; }
+  .menu-btn { display:block; position:absolute; right:10px; top:12px; padding:8px 14px; font-size:13px; }
+  nav { position:relative; }
   .hero { padding:18px 16px; } .hero h2 { font-size:22px; }
 }
 .hero h2, .hero p { text-wrap:balance; }
+
+.field-hint { display: block; color: var(--warn, #ffc857); font-size: 12px; max-width: 16em; }
+input[aria-invalid="true"] { border-color: var(--warn, #ffc857) !important; }
+.menu-btn { display:none; }
+@media (max-width:700px) { .menu-btn { display:block; } }
+.links-nav { overflow-y:auto; min-height:0; }
+.links-nav > div { display:flex; flex-direction:column; gap:2px; }
+.links-nav h2 { margin:10px 8px 2px; font-size:11px; text-transform:uppercase; letter-spacing:.16em; color:var(--muted); font-weight:600; }
+/* Phones: keep small print readable, and show that wide tables scroll. */
+@media (max-width:700px) {
+  .app small, .app .muted, .app .tag, .app .chip, .app th, .app .metric span, .app .dir-meta em, .app .at-check, .app .lf-src { font-size:12px !important; }
+  .table-wrap { background:linear-gradient(to right, var(--panel) 30%, transparent) left / 40px 100% no-repeat local, linear-gradient(to left, var(--panel) 30%, transparent) right / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(120,190,230,.35), transparent) left / 14px 100% no-repeat scroll, radial-gradient(farthest-side at 100% 50%, rgba(120,190,230,.35), transparent) right / 14px 100% no-repeat scroll; overflow-x:auto; }
+}
+@media (max-width:700px) { .lightbox { max-width:100vw; overflow:auto; } .lightbox img { width:240%; max-width:none; height:auto; max-height:none; } .figures img { width:100%; height:auto; } }
