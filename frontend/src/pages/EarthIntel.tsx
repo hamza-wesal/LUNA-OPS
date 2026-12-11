@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { cached, clearCache, get, post, useAsync, fmt, shortUtc } from "../api";
+import { cached, clearCache, get, post, useAsync, fmt, shortUtc, download, csv } from "../api";
 import EarthGlobe, { Positions } from "../components/EarthGlobe";
 import { Panel, Metric, Plot, Table, Status, Num, SERIES } from "../components/ui";
 
@@ -188,7 +188,10 @@ function Passes({ id, name, station, setStation, at }: any) {
   const pr = profile.data;
   return (
     <div className="split">
-      <Panel title={`24 h pass schedule · ${name ?? "select a satellite"}${at ? " · from preview time" : ""}`}>
+      <Panel title={`24 h pass schedule · ${name ?? "select a satellite"}${at ? " · from preview time" : ""}`}
+        extra={<button disabled={!list.length || passes.loading} onClick={() => download(`passes-${id}.csv`, csv(
+          ["catalogue_id", "station_lat", "station_lon", "mask_deg", "rise_utc", "culminate_utc", "set_utc", "duration_s", "max_elevation_deg", "azimuth_rise_deg", "azimuth_set_deg"],
+          list.map((x: any) => [id, station.lat, station.lon, mask, x.rise, x.culminate, x.set, x.duration_s, x.max_el_deg, x.az_rise_deg, x.az_set_deg])))}>Export CSV</button>}>
         <div className="toolbar">
           <Num label="Lat °" value={station.lat} step={0.1} onChange={(v) => setStation({ ...station, lat: v })} />
           <Num label="Lon °" value={station.lon} step={0.1} onChange={(v) => setStation({ ...station, lon: v })} />
@@ -199,7 +202,7 @@ function Passes({ id, name, station, setStation, at }: any) {
         <Status label="Finding passes…" loading={passes.loading} error={passes.error} />
         {passes.data && list.length === 0 && <div className="note">No passes above the mask in the next 24 h (geostationary objects are either always or never visible).</div>}
         <Table cols={["Rise", "Max elevation at", "Set", "Duration", "Max el", "Az rise → set"]} selected={pick} onRow={setPick}
-          rows={list.map((x: any) => [shortUtc(x.rise), shortUtc(x.culminate).slice(11), shortUtc(x.set).slice(11), `${fmt(x.duration_s / 60)} min`, `${fmt(x.max_el_deg)}°`, `${fmt(x.az_rise_deg, 0)}° → ${fmt(x.az_set_deg, 0)}°`])} />
+          rows={list.map((x: any) => [x.in_progress ? (at ? "Already overhead" : "Overhead now") : shortUtc(x.rise), shortUtc(x.culminate).slice(11), shortUtc(x.set).slice(11), `${fmt(x.duration_s / 60)} min`, `${fmt(x.max_el_deg)}°`, `${fmt(x.az_rise_deg, 0)}° → ${fmt(x.az_set_deg, 0)}°`])} />
       </Panel>
       <Panel title="Selected pass: elevation, range and Doppler">
         <div className="toolbar">
@@ -268,7 +271,8 @@ function Traffic({ onSelect }: { onSelect: (id: string) => void }) {
       <div className="split">
         <Panel title="Published CelesTrak SOCRATES Plus (closest rows)" extra={s.data && <span className="muted">retrieved {shortUtc(s.data.retrieved_utc)}</span>}>
           <Status loading={s.loading} error={s.error} />
-          {s.data && <p className="muted">{s.data.total_rows?.toLocaleString()} published rows; showing the closest encounters. {s.data.colocated_hidden?.toLocaleString()} docked or co-orbiting rows (relative speed below 0.1 km/s) are hidden.</p>}
+          {s.data && rows.length === 0 && <div className="note warn">Every encounter in this stored report has already happened. Press Refresh catalogue to fetch a newer one.</div>}
+          {s.data && <p className="muted">{s.data.total_rows?.toLocaleString()} published rows; showing the closest upcoming encounters. {s.data.past_hidden?.toLocaleString()} already past are hidden. {s.data.colocated_hidden?.toLocaleString()} docked or co-orbiting rows (relative speed below 0.1 km/s) are hidden.</p>}
           <Table cols={["Primary", "Secondary", "TCA", "Miss km", "Rel km/s", "Published max Pc"]} onRow={(i) => onSelect(rows[i].primary_id)}
             rows={rows.slice(0, 100).map((x: any) => [x.primary_name, x.secondary_name, shortUtc(x.tca), fmt(x.min_range_km, 3), fmt(x.rel_speed_kms, 2), x.max_probability == null ? "—" : x.max_probability.toExponential(1)])} />
         </Panel>

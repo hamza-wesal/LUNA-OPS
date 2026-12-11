@@ -60,6 +60,8 @@ def find_passes(sat, t0, station, hours=24.0, mask_deg=10.0, step_s=20.0):
         r, _ = states(sat, t0, [rise, setting])
         az = frames.look_angles(station["lat"], station["lon"], station["alt_m"] / 1000.0, r)[1]
         out.append({
+            # True when the satellite was already above the mask at the window start, so "rise" is not a rise.
+            "in_progress": bool(i == 0),
             "rise": frames.iso(t0 + timedelta(seconds=float(rise))),
             "culminate": frames.iso(t0 + timedelta(seconds=float(fine[m]))),
             "set": frames.iso(t0 + timedelta(seconds=float(setting))),

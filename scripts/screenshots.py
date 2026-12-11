@@ -1,16 +1,17 @@
 """Drive every dashboard page in headless system Chrome; save screenshots and report browser errors.
 
-Requires the server on http://127.0.0.1:8000. Usage: python scripts/screenshots.py [page ...]
+Requires a running server (LUNA_URL, default http://127.0.0.1:8000). Usage: python scripts/screenshots.py [page ...]
 """
+import os
 import sys
 import time
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-BASE = "http://127.0.0.1:8000"
+BASE = os.environ.get("LUNA_URL", "http://127.0.0.1:8000")
 OUT = Path(__file__).resolve().parents[1] / "reports" / "screenshots"
-PAGES = ["mission", "earth", "rocket", "lunar", "rover", "analytics"]
+PAGES = ["mission", "earth", "rocket", "lunar", "rover", "analytics", "methods"]
 
 
 def shoot(page, name, full=False):
@@ -19,7 +20,7 @@ def shoot(page, name, full=False):
 
 def settle(page, seconds=2.5):
     try:
-        page.wait_for_function("!document.body.innerText.includes('Computing…')", timeout=90000)
+        page.wait_for_function("!document.querySelector('.spinner')", timeout=90000)
     except Exception:
         print("  still computing after 90 s")
     time.sleep(seconds)

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { cached, post, useAsync, fmt } from "../api";
+import { cached, post, useAsync, fmt, download, csv } from "../api";
+import { fromLink, toLink } from "../share";
 import TerrainView, { Overlay, RAMPS, range } from "../components/TerrainView";
 import { Panel, Metric, Plot, Table, Status, Num, SERIES, autoplay } from "../components/ui";
 
@@ -18,7 +19,23 @@ export default function RoverLab() {
   const [key, setKey] = useState("full");
   const [fraction, setFraction] = useState(0);
   const [playing, setPlaying] = useState(autoplay);
-  useEffect(() => { if (def.data) { setRover(structuredClone(def.data)); setRequest(def.data); } }, [def.data]);
+  const [linkNote, setLinkNote] = useState<string>();
+  const defaults = useMemo(() => (def.data ? { ...def.data, start_offset_h: 0 } : null), [def.data]);
+  useEffect(() => {
+    if (!defaults) return;
+    const shared = fromLink(window.location.hash, defaults);
+    if (shared.error) setLinkNote(shared.error);
+    setRover(structuredClone(shared.value)); setRequest(shared.value);
+  }, [defaults]);
+  const apply = (value: any) => {
+    setRequest(value); setFraction(0); setLinkNote(undefined);
+    window.history.replaceState(null, "", toLink(value, defaults));
+  };
+  const copyLink = async () => {
+    const url = window.location.origin + window.location.pathname + toLink(request, defaults);
+    try { await navigator.clipboard.writeText(url); setLinkNote("Link copied. It reopens these settings on a computer running LUNA-OPS."); }
+    catch { setLinkNote(`Copy this link: ${url}`); }
+  };
   const plan = useAsync(async () => (request ? post("/api/rover/plan", { request }) : null), [request]);
   useEffect(() => {
     if (!playing) return;
@@ -53,7 +70,7 @@ export default function RoverLab() {
     <>
       {m && <div className={`note ${m.is_synthetic ? "bad" : ""}`}>
         <span className={`tag ${m.is_synthetic ? "sim" : "real"}`}>{m.is_synthetic ? "SYNTHETIC TEST TERRAIN" : "REAL LOLA ELEVATION"}</span>{" "}
-        {m.product} · working grid {fmt(m.resolution_m)} m/px (nominal product {fmt(m.nominal_resolution_m)} m, ~{fmt((m.interpolated_fraction ?? 0) * 100, 0)} % interpolated) · centre {fmt(m.center.lat, 3)}°, {fmt(m.center.lon, 2)}° · relief {fmt(m.elev_min_m, 0)} to {fmt(m.elev_max_m, 0)} m
+        <span title={m.product}>Centre {fmt(m.center.lat, 3)}°, {fmt(m.center.lon, 2)}° · heights {fmt(m.elev_min_m, 0)} to {fmt(m.elev_max_m, 0)} m · planned on a {fmt(m.resolution_m, 0)} m grid (about {fmt((m.interpolated_fraction ?? 0) * 100, 0)} % of the {fmt(m.nominal_resolution_m, 0)} m source pixels are interpolated)</span>
       </div>}
       <div className="split wide">
         <Panel className="viewport" title="Reconstructed surface and candidate routes"
@@ -78,7 +95,11 @@ export default function RoverLab() {
           </div>
         </Panel>
         <Panel title={<>Rover and cost weights <span className="tag sim">SIMULATED ROVER</span></>}
-          extra={<><button onClick={() => { setRover(structuredClone(def.data)); setRequest(def.data); }}>Reset</button><button className="primary" disabled={plan.loading || invalid.length > 0} onClick={() => setRequest(structuredClone(rover))}>Plan routes</button></>}>
+          extra={<><button onClick={() => { setRover(structuredClone(defaults)); apply(defaults); }}>Reset</button><button onClick={copyLink}>Copy link</button><button className="primary" disabled={plan.loading || invalid.length > 0} onClick={() => apply(structuredClone(rover))}>Plan routes</button></>}>
+          {linkNote && <div className="note" role="status">{linkNote}</div>}
+          <div className="toolbar">
+            <Num label="Depart, hours after surface epoch" value={rover.start_offset_h} step={12} min={-47} max={600} onChange={(v) => setRover({ ...rover, start_offset_h: v })} />
+          </div>
           <div className="toolbar">
             <button className={picking === "start" ? "on" : ""} onClick={() => setPicking(picking === "start" ? null : "start")}>Set start on map</button>
             <button className={picking === "goal" ? "on" : ""} onClick={() => setPicking(picking === "goal" ? null : "goal")}>Set goal on map</button>
@@ -99,7 +120,11 @@ export default function RoverLab() {
           <details><summary>Model assumptions</summary><ul className="muted">{plan.data?.assumptions?.map((a: string) => <li key={a}>{a}</li>)}</ul></details>
         </Panel>
       </div>
-      <Panel title="Route comparison (identical start, goal, rover and relay set)">
+      <Panel title="Route comparison (identical start, goal, rover and relay set)"
+        extra={<><button disabled={!active || plan.loading} onClick={() => download("rover-routes-simulated.csv", csv(
+          ["route", "hours_since_surface_epoch", "distance_m", "elevation_m", "slope_deg", "battery_wh", "visible_relays", "sunlit"],
+          strategies.filter((s) => s.found).flatMap((s) => s.profile.t_s.map((t: number, i: number) => [s.key, (request.start_offset_h ?? 0) + t / 3600, s.profile.dist_m[i], s.profile.elev_m[i], s.profile.slope_deg[i], s.profile.battery_wh[i], s.profile.visible_relays[i], s.profile.sunlit[i]]))))}>Export CSV</button>
+          <button disabled={!active || plan.loading} onClick={() => download("rover-routes-simulated.json", JSON.stringify({ note: "Simulated rover on LOLA terrain", request, result: plan.data }), "application/json")}>JSON</button></>}>
         <Table cols={["Strategy", "Length km", "Time h", "Max slope", "Slope exposure m", "Risk cost", "Net energy Wh", "Min battery Wh", "Sunlit %", "Relay %", "Blackout min", "Feasible"]}
           selected={strategies.findIndex((s) => s.key === active?.key)} onRow={(i) => { setKey(strategies[i].key); setFraction(0); }}
           rows={strategies.map((s) => { const x = s.metrics; const name = <><i className="swatch" style={{ background: STRATEGY_COLORS[s.key] }} />{s.label}</>;

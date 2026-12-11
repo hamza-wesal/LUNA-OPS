@@ -132,6 +132,7 @@ def fetch(name: str, session=None) -> str:
     tmp = data_path(name).with_suffix(".tmp")
     tmp.write_bytes(body)
     tmp.replace(data_path(name))
+    (raw_dir() / "_cooldown.json").unlink(missing_ok=True)  # the service answers again
     meta.update(retrieved_utc=iso(utcnow()), bytes=len(body),
                 last_modified=resp.headers.get("Last-Modified"), error=None)
     _write_meta(name, meta)

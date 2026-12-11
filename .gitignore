@@ -8,6 +8,7 @@ logs/
 *.tmp
 .DS_Store
 data/raw/orbit/_cooldown.json
+data/live/
 # frontend/dist is committed on purpose, so users do not need Node.
 # Large raw DEMs (about 99 MB) are only needed to rebuild the terrain grid or to re-verify it:
 # restore them with  python run.py --setup-only && .venv/bin/python scripts/fetch_data.py

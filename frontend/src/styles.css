@@ -90,3 +90,31 @@ details summary { cursor:pointer; color:var(--muted); font-size:12px; margin:6px
 @media (max-width:1500px) { main { padding:10px 12px 30px; } .app { grid-template-columns:190px minmax(0,1fr); } }
 @media (max-height:850px) { .metric { padding:3px 8px; } .metric b { font-size:14px; } nav a { padding:6px 8px; } }
 @media (max-width:1150px) { .figures { grid-template-columns:minmax(0,1fr); } }
+.metrics.weather { grid-template-columns:repeat(6,minmax(0,1fr)); }
+.intro { max-width:120ch; }
+a.chip { text-decoration:none; }
+@media (max-width:1150px) { .metrics.weather { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:700px) {
+  .app { grid-template-columns:minmax(0,1fr); }
+  nav { position:static; height:auto; min-width:0; border-right:0; border-bottom:1px solid var(--line); padding:10px; }
+  .brand { width:100%; padding:0 8px 6px; } .legend-note { display:none; }
+  .metrics.six, .metrics.weather { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .panel-body { overflow-x:auto; } .figures { grid-template-columns:minmax(0,1fr); } .chip { max-width:100%; }
+}
+.links-nav { display:flex; flex-direction:column; gap:3px; }
+.hero { position:relative; overflow:hidden; display:flex; align-items:center; min-height:180px; margin-bottom:10px; padding:22px 28px; border:1px solid var(--line); border-radius:10px; background:radial-gradient(120% 180% at 85% 50%, #15283d 0%, #0d1522 45%, #090e16 100%); }
+.hero > div { position:relative; z-index:1; max-width:62ch; }
+.hero h2 { margin:0 0 6px; font-size:28px; line-height:1.2; letter-spacing:-.01em; color:#f2f6fb; }
+.hero p { margin:0 0 14px; font-size:14px; color:#a9b7ca; }
+.hero button, .hero .btn { font-size:13px; padding:7px 15px; border-radius:6px; }
+.btn { color:var(--text); text-decoration:none; border:1px solid #33465f; background:rgba(20,28,41,.8); } .btn:hover { border-color:var(--accent); }
+.hero-moon { position:absolute; right:40px; top:50%; width:300px; height:300px; margin-top:-110px; border-radius:50%; background:url(/textures/moon.jpg) 40% center / auto 100%; box-shadow:inset 50px -20px 70px 10px rgba(0,0,0,.2), inset -90px -30px 80px rgba(0,0,0,.85), 0 0 60px rgba(120,170,220,.18); }
+@media (max-width:1000px) { .hero-moon { right:-150px; opacity:.45; } }
+@media (max-width:700px) {
+  nav { flex-direction:column; flex-wrap:nowrap; }
+  .links-nav { flex-direction:row; overflow-x:auto; position:relative; scrollbar-width:none; }
+  .links-nav a { white-space:nowrap; flex:none; }
+  .hero { padding:18px 16px; } .hero h2 { font-size:22px; }
+}
+.hero h2, .hero p { text-wrap:balance; }

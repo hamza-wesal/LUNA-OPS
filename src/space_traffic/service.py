@@ -20,11 +20,13 @@ DISCLAIMER = ("Educational screen of SGP4-propagated public elements. Element er
 MAX_OBJECTS_CAP = 3000
 
 
-def socrates(refresh: bool = False, limit: int = 500, min_rel_speed_kms: float = 0.1) -> dict:
+def socrates(refresh: bool = False, limit: int = 500, min_rel_speed_kms: float = 0.1,
+             upcoming_only: bool = False) -> dict:
     """Closest `limit` encounter rows of the cached report (the full file has ~2e5 rows).
 
     Rows slower than `min_rel_speed_kms` are docked or co-orbiting pairs and are
-    counted in `colocated_hidden` instead of listed.
+    counted in `colocated_hidden` instead of listed. With `upcoming_only`, encounters whose
+    closest approach has already happened are counted in `past_hidden`.
     """
     if refresh:
         celestrak.fetch("socrates")
@@ -34,6 +36,11 @@ def socrates(refresh: bool = False, limit: int = 500, min_rel_speed_kms: float =
            "retrieved_utc": meta.get("retrieved_utc"), "available": df is not None,
            "rows": [], "note": SOCRATES_NOTE}
     if df is not None:
+        total = int(len(df))
+        if upcoming_only:
+            now = celestrak.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+            df = df[df["TCA"] > now]
+            out["past_hidden"] = total - int(len(df))
         rows, hidden, start = [], 0, 0
         while len(rows) < int(limit) and start < len(df):
             for row in soc.to_rows(df.iloc[start:start + 2000]):
@@ -45,7 +52,7 @@ def socrates(refresh: bool = False, limit: int = 500, min_rel_speed_kms: float =
                         break
             start += 2000
         out["rows"], out["colocated_hidden"] = rows, hidden
-        out["total_rows"] = int(len(df))
+        out["total_rows"] = total
         out["stale"] = celestrak.status_of("socrates") != "fresh"
     return out
 

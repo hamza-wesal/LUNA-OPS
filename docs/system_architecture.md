@@ -20,7 +20,7 @@
 | Domain services | `src/{orbit,space_traffic,rocket,lunar_orbit,mission,terrain,rover}` | Pure Python, return JSON-safe values, no web code |
 | Shared contract | `src/common/`, `docs/interfaces.md` | One lunar frame, one set of constants |
 | API | `src/api/main.py` | Input bounds, lazy imports, one heavy job at a time, localhost only |
-| UI | `frontend/src/` | Six pages; every panel labelled real or simulated |
+| UI | `frontend/src/` | Seven pages; panels are labelled real or simulated |
 | Experiments | `experiments/run_*.py` | Regenerate `outputs/` from stored configs and cached data |
 
 ## Real versus simulated

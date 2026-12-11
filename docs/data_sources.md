@@ -20,7 +20,18 @@ After merging and de-duplicating: **21,795 objects** (16,929 payloads, 2,170 roc
 element epochs from 2026-11-09 to 2026-12-12 (median age 11.4 h at retrieval).
 Catalogue numbers are kept as strings; the largest is 101581.
 CelesTrak's policy of at most one download per group every two hours is enforced by the code.
+The running dashboard refreshes a stale copy (including the SOCRATES report) into `data/live/orbit/`, and the
+close-approach table lists only encounters that are still in the future; after any CelesTrak HTTP error automatic
+refreshing pauses until a manual refresh succeeds. The counts above describe the committed snapshot.
 Space-Track is optional and not used (it needs an account).
+
+## Space weather (real, present time)
+
+NOAA Space Weather Prediction Center public JSON (https://services.swpc.noaa.gov/), no key: planetary K index, NOAA
+R/S/G scales, solar wind speed and magnetic field, GOES >=10 MeV proton flux, latest X-ray flare class and recent alert
+headlines. Cached in `data/live/spaceweather.json`, requested at most every 5 minutes. US government data; credit NOAA
+SWPC and do not imply endorsement. The quiet / caution / hold flag (10 and 100 pfu, NOAA's S1 and S2) is this
+project's own simplification and does not feed the simulation.
 
 ## Lunar terrain (real)
 
@@ -39,7 +50,10 @@ JPL/NAIF `de421.bsp`, `moon_pa_de421_1900-2050.bpc` and `moon_080317.tf` for the
 
 ## Imagery (real, display only)
 
-Earth: NASA Blue Marble (via the three-globe package mirror). Moon: NASA SVS LRO colour mosaic.
+Earth: NASA Blue Marble Next Generation, August 2004, topography and bathymetry (credit NASA Earth Observatory),
+downloaded 2026-12-11 from
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/august/world.topo.bathy.200408.3x5400x2700.jpg
+and resized to 4096x2048. Moon: NASA SVS LRO colour mosaic (CGI Moon Kit, https://svs.gsfc.nasa.gov/4720).
 
 ## Simulated inputs (not data)
 

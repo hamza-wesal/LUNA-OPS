@@ -5,11 +5,11 @@ import TerrainView from "../components/TerrainView";
 import { Panel, Metric, Table, Status, Plot, SERIES, autoplay } from "../components/ui";
 import { TransferPlot, Ledger } from "./RocketLab";
 import { STRATEGY_COLORS } from "./RoverLab";
+import Conditions from "../components/Conditions";
 
 export default function MissionControl() {
   const mission = useAsync(() => cached("/api/mission"), []);
   const analytics = useAsync(() => cached("/api/orbit/analytics"), []);
-  const status = useAsync(() => cached("/api/orbit/status"), []);
   const [chosen, setPhase] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const m = mission.data;
@@ -25,19 +25,31 @@ export default function MissionControl() {
   const s = m?.summary, a = analytics.data;
   return (
     <>
+      <section className="hero">
+        <div>
+          <h2>Fly a mission to the Moon’s south pole.</h2>
+          <p>Launch a rocket, put relay satellites in lunar orbit and drive a rover across real NASA terrain. The mission is simulated; the satellite orbits, terrain and space weather are real public data.</p>
+          <div className="row">
+            <button className="primary" disabled={!m} onClick={() => { setPhase(0); setPlaying(true); document.querySelector(".timeline")?.scrollIntoView({ behavior: "smooth" }); }}>▶ Play the mission</button>
+            <a className="btn" href="#/rover">Plan a rover route</a>
+            <a className="btn" href="#/earth">See what is in orbit</a>
+          </div>
+        </div>
+        <i className="hero-moon" aria-hidden="true" />
+      </section>
       <Status label="Flying the whole mission (ascent, transfer, relays, rover)…" loading={mission.loading} error={mission.error} />
       <div className="metrics six">
-        <Metric label="Objects in downloaded groups (real)" value={a ? a.total.toLocaleString() : "—"} />
+        <Metric label="Objects in orbit shown (real)" value={a ? a.total.toLocaleString() : "—"} />
         <Metric label="In low Earth orbit (real)" value={a ? a.by_regime.LEO.toLocaleString() : "—"} />
         <Metric label="Parking orbit (sim)" value={s ? `${fmt(s.orbit.perigee_km, 0)} × ${fmt(s.orbit.apogee_km, 0)}` : "—"} unit="km" tone={s?.orbit.achieved ? "good" : s ? "bad" : undefined} />
-        <Metric label="TLI Δv / flight time (sim)" value={s ? `${fmt(s.dv_tli_ms, 0)} m/s · ${fmt(s.tof_h, 0)} h` : "—"} />
-        <Metric label="Relay availability (sim)" value={s ? fmt(s.relay_availability_pct) : "—"} unit="%" />
-        <Metric label="Rover traverse (sim)" value={s?.rover ? `${fmt(s.rover.length_m / 1000, 1)} km · ${fmt(s.rover.time_h, 1)} h` : "—"} tone={s?.rover ? (s.rover.feasible ? "good" : "bad") : undefined} />
+        <Metric label="Burn to Moon · trip (sim)" value={s ? `${fmt(s.dv_tli_ms, 0)} m/s · ${fmt(s.tof_h, 0)} h` : "—"} />
+        <Metric label="Relay coverage (sim)" value={s ? fmt(s.relay_availability_pct) : "—"} unit="%" />
+        <Metric label="Rover drive (sim)" value={s?.rover ? `${fmt(s.rover.length_m / 1000, 1)} km · ${fmt(s.rover.time_h, 1)} h` : "—"} tone={s?.rover ? (s.rover.feasible ? "good" : "bad") : undefined} />
       </div>
       {s?.rover_error && <div className="note bad">Rover phase unavailable: {s.rover_error}</div>}
       {m && <>
         <div className="timeline">
-          <button className="primary" onClick={() => { if (!playing) setPhase(chosen === null || phase >= phases.length - 1 ? 0 : phase); setPlaying(!playing); }}>{playing ? "❚❚ Pause" : "▶ Play mission"}</button>
+          <button className="primary" onClick={() => { if (!playing) setPhase(chosen === null || phase >= phases.length - 1 ? 0 : phase); setPlaying(!playing); }}>{playing ? "Pause" : "Play mission"}</button>
           {phases.map((x, i) => (
             <button key={x.id} aria-current={i === phase ? "step" : undefined} className={`phase ${i === phase ? "on" : ""} ${i < phase ? "done" : ""}`} onClick={() => { setPlaying(false); setPhase(i); }}>
               <small>{x.t_rel_h < 1 ? `T+${fmt(x.t_rel_h * 60, 0)} min` : `T+${fmt(x.t_rel_h, 0)} h`}</small>{x.name}
@@ -55,15 +67,8 @@ export default function MissionControl() {
               <span className={e.phase === p.id ? "hl" : ""}>{fmt(e.t_rel_h, 2)}</span>, phases.find((x) => x.id === e.phase)?.name ?? e.phase.replace(/_/g, " "), <span className={`ev ${e.kind}`}>{e.text.replace(/->/g, "→")}</span>])} />
           </Panel>
         </div>
+        <Conditions />
         <Panel title="Δv budget to touchdown"><Ledger ledger={s.ledger} /></Panel>
-        <Panel title="How the pieces connect">
-          <div className="chain">
-            <div><span className="tag real">REAL</span><b>Earth orbital environment</b><p>{status.data ? `CelesTrak GP, retrieved ${shortUtc(status.data.retrieved_utc)}` : "CelesTrak GP"}. Parking-orbit neighbourhood population gives launch context only.</p><a href="#/earth">Open →</a></div>
-            <div><span className="tag sim">SIM</span><b>Launch and transfer</b><p>Two-body ascent with drag and staging, then a planar Earth–Moon integration.</p><a href="#/rocket">Open →</a></div>
-            <div><span className="tag sim">SIM</span><b>Lunar relays</b><p>Hypothetical Moon-centred constellation. Unrelated to the Earth catalogue.</p><a href="#/lunar">Open →</a></div>
-            <div><span className="tag real">REAL DEM</span><b>Rover exploration</b><p>LOLA terrain; route cost couples slope, energy, sunlight and relay visibility.</p><a href="#/rover">Open →</a></div>
-          </div>
-        </Panel>
       </>}
     </>
   );

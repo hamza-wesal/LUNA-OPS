@@ -4,15 +4,17 @@ Everything stays inside the project directory. No sudo, no global installs, no a
 
 | Step | Command |
 |---|---|
-| Fresh install (venv, data, UI build) | `./scripts/setup.sh` |
-| Launch the dashboard | `./scripts/run.sh` then open http://127.0.0.1:8000 |
-| Run all tests and the UI build | `./scripts/test.sh` |
+| Install and launch (no Node needed) | `python run.py` |
+| Run all tests (offline) | `python run.py --test` |
+| Stop a running server | `python run.py --stop` |
+| Rebuild the interface after editing it | `cd frontend && npm ci && npm run build` |
 | Re-run all experiments | `./scripts/run_experiments.sh` (about 10 minutes; rover is the slowest) |
-| Restore missing public data | `python scripts/fetch_data.py` (verifies SHA-256) |
-| Dashboard screenshots | `python scripts/screenshots.py` (server must be running) |
+| Restore the raw elevation files | `.venv/bin/python scripts/fetch_data.py` (verifies SHA-256) |
+| Dashboard screenshots | `.venv/bin/python scripts/screenshots.py` (server running; needs `requirements-dev.txt` or `requirements-report.txt` for Playwright, and Chrome) |
 
-* Python 3.10, Node 22, CPU only. Peak memory is below 3 GB.
+* Developed on Python 3.10 and Node 22, CPU only. Peak memory is below 3 GB.
 * `source env.sh` puts caches and PYTHONPATH inside the project.
-* The catalogue is refreshed only by the dashboard's refresh button or `orbit.service.refresh()`, and never more often than CelesTrak allows.
-* Offline: the dashboard uses cached files and shows the data age and a stale marker.
-* Determinism: rover experiments use fixed seeds; orbital results depend on the cached retrieval of 2026-12-08 22:50 UTC.
+* The running dashboard refreshes a stale catalogue into `data/live/`. Experiments and tests use the committed files in
+  `data/raw/`; orbital results depend on the retrieval of 2026-12-08 22:50 UTC.
+* `LUNA_OFFLINE=1 python run.py` makes no data requests.
+* Rover experiments use fixed seeds.

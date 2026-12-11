@@ -28,7 +28,7 @@ Use `python3 run.py` or `./run.sh` on Linux and macOS. On Windows you can also d
 
 The first run creates a private `.venv` in the project folder, installs the Python packages (a few minutes, needs
 internet) and opens the dashboard in your browser, normally at <http://127.0.0.1:8000>. Later runs start in seconds and
-work offline. Press Ctrl+C to stop. The server listens on your own machine only.
+also work offline, using the stored data. Press Ctrl+C to stop. The server listens on your own machine only.
 
 | Command | What it does |
 |---|---|
@@ -48,6 +48,13 @@ work offline. Press Ctrl+C to stop. The server listens on your own machine only.
 | Lunar Orbital Lab | Relay constellation coverage and handovers | Hypothetical, simulated |
 | Autonomous Rover Lab | A* routes over slope, energy, sunlight and relay link | Real terrain, simulated rover |
 | Mission Analytics | Stored experiment results | From `experiments/` |
+| Data & Methods | Every source, what is real, simulated or assumed, checks and limits | Reference |
+
+Mission Control also shows **space weather now** from NOAA (solar protons, X-ray class, Kp, solar wind, recent
+alerts) with a simple quiet / caution / hold radiation flag. It describes the present, not the simulated mission dates.
+
+Other things you can do: export passes, relay coverage and rover routes as CSV or JSON; set the rover's departure time;
+copy a link that reopens your rover settings; and get a warning when a relay orbit you designed would hit the Moon.
 
 ## Requirements
 
@@ -58,8 +65,13 @@ work offline. Press Ctrl+C to stop. The server listens on your own machine only.
 ## Data
 
 The repository includes what the dashboard needs: a CelesTrak catalogue snapshot (retrieved 2026-12-08; the page shows its
-age, and "Refresh catalogue" fetches a newer one within CelesTrak's rate rules), JPL DE421 and lunar orientation
+age), JPL DE421 and lunar orientation
 kernels, and a 50 m terrain grid derived from NASA LOLA.
+
+While the dashboard runs it updates the catalogue in the background once the copy is more than 24 hours old, within
+CelesTrak's rate rules, and fetches NOAA space weather when you look at it (at most every 5 minutes). Downloads go to
+`data/live/`, so the repository stays unchanged. Set `LUNA_OFFLINE=1` to make no network requests for data. The screen
+always says whether a value is live or a stored copy.
 
 The two raw elevation files (about 99 MB) are not committed. They are only needed to rebuild or re-verify the terrain
 grid. After setup, restore them with checksum verification:

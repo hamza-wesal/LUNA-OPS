@@ -11,6 +11,10 @@ operational or validated against hardware.
   The comparison with SOCRATES is a consistency check on non-identical element sets, not a validation.
 * Doppler uses an illustrative frequency unless the user supplies one. The only transmitter metadata used is a community SatNOGS listing for the ISS.
 
+## Space weather
+* NOAA measurements are taken near Earth, not at the Moon, and describe the present, not the simulated mission dates.
+* The radiation flag uses two proton-flux thresholds only. It is not a dose model or operational advice.
+
 ## Rocket and transfer
 * Planar point-mass ascent with assumed vehicle values, US 1976 atmosphere, constant drag coefficient, no winds, no structural or thermal limits.
 * The transfer is planar with a circular-orbit Moon and impulsive burns. A 0.5 m/s TLI change moves perilune by hundreds of kilometres, so the nominal case is a tuned design point and not a navigation solution.

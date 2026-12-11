@@ -37,3 +37,23 @@ export const fmt = (v: any, d = 1) =>
     ? v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }) : String(v);
 export const hms = (s: number) => `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`;
 export const shortUtc = (s?: string | null) => (s ? s.replace("T", " ").replace(/(\.\d+)?(Z|\+00:00)$/, "") + " UTC" : "—");
+
+/** Save text as a file in the browser (no server round trip). */
+export function download(name: string, text: string, type = "text/csv") {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+export function csv(header: string[], rows: unknown[][]): string {
+  const cell = (v: unknown) => {
+    const s = v === null || v === undefined ? "" : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  return [header, ...rows].map((r) => r.map(cell).join(",")).join("\n") + "\n";
+}
+export const ago = (stamp?: string | null) => {
+  if (!stamp) return "never";
+  const min = Math.max(0, (Date.now() - Date.parse(stamp)) / 60000);
+  return min < 90 ? `${Math.round(min)} min ago` : min < 48 * 60 ? `${Math.round(min / 60)} h ago` : `${Math.round(min / 1440)} days ago`;
+};

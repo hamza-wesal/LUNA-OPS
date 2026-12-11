@@ -6,9 +6,9 @@ low-sun terrain. Public tools also tend to blur what is measured, what is propag
 pipeline in which the couplings can be tested instead of assumed, and in which every panel says whether it shows real data or a simulation.
 
 ## What was built
-A locally running platform (React, Three.js, FastAPI, NumPy; CPU only, no accounts) with six pages and five linked modules:
+A locally running platform (React, Three.js, FastAPI, NumPy; CPU only, no accounts) with seven pages and five linked modules:
 
-1. **Live Earth orbital intelligence.** 21,795 objects from CelesTrak (retrieved 2026-12-08 22:50 UTC) are propagated with SGP4 in a 3D globe, with
+1. **Earth orbital intelligence.** 21,795 objects from CelesTrak (retrieved 2026-12-08 22:50 UTC) are propagated with SGP4 in a 3D globe, with
    state vectors, ground tracks, passes, Doppler, population analytics and published SOCRATES conjunction rows plus an educational local screen.
 2. **Rocket mission design.** A configurable multistage ascent to a 195 by 205 km orbit and a planar translunar transfer (TLI 3,150 m/s, 74 h).
 3. **Lunar relay constellation.** Three hypothetical relays (numerically propagated) with coverage, windows, gaps and handovers.
@@ -22,7 +22,7 @@ A locally running platform (React, Three.js, FastAPI, NumPy; CPU only, no accoun
 * **Research question** (*does jointly optimising rover motion and relay availability improve connectivity and resource efficiency?*): **not materially, by route choice.**
   Across 36 seeded pairs, 3 departure times and 5 relay cases, relay-aware routing gained at most +0.75 points of linked time. Its apparent blackout reduction came with shorter, steeper routes and
   1 to 80 Wh more net energy. With full relay coverage there was nothing to optimise. Choosing a departure delay raised linked time by 0.3 to 11 points but cost 95 to 435 Wh while waiting, and it is not a like-for-like comparison.
-* **Verification:** 80 automated tests, a frontend build, a browser run of every page without errors, and cross-review of each module by a different agent. Review findings were fixed or documented.
+* **Verification:** 152 automated tests, a frontend build, a browser run of every page without errors, and cross-review of each module by a different agent. Review findings were fixed or documented.
 
 ## Limits
 Orbital positions are propagated public elements, not telemetry; conjunction screening is educational with no collision probability. Rocket, transfer, rover and radio models are simplified with assumed parameters.

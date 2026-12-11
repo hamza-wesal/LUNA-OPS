@@ -129,9 +129,9 @@ def build_timeline(rocket_result, transfer_result, coverage_result, rover_summar
                         if e.get("kind") == "battery_empty"), None)
         end_h = time_h if stopped is None else stopped
         phase("rover", "Rover traverse", land, land + end_h, "rover",
-              f"{rover_summary.get('strategy')}: planned {float(rover_summary.get('length_m') or 0):.0f} m, "
-              f"{time_h:.1f} h, comm {float(rover_summary.get('comm_pct') or 0):.0f} %, "
-              f"{'feasible' if rover_summary.get('feasible') else 'NOT feasible'}"
+              f"The rover plans a {float(rover_summary.get('length_m') or 0) / 1000:.1f} km drive taking "
+              f"{time_h:.1f} h, in contact with a relay {float(rover_summary.get('comm_pct') or 0):.0f} % of the time"
+              + ("" if rover_summary.get('feasible') else "; the plan is NOT feasible")
               + ("." if stopped is None else f"; battery empty after {stopped:.1f} h."))
         for e in rover_summary.get("events", []):
             ev(land + e["t_s"] / 3600.0, "rover", e.get("kind", "rover"), e.get("text", ""))

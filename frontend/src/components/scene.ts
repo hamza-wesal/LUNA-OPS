@@ -84,6 +84,7 @@ export class Stage {
     const w = this.el.clientWidth || 10, h = this.el.clientHeight || 10;
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
+    this.camera.zoom = Math.min(1, Math.max(0.6, w / h / 1.35)); // keep the whole scene visible on narrow screens
     this.camera.updateProjectionMatrix();
     this.lineMats.forEach((m) => m.resolution.set(w, h));
   }

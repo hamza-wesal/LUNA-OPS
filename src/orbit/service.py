@@ -69,7 +69,7 @@ def catalog_status() -> dict:
 def refresh(force: bool = False) -> dict:
     """Fetch whatever is due. Without force, groups younger than 24 h are left alone;
     with force, anything older than the 2 h CelesTrak interval is re-requested."""
-    names = list(celestrak.GP_GROUPS) + ["satcat"]
+    names = list(celestrak.GP_GROUPS) + ["satcat", "socrates"]
     if not force:
         names = [n for n in names if celestrak.status_of(n) != "fresh"]
     if names:

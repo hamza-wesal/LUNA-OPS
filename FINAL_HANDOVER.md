@@ -24,7 +24,19 @@ Educational and research software. Not flight-qualified, not operational, not va
 | Mission timeline (10 phases, event log) | `src/mission/timeline.py` | Working; descent is a 1 h placeholder |
 | Terrain (LOLA DEM, slope, roughness, hazards, Sun, horizons) | `src/terrain` | Working on real data |
 | Rover (A*, Dijkstra check, energy, link, four strategies) | `src/rover` | Working, tested |
-| API and dashboard (six pages, 3D Earth, Moon and terrain views) | `src/api`, `frontend/` | Working; all pages run in headless Chrome without errors |
+| API and dashboard (seven pages, 3D Earth, Moon and terrain views) | `src/api`, `frontend/` | Working; all pages run in headless Chrome without errors |
+
+## Added 2026-12-11
+* NOAA space weather panel (`src/data_sources/swpc.py`), background catalogue refresh into `data/live/` (`src/data_sources/autorefresh.py`), Data & Methods page.
+* CSV/JSON export, rover departure time, shareable rover link, relay impact warning, narrow-screen layout.
+* The report, slides and poster in `reports/` predate these additions.
+
+## Before any public launch
+* No licence file; choose one. Third-party notices for bundled JavaScript and Python packages have not been compiled.
+* CelesTrak terms for a commercial or multi-user product need to be confirmed with CelesTrak.
+* Texture provenance: the Earth image came from a package mirror of NASA Blue Marble; replace it with a copy from NASA and add credits.
+* The server is built for one user on localhost: no authentication, TLS or per-client rate limiting. Do not expose it publicly as it is.
+* Not tested on real Windows or macOS machines.
 
 ## Data actually used
 * **Orbital elements:** CelesTrak GP (OMM keyword CSV) groups active, stations, gnss, weather, oneweb, three debris clouds, and rocket bodies, retrieved 2026-12-08 22:50:15 to 22:50:42 UTC,
@@ -49,7 +61,7 @@ Educational and research software. Not flight-qualified, not operational, not va
 * Strategy comparison vs shortest path: terrain-aware strategies cut distance on slopes over 10 degrees by about 2.6 km per route for about 460 m more length and raise sunlit time by about 7.5 points.
 
 ## Tests
-136 passed, 0 failed (api 51, mission 45, orbit 21, rover 19). Start on any machine with `python run.py` (no Node needed; see README.md).
+152 passed, 0 failed (api 51, mission 45, orbit 21, rover 19, live data 16). Start on any machine with `python run.py` (no Node needed; see README.md).
 Windows and macOS have not been tested on real machines.
 
 ## Review

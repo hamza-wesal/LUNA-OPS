@@ -9,6 +9,7 @@ import importlib
 import json
 import re
 import logging
+import os
 import threading
 from contextlib import contextmanager
 from functools import lru_cache
@@ -21,7 +22,7 @@ from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from common.paths import CONFIGS, DATA_RAW, OUTPUTS, PROJECT_ROOT
+from common.paths import CONFIGS, OUTPUTS, PROJECT_ROOT
 
 log = logging.getLogger("luna-ops")
 app = FastAPI(title="LUNA-OPS", version="1.0.0", docs_url=None, redoc_url=None, openapi_url=None)
@@ -109,6 +110,13 @@ class _BodyLimit:
 app.add_middleware(_BodyLimit)
 
 
+@app.on_event("startup")
+def _start_live_updates():
+    # Only the launcher turns this on, so tests and scripts never touch the network by themselves.
+    if os.environ.get("LUNA_LIVE") == "1" and os.environ.get("LUNA_OFFLINE") != "1":
+        svc("data_sources.autorefresh").start(svc("orbit.service").refresh)
+
+
 @app.exception_handler(RequestValidationError)
 def _invalid_request(_request, exc):
     # The default handler echoes the input, which crashes (500) on NaN or lone surrogates.
@@ -170,7 +178,13 @@ def config():
 # ---------------------------------------------------------------- Earth orbit
 @app.get("/api/orbit/status")
 def orbit_status():
-    return run(svc("orbit.service").catalog_status)
+    return {**run(svc("orbit.service").catalog_status), "auto_refresh": svc("data_sources.autorefresh").state}
+
+
+# ---------------------------------------------------------------- Live space weather
+@app.get("/api/spaceweather")
+def spaceweather():
+    return run(svc("data_sources.swpc").conditions)
 
 
 @app.post("/api/orbit/refresh")
@@ -238,7 +252,7 @@ def _analytics(stamp: tuple):
 @app.get("/api/orbit/analytics")
 def orbit_analytics():
     run(svc("orbit.service").catalog_status)
-    stamp = tuple(sorted((p.name, p.stat().st_mtime_ns) for p in (DATA_RAW / "orbit").glob("*.csv")))
+    stamp = tuple(sorted((p.name, p.stat().st_mtime_ns) for p in svc("data_sources.celestrak").raw_dir().glob("*.csv")))
     return run(_analytics, stamp)
 
 
@@ -254,7 +268,7 @@ def orbit_parking(alt_km: float = Query(..., ge=120, le=50000), inc_deg: float =
 
 @app.get("/api/traffic/socrates")
 def traffic_socrates():
-    return run(svc("space_traffic.service").socrates)
+    return run(svc("space_traffic.service").socrates, upcoming_only=True)
 
 
 @app.get("/api/traffic/screen")

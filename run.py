@@ -163,6 +163,7 @@ def serve(port):
                         handlers=[logging.StreamHandler(),
                                   logging.FileHandler(str(LOGS / "server.log"), encoding="utf-8")])
     sys.path.insert(0, str(ROOT / "src"))
+    os.environ.setdefault("LUNA_LIVE", "1")  # background updates; LUNA_OFFLINE=1 disables all fetching
     STATE.write_text(json.dumps({"pid": os.getpid(), "port": port}), encoding="utf-8")
     uvicorn.run("api.main:app", host="127.0.0.1", port=port, log_level="warning")
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { cached, post, useAsync, fmt, hms } from "../api";
+import { cached, post, useAsync, fmt, hms, download, csv } from "../api";
 import MoonGlobe from "../components/MoonGlobe";
 import { Panel, Metric, Plot, Table, Status, Num, NumInput, SERIES, autoplay } from "../components/ui";
 
@@ -42,9 +42,20 @@ export default function LunarLab() {
       setSweep({});
     } catch (e: any) { setSweep({ error: e.message }); }
   };
+  // The two runs cover different spans; report each satellite once, at its earliest impact.
+  const impacts = new Map<string, number>();
+  for (const x of [...(orbits.data?.impacts ?? []), ...(c?.impacts ?? [])]) impacts.set(x.id, Math.min(x.t_s, impacts.get(x.id) ?? Infinity));
+  const exportCsv = () => {
+    const ids = Object.keys(c.timeline.el_deg);
+    download("lunar-relay-coverage-simulated.csv", csv(["hours_since_surface_epoch", "visible_relays", "active_relay", ...ids.map((id) => `${id}_elevation_deg`)],
+      c.timeline.t_s.map((t: number, i: number) => [t / 3600, c.timeline.visible_count[i], c.timeline.active_sat[i], ...ids.map((id) => c.timeline.el_deg[id][i])])));
+  };
   const keys = ["alt_peri_km", "alt_apo_km", "inc_deg", "raan_deg", "argp_deg", "mean_anomaly_deg"];
   return (
     <>
+      {impacts.size > 0 && !orbits.loading && !cover.loading && <div className="note bad" role="alert">
+        {[...impacts].map(([id, t]) => `${id} hits the Moon about ${fmt(t / 3600)} h after the start`).join("; ")}. Its orbit is not usable: raise the low point or change the orbit, then press Apply.
+      </div>}
       <div className="split wide">
         <Panel className="viewport" title={<>Lunar relay constellation <span className="tag sim">HYPOTHETICAL · NOT DEPLOYED</span></>}
           >
@@ -59,7 +70,7 @@ export default function LunarLab() {
             <span className="mono">T+{hms((orbits.data?.t_s[step] ?? 0))} from surface epoch</span>
           </div>
         </Panel>
-        <Panel title="Coverage of the exploration site (72 h)">
+        <Panel title="Coverage of the exploration site (72 h)" extra={c && <><button onClick={exportCsv}>Export CSV</button><button onClick={() => download("lunar-relay-coverage-simulated.json", JSON.stringify({ note: "Simulated, hypothetical relays", config: applied, coverage: c }), "application/json")}>JSON</button></>}>
           <Status label="Computing 72 h of coverage…" loading={cover.loading} />
           {c && <>
             <div className="metrics two">

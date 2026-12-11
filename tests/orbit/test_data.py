@@ -1,3 +1,4 @@
+from datetime import datetime
 import json
 
 import numpy as np
@@ -109,3 +110,14 @@ def test_socrates_hides_colocated_pairs():
     filtered = traffic.socrates()
     assert all(r["rel_speed_kms"] >= 0.1 for r in filtered["rows"])
     assert filtered["colocated_hidden"] == sum(r["rel_speed_kms"] < 0.1 for r in everything["rows"])
+
+
+def test_socrates_upcoming_only_hides_past_encounters(monkeypatch):
+    rows = traffic.socrates(min_rel_speed_kms=0)["rows"]
+    cut = sorted(r["tca"] for r in rows)[len(rows) // 2]
+    now = datetime.fromisoformat(cut.replace("Z", "+00:00"))
+    monkeypatch.setattr(traffic.celestrak, "utcnow", lambda: now)
+    out = traffic.socrates(min_rel_speed_kms=0, upcoming_only=True)
+    assert out["past_hidden"] > 0
+    assert all(r["tca"] >= cut[:19] for r in out["rows"])
+    assert out["total_rows"] == len(out["rows"]) + out["past_hidden"]
