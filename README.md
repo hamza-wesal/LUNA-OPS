@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌕 LUNA-OPS — The Moon, on your laptop
+# 🌕 LUNA-OPS — The Moon, on your laptop.
 
 **A space knowledge explorer and mission lab: every lunar mission since 1959, live spaceflight data, and a rocket you can design, fly and follow to the Moon's south pole.**
 
