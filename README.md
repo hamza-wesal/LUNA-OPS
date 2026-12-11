@@ -1,60 +1,100 @@
-# LUNA-OPS
+<div align="center">
 
-**Orbital intelligence and a lunar mission digital twin that runs on your laptop.**
+# 🌕 LUNA-OPS — The Moon, on your laptop
 
-One dashboard that follows a mission from today's real Earth-orbit environment, through a simulated rocket ascent and
-translunar transfer, to a hypothetical lunar relay constellation and a rover planning routes on real NASA LOLA terrain
-near the lunar south pole.
+**A space knowledge explorer and mission lab: every lunar mission since 1959, live spaceflight data, and a rocket you can design, fly and follow to the Moon's south pole.**
 
-> Educational and research software. **Not flight-qualified, not operational, not validated against hardware.**
+[![tests](https://github.com/hamza-wesal/LUNA-OPS/actions/workflows/tests.yml/badge.svg)](https://github.com/hamza-wesal/LUNA-OPS/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React%20%2B%20Three.js-frontend-61DAFB?logo=react&logoColor=black)
+![Built with Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-D97757)
 
-![Mission Control](reports/screenshots/mission.png)
+[Quick start](#-quick-start) · [Tour](#-tour) · [How it works](#-how-it-works) · [Data and honesty](#data) · [Limitations](#limitations)
 
-| Earth orbit (real public data, SGP4) | Rover on real LOLA terrain |
-|---|---|
-| ![Earth orbital intelligence](reports/screenshots/earth.png) | ![Rover lab](reports/screenshots/rover.png) |
+<img src="reports/screenshots/moon.png" alt="Moon Atlas: lunar missions on a 3D globe with a timeline" width="100%">
 
-## Start
+</div>
+
+## ✨ Why it is different
+
+| 🌍 Real data | ⚙️ Real physics | 🔍 Honest labels |
+|---|---|---|
+| JPL ephemerides, NASA LOLA terrain, CelesTrak orbits, NOAA space weather, live launch feeds | SGP4, perturbed lunar orbit propagation, multistage ascent integration, A* rover planning | Every value is marked real, simulated or assumed; atlas records show how far they were source-checked |
+
+## 🚀 Quick start
 
 You need [Git](https://git-scm.com/) and [Python](https://www.python.org/downloads/) 3.10 or newer. Node.js is **not** needed.
 
 ```sh
 git clone https://github.com/hamza-wesal/LUNA-OPS.git
 cd LUNA-OPS
-python run.py
+python run.py        # python3 on Linux and macOS; on Windows you can double-click run.bat
 ```
 
-Use `python3 run.py` or `./run.sh` on Linux and macOS. On Windows you can also double-click `run.bat`.
+The first run creates a private `.venv`, installs the packages (a few minutes) and opens <http://127.0.0.1:8000>.
 
-The first run creates a private `.venv` in the project folder, installs the Python packages (a few minutes, needs
-internet) and opens the dashboard in your browser, normally at <http://127.0.0.1:8000>. Later runs start in seconds and
-also work offline, using the stored data. Press Ctrl+C to stop. The server listens on your own machine only.
+## 🛰 Tour
+
+### Moon Atlas
+Landings, impacts, orbiters and rovers on a zoomable globe, with a timeline you can play from 1959 to today.
+
+| Zoom to Tranquility Base | Who is orbiting the Moon right now |
+|---|---|
+| ![Apollo 11 landing site](reports/screenshots/moon_apollo11.png) | ![Live lunar orbiters](reports/screenshots/moon_now.png) |
+
+### Live feed and rocket lab
+
+| Launch countdowns, space weather, ISS, asteroids | A 3D rocket that changes as you edit it |
+|---|---|
+| ![Live Space Feed](reports/screenshots/live.png) | ![Rocket Design Lab](reports/screenshots/rocket.png) |
+
+### Fly a mission
+
+| Launch to rover traverse | Rover on real LOLA terrain |
+|---|---|
+| ![Mission Control](reports/screenshots/mission.png) | ![Rover Lab](reports/screenshots/rover.png) |
+
+| Everything in Earth orbit | 280+ space agencies and companies |
+|---|---|
+| ![Earth Orbital Intelligence](reports/screenshots/earth.png) | ![Space Directory](reports/screenshots/directory.png) |
+
+## 🧭 How it works
+
+```mermaid
+flowchart LR
+  subgraph Sources
+    A[JPL Horizons]; B[CelesTrak]; C[NOAA SWPC]; D[NASA LOLA]; E[Launch Library 2 and news]
+  end
+  Sources --> F[Python and FastAPI<br/>cache + offline snapshots]
+  F --> G[Physics engines<br/>SGP4 · lunar orbits · ascent · rover A*]
+  G --> H[React + Three.js<br/>globes, timeline, charts]
+```
+
+## Commands
 
 | Command | What it does |
 |---|---|
 | `python run.py --port 9000` | Use a specific port |
 | `python run.py --no-browser` | Do not open a browser |
-| `python run.py --stop` | Stop a running server from another terminal |
+| `python run.py --stop` | Stop a running server |
 | `python run.py --setup-only` | Install and fetch data without starting |
-| `python run.py --test` | Install test packages and run the test suite |
+| `python run.py --test` | Run the test suite (174 tests) |
 
 ## What is in it
 
 | Page | Content | Nature |
 |---|---|---|
-| Mission Control | Ten-phase mission timeline and event log | Combines the pages below |
-| Earth Orbital Intelligence | CelesTrak catalogue, passes, Doppler, population statistics, conjunction awareness | Real elements, propagated |
-| Rocket Design Lab | Multistage ascent with loss accounting, translunar transfer | Simulated |
-| Lunar Orbital Lab | Relay constellation coverage and handovers | Hypothetical, simulated |
-| Autonomous Rover Lab | A* routes over slope, energy, sunlight and relay link | Real terrain, simulated rover |
-| Mission Analytics | Stored experiment results | From `experiments/` |
-| Data & Methods | Every source, what is real, simulated or assumed, checks and limits | Reference |
-
-Mission Control also shows **space weather now** from NOAA (solar protons, X-ray class, Kp, solar wind, recent
-alerts) with a simple quiet / caution / hold radiation flag. It describes the present, not the simulated mission dates.
-
-Other things you can do: export passes, relay coverage and rover routes as CSV or JSON; set the rover's departure time;
-copy a link that reopens your rover settings; and get a warning when a relay orbit you designed would hit the Moon.
+| Start here | Guided entry points and quiz challenges | Guide |
+| Moon Atlas | Lunar missions, timeline, live orbiters, rovers, discoveries | Curated with sources; JPL ephemerides |
+| Live Space Feed | Launches, news, people in space, ISS, asteroids, space weather, Deep Space Network | Live public feeds |
+| Earth Orbital Intelligence | Catalogue, passes, Doppler, conjunction awareness | Real elements, propagated |
+| Mission Control | Ten-phase mission timeline and event log | Simulated mission |
+| Rocket Design Lab | 3D vehicle, multistage ascent, translunar transfer | Simulated |
+| Lunar Orbital Lab | Relay constellation coverage | Hypothetical |
+| Autonomous Rover Lab | Routes over slope, energy, sunlight and relay link | Real terrain, simulated rover |
+| Space Directory | Agencies, companies, careers, open data, courses | Links |
+| Mission Analytics, Data & Methods | Experiments, sources, checks, limits | Reference |
 
 ## Requirements
 
@@ -96,6 +136,8 @@ Sources and hashes are in `configs/data_manifest.json` and `docs/data_sources.md
 
 ## Limitations
 
+* Many Moon Atlas descriptions are not yet fact-checked; each record shows its status.
+
 Read [`docs/limitations.md`](docs/limitations.md) before relying on any number. In short:
 
 * Satellite positions are SGP4 propagations of public elements, not telemetry; errors are kilometres and grow with age.
@@ -115,6 +157,10 @@ Read [`docs/limitations.md`](docs/limitations.md) before relying on any number. 
 
 Further reading: [executive summary](reports/EXECUTIVE_SUMMARY.md), [system architecture](docs/system_architecture.md),
 [reproducibility](docs/reproducibility.md), [handover notes](FINAL_HANDOVER.md).
+
+## Built with
+
+Built with [Claude Code](https://claude.com/claude-code), using parallel agents for building, and critic agents for fact and product review.
 
 ## Licence
 
