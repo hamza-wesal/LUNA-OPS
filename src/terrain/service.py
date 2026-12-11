@@ -38,6 +38,7 @@ def _grid(max_size, constellation_json):
     from rover.comm import RelayModel
     t = load_terrain()
     w, h = min(max_size, t.nx), min(max_size, t.ny)
+    # Layers are area-averaged to the served size: dropping rows/columns caused striping.
     rows = ((np.arange(h) + 0.5) * t.ny / h).astype(int)
     cols = ((np.arange(w) + 0.5) * t.nx / w).astype(int)
     idx = (rows[:, None] * t.nx + cols[None, :]).ravel()
@@ -50,10 +51,18 @@ def _grid(max_size, constellation_json):
     sub = idx.reshape(h, w)[::2, ::2]
     comm = np.mean([relays.evaluate(t, sub.ravel(), s)[0].any(1) for s in np.arange(450, dur, 900.0)], axis=0)
     comm = np.repeat(np.repeat(comm.reshape(sub.shape), 2, 0), 2, 1)[:h, :w].ravel()
-    slope = t.slope.ravel()[idx]
+    def shrink(a):
+        if (h, w) == (t.ny, t.nx):
+            return a.ravel()
+        r0, c0 = (np.arange(h) * t.ny) // h, (np.arange(w) * t.nx) // w
+        total = np.add.reduceat(np.add.reduceat(a.astype(float), r0, 0), c0, 1)
+        count = np.add.reduceat(np.add.reduceat(np.ones(a.shape), r0, 0), c0, 1)
+        return (total / count).ravel()
+
+    slope = shrink(t.slope)
     r = lambda a, n=2: np.round(a.astype(float), n).tolist()
     return {"width": int(w), "height": int(h), "cell_m": float(t.nx * t.cell_m / w),
-            "elevation_m": r(t.z.ravel()[idx], 1), "slope_deg": r(slope), "roughness_m": r(t.rough.ravel()[idx]),
+            "elevation_m": r(shrink(t.z), 1), "slope_deg": r(slope), "roughness_m": r(shrink(t.rough)),
             "hazard": hazard_mask(slope, DEFAULT_MAX_SLOPE).astype(int).tolist(),
             "illumination": r(lit, 3), "comm": r(comm, 3)}
 

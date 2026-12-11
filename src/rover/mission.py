@@ -4,6 +4,7 @@ import time
 
 import numpy as np
 
+from lunar_orbit.service import DEFAULT_HYSTERESIS_DEG, select_active
 from terrain.analysis import hazard_mask
 from terrain.sun import illumination
 
@@ -151,29 +152,33 @@ def evaluate(env, rover, path, t0=0.0):
     first = lambda a: np.concatenate([a[:1], a]) if a.size else np.zeros(1)
     profile = {"dist_m": dist, "t_s": ts, "elev_m": z, "slope_deg": slope, "battery_wh": batt,
                "visible_relays": first(nvis).astype(int), "sunlit": (first(lit) > 0.5).astype(int)}
-    return metrics, profile, _events(env, rover, ts, link, margin, lit, batt)
+    # same active-relay rule as the lunar coverage service (highest, with hysteresis)
+    el = env.relays.elevations(t, cells, mid) if seg.size else np.zeros_like(margin)
+    active = (select_active(np.where(link, el, -999.0), -998.0, DEFAULT_HYSTERESIS_DEG)
+              if link.shape[1] else np.full(len(lit), -1))
+    profile["battery_wh"] = np.maximum(batt, 0.0)
+    empty = np.nonzero(batt < 0)[0]
+    metrics["depleted_at_m"] = float(dist[empty[0]]) if empty.size else None
+    return metrics, profile, _events(env, rover, ts, active, lit, batt)
 
 
-def _events(env, rover, ts, link, margin, lit, batt):
+def _events(env, rover, ts, active, lit, batt):
     ev = [(0.0, "depart", "Rover departs")]
-    active, was_link, was_lit, low, empty = None, None, None, False, False
+    prev, was_lit, low = None, None, False
     for k in range(len(lit)):
         s = float(ts[k])
-        vis = np.nonzero(link[k])[0]
-        if vis.size:
-            # keep the current relay while it holds; otherwise take the best margin
-            new = active if active is not None and link[k, active] else int(vis[np.argmax(margin[k, vis])])
-            if was_link is False:
-                ev.append((s, "comm_acquired", f"Link restored via {env.relays.ids[new]}"))
-            elif active is not None and new != active:
-                ev.append((s, "handover", f"Handover {env.relays.ids[active]} -> {env.relays.ids[new]}"))
-            elif was_link is None:
-                ev.append((s, "comm_acquired", f"Link via {env.relays.ids[new]}"))
-            active, was_link = new, True
-        else:
-            if was_link is not False:
-                ev.append((s, "comm_lost", "No relay link (blackout)"))
-            active, was_link = None, False
+        cur = int(active[k])
+        if cur >= 0:
+            name = env.relays.ids[cur]
+            if prev is None:
+                ev.append((s, "comm_acquired", f"Link via {name}"))
+            elif prev < 0:
+                ev.append((s, "comm_acquired", f"Link restored via {name}"))
+            elif cur != prev:
+                ev.append((s, "handover", f"Handover {env.relays.ids[prev]} -> {name}"))
+        elif prev is None or prev >= 0:
+            ev.append((s, "comm_lost", "No relay link (blackout)"))
+        prev = cur
         sunny = bool(lit[k] > 0.5)
         if was_lit is not None and sunny != was_lit:
             ev.append((s, "sunlit" if sunny else "shadow", "Entered sunlight" if sunny else "Entered shadow"))
@@ -181,10 +186,12 @@ def _events(env, rover, ts, link, margin, lit, batt):
         if not low and batt[k + 1] < 0.2 * rover.battery_wh:
             ev.append((s, "battery_low", "Battery below 20 %"))
             low = True
-        if not empty and batt[k + 1] < 0:
-            ev.append((s, "battery_empty", "Battery depleted: route infeasible as driven"))
-            empty = True
-    ev.append((float(ts[-1]), "arrive", "Rover reaches the goal"))
+        if batt[k + 1] < 0:
+            # the rover stops here; nothing after this point happens
+            ev.append((s, "battery_empty", "Battery depleted: rover stops here, goal not reached"))
+            break
+    else:
+        ev.append((float(ts[-1]), "arrive", "Rover reaches the goal"))
     return [{"t_s": float(a), "kind": b, "text": c} for a, b, c in ev]
 
 

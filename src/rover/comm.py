@@ -34,6 +34,15 @@ class RelayModel:
         from lunar_orbit.constellation import Constellation
         return cls(Constellation(config), config.get("mask_deg", 10.0))
 
+    def elevations(self, terrain, idx, t_s):
+        """(m, S) relay elevation in degrees for cells idx at times t_s."""
+        idx = np.atleast_1d(idx)
+        if not self.ids:
+            return np.zeros((idx.size, 0))
+        sats = self.c.positions_mcmf(np.atleast_1d(np.asarray(t_s, dtype=float)))
+        return np.stack([elevation_gridaz(terrain, idx, sats[:, s, :] - terrain.pos_km[idx])[0]
+                         for s in range(len(self.ids))], 1)
+
     def evaluate(self, terrain, idx, t_s):
         """For cells idx (m,) at times t_s (scalar or (m,)): (link (m, S) bool, margin_db (m, S))."""
         idx = np.atleast_1d(idx)

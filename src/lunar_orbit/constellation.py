@@ -1,13 +1,14 @@
-"""Moon-centred Keplerian relay constellation (two-body, optional secular J2).
+"""Moon-centred relay constellation. NOT SGP4 (an Earth-orbit mean-element model).
 
-NOT SGP4: SGP4 is an Earth-orbit mean-element model and has no meaning at the Moon.
-Elements are referred to the lunar equator at t_s = 0 (configs "surface_epoch_utc"),
-where the inertial frame coincides with MCMF (see common/lunar_frame.py).
+Config keys (all optional, defaults first):
+  "model": "kepler" (two-body, optional secular J2) | "perturbed" (Earth third body,
+           J2, C22, DE421 orientation; see perturbed.py)
+  "reference_plane": "equator" | "earth_orbit" (plane the elements are referred to)
 
-Not modelled: Earth third-body (tide) perturbation, solar gravity and radiation
-pressure, and the non-J2 lunar gravity field (C22, mascons). For high elliptical
-lunar orbits these (mostly the Earth tide) drive eccentricity/argument-of-periapsis
-drift, so results are only indicative over a few days.
+The elliptical "frozen" condition e^2 + (5/3) cos^2 i = 1 is about the Earth's third-body
+pull, so i must be measured from the Earth's orbit plane, tilted about 6.7 deg to the
+lunar equator. Referred to the equator, the same numbers are NOT frozen.
+In "kepler" mode the Moon-fixed frame rotates uniformly (common/lunar_frame.py).
 """
 import numpy as np
 
@@ -40,6 +41,12 @@ class Constellation:
             raise ValueError("constellation config needs a non-empty 'satellites' list")
         self.config = config
         self.j2 = bool(config.get("j2", False))
+        self.model = str(config.get("model", "kepler"))
+        self.reference_plane = str(config.get("reference_plane", "equator"))
+        if self.model not in ("kepler", "perturbed"):
+            raise ValueError("model must be 'kepler' or 'perturbed'")
+        if self.reference_plane not in ("equator", "earth_orbit"):
+            raise ValueError("reference_plane must be 'equator' or 'earth_orbit'")
         self.mask_deg = float(config.get("mask_deg", 10.0))
         self.ids = [str(s.get("id", f"LR-{k + 1}")) for k, s in enumerate(sats)]
         if len(set(self.ids)) != len(self.ids):
@@ -74,8 +81,8 @@ class Constellation:
         self.argp_dot = k * (2.0 - 2.5 * np.sin(self.inc) ** 2)
         self.M_dot = self.n + k * np.sqrt(1 - self.e ** 2) * (1.0 - 1.5 * np.sin(self.inc) ** 2)
 
-    def positions_inertial(self, t_s):
-        """(n_t, n_sat, 3) km in the Moon-centred inertial frame."""
+    def kepler_positions(self, t_s):
+        """(n_t, n_sat, 3) km, two-body, in the frame the elements are referred to."""
         t = np.atleast_1d(np.asarray(t_s, dtype=float))[:, None]
         E = solve_kepler(self.M0 + self.M_dot * t, self.e)
         xp = self.a * (np.cos(E) - self.e)
@@ -89,9 +96,31 @@ class Constellation:
         z = (sw * si) * xp + (cw * si) * yp
         return np.stack([x, y, z], axis=-1)
 
+    def _basis(self):
+        if self.reference_plane == "equator":
+            return np.eye(3)
+        from .perturbed import earth_orbit_basis
+        return earth_orbit_basis()
+
+    def epoch_states(self):
+        """(r0, v0) at t = 0 in the inertial frame, each (n_sat, 3), km and km/s."""
+        p = self.kepler_positions([-0.5, 0.0, 0.5])
+        Q = self._basis()
+        return p[1] @ Q.T, (p[2] - p[0]) @ Q.T
+
+    def positions_inertial(self, t_s):
+        """(n_t, n_sat, 3) km in the Moon-centred inertial frame (body axes at t = 0)."""
+        if self.model == "perturbed":
+            from .perturbed import propagate_states
+            return propagate_states(*self.epoch_states(), t_s)
+        return self.kepler_positions(t_s) @ self._basis().T
+
     def positions_mcmf(self, t_s: np.ndarray) -> np.ndarray:
         """(n_t, n_sat, 3) km in MCMF."""
         t = np.atleast_1d(np.asarray(t_s, dtype=float))
+        if self.model == "perturbed":
+            from .perturbed import body_matrices
+            return np.einsum("tij,tsj->tsi", body_matrices(t), self.positions_inertial(t))
         return inertial_to_mcmf(self.positions_inertial(t), t[:, None])
 
 

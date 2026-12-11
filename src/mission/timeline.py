@@ -4,6 +4,8 @@ from datetime import datetime, timedelta, timezone
 
 from common.paths import CONFIGS
 
+from .budget import build_ledger
+
 DESCENT_H = 1.0
 PARKING_COAST_ORBITS = 1.0
 
@@ -64,6 +66,17 @@ def build_timeline(rocket_result, transfer_result, coverage_result, rover_summar
     ev(tli, "parking", "burn", f"Trans-lunar injection, {transfer_result['dv_tli_ms']:.0f} m/s"
        + ("" if margin is None else f" (vehicle margin {margin:.0f} m/s)"))
 
+    ledger = build_ledger(remaining, transfer_result, rocket_result.get("payload_kg", 0.0), cfg["lander"])
+    balances = {r["step"]: r for r in ledger["rows"]}
+
+    def burn_fails(h, pid, step):
+        r = balances.get(step)
+        if r is None or r["ok"]:
+            return False
+        ev(h, pid, "failure",
+           f"{step} needs {r['dv_ms']:.0f} m/s: lander short by {-r['balance_ms']:.0f} m/s; mission ends here.")
+        return True
+
     arrive = tli + transfer_result["tof_h"]
     arr = transfer_result["arrival"]
     phase("cruise", "Translunar coast", tli, arrive, "transfer",
@@ -71,6 +84,8 @@ def build_timeline(rocket_result, transfer_result, coverage_result, rover_summar
     if not transfer_result["reaches_moon"] or arr.get("loi_dv_ms") is None:
         why = "impacts the Moon" if arr.get("impact") else "misses the Moon"
         ev(arrive, "cruise", "failure", f"Trajectory {why}; mission ends here.")
+        return done()
+    if burn_fails(arrive, "cruise", "Lunar orbit insertion"):
         return done()
     ev(arrive, "cruise", "burn",
        f"Lunar orbit insertion, {arr['loi_dv_ms']:.0f} m/s at {arr['perilune_alt_km']:.0f} km")
@@ -86,7 +101,10 @@ def build_timeline(rocket_result, transfer_result, coverage_result, rover_summar
     ev(deploy, "relay_deploy", "milestone",
        f"Relay constellation assumed deployed ({len(cfg['constellation']['satellites'])} satellites).")
     phase("landing", "Descent and landing (assumed)", descent, land, "lunar",
-          "Placeholder duration; powered descent is not simulated.")
+          "Placeholder duration; powered descent is not simulated. Its delta-v is budgeted as an assumption.")
+    if burn_fails(descent, "landing", "Descent orbit insertion") or \
+            burn_fails(descent, "landing", "Powered descent and landing"):
+        return done()
     if land > surface_h + 1e-6:
         ev(land, "landing", "warning",
            f"Arrival is {land - surface_h:.1f} h later than the configured surface epoch.")

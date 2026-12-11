@@ -15,13 +15,14 @@ from .mission import DEFAULT_WEIGHTS, STRATEGIES, Env, endpoints, evaluate, run_
 
 DEFAULT_START = [0.58, 0.74]
 DEFAULT_GOAL = [0.80, 0.28]
+MAX_SNAP_M = 250.0  # larger moves of a start/goal are refused rather than silently applied
 
 ASSUMPTIONS = [
     "Terrain: LOLA 5 m/pix Site01 LDEM block-averaged to 50 m; ~90 % of 5 m pixels are interpolated, so small rocks/craters are NOT resolved.",
     "Cell slope = worst of four 25 m-baseline slopes; cells above max_slope_deg are impassable. All strategies avoid exactly these cells and nothing else is hard-blocked.",
     "Energy, mass, speed, solar and battery values are engineering estimates; no thermal model, no regeneration, constant speed, no waiting.",
     "Sun from DE421 + lunar orientation kernel (MOON_ME); shadows from a 72-azimuth terrain horizon out to 300 km; linear solar-disk fraction.",
-    "Relay geometry uses the project MCMF frame (no libration); relay link = elevation >= max(mask, terrain horizon) and an assumed S-band budget margin >= 0.",
+    "Relay positions follow the configured propagation model; relay link = elevation >= max(mask, terrain horizon) and an assumed S-band budget margin >= 0.",
     "A* is optimal for static costs; with time-varying light/comm terms it keeps one label per cell (approximation; this service uses 15-min bins and 100 m link sampling in the search).",
 ]
 
@@ -93,6 +94,11 @@ def plan(request: dict | None = None, constellation: dict | None = None) -> dict
     s0 = _uv_to_idx(t, req.get("start") or DEFAULT_START)
     g0 = _uv_to_idx(t, req.get("goal") or DEFAULT_GOAL)
     s, g = endpoints(env, rover, s0, g0)
+    for name, want, got in (("Start", s0, s), ("Goal", g0, g)):
+        moved = math.hypot(*np.subtract(divmod(got, t.nx), divmod(want, t.nx))) * t.cell_m
+        if moved > MAX_SNAP_M:
+            raise ValueError(f"{name} is not reachable at a {rover.max_slope_deg:g} deg slope limit: the nearest "
+                             f"reachable ground is {moved:.0f} m away. Pick another point or raise the limit.")
     keys = req.get("strategies") or list(STRATEGIES)
     out = []
     for key in keys:
@@ -120,6 +126,8 @@ def plan(request: dict | None = None, constellation: dict | None = None) -> dict
         out.append(item)
     return clean({"grid": {"width": t.nx, "height": t.ny, "cell_m": t.cell_m},
                   "start": _idx_to_uv(t, s), "goal": _idx_to_uv(t, g), "strategies": out, "weights": weights,
-                  "assumptions": ASSUMPTIONS + [f"Assumed link budget: {LINK}",
+                  "assumptions": ASSUMPTIONS + [f"Assumed link budget: {LINK['frequency_hz'] / 1e9:g} GHz, {LINK['tx_power_w']:g} W, "
+                                                f"{LINK['tx_gain_dbi']:g} dBi, G/T {LINK['rx_g_over_t_dbk']:g} dB/K, "
+                                                f"{LINK['data_rate_bps'] / 1000:g} kbps.",
                                                 f"Departure at t = {t0 / 3600:.1f} h after the surface epoch."]
                   + (["SYNTHETIC TERRAIN - not real lunar data."] if t.is_synthetic else [])})

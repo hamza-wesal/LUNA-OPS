@@ -24,6 +24,15 @@ export function TransferPlot({ tr, height = 420 }: { tr: any; height?: number })
   ]} layout={{ xaxis: { title: "km (Earth-centred, planar)" }, yaxis: { scaleanchor: "x" } }} />;
 }
 
+export function Ledger({ ledger }: { ledger: any }) {
+  return <>
+    <Table cols={["Burn", "Stage", "Δv m/s", "Left m/s", "Basis"]} rows={ledger.rows.map((x: any) => [x.step, x.stage, fmt(x.dv_ms, 0),
+      <b className={x.ok ? "ev milestone" : "ev failure"}>{fmt(x.balance_ms, 0)}</b>, <span className="muted">{x.basis}</span>])} />
+    {ledger.closes ? <p className="muted">Budget closes. Lander {fmt(ledger.lander.wet_kg / 1000, 1)} t with {fmt(ledger.lander.propellant_kg / 1000, 1)} t propellant (assumed). {ledger.not_budgeted}</p>
+      : <div className="note bad">Budget does not close{ledger.failed_step ? `: short at “${ledger.failed_step}”` : ": no lunar arrival"}.</div>}
+  </>;
+}
+
 export default function RocketLab() {
   const def = useAsync(() => cached("/api/rocket/default"), []);
   const [vehicle, setVehicle] = useState<any>();
@@ -36,16 +45,18 @@ export default function RocketLab() {
 
   const simulate = async (v: any, alt = target) => {
     setBusy(true); setError(undefined);
-    try { setSim(await post("/api/rocket/simulate", { vehicle: v, target_alt_km: alt })); }
+    try { setSim({ ...(await post("/api/rocket/simulate", { vehicle: v, target_alt_km: alt })), target_alt_km: alt, payload: v.payload_kg }); }
     catch (e: any) { setError(e.message); setSim(undefined); }
     finally { setBusy(false); }
   };
   useEffect(() => { if (def.data) { const v = structuredClone(def.data); setVehicle(v); simulate(v); } }, [def.data]); // eslint-disable-line
-  const transfer = useAsync(() => get(`/api/transfer?parking_alt_km=${target}&dv_offset_ms=${offset}&perilune_alt_km=${perilune}`), [target, offset, perilune]);
+  // The transfer always departs from the orbit of the ascent run shown above.
+  const orbitOk = !!sim?.orbit.achieved;
+  const transfer = useAsync(async () => orbitOk ? get(`/api/transfer?parking_alt_km=${sim.target_alt_km}&dv_offset_ms=${offset}&perilune_alt_km=${perilune}&payload_kg=${sim.payload}&remaining_dv_ms=${Math.max(0, sim.dv.remaining_ms)}`) : null, [sim, offset, perilune]);
 
   if (!vehicle) return <Status loading={def.loading} error={def.error} />;
   const setStage = (i: number, k: string, v: any) => setVehicle({ ...vehicle, stages: vehicle.stages.map((s: any, j: number) => (j === i ? { ...s, [k]: v } : s)) });
-  const o = sim?.orbit, tr = transfer.data;
+  const o = sim?.orbit, tr = orbitOk ? transfer.data : undefined;
   const margin = sim?.dv?.remaining_ms != null && tr ? sim.dv.remaining_ms - tr.dv_tli_ms : null;
   return (
     <>
@@ -99,6 +110,8 @@ export default function RocketLab() {
             <Num label="Target perilune km" value={perilune} min={10} step={10} onChange={setPerilune} />
           </div>
           <Status loading={transfer.loading} error={transfer.error} />
+          {sim && !orbitOk && <div className="note bad">The ascent above did not reach orbit, so there is no transfer to show.</div>}
+          {sim && sim.target_alt_km !== target && <div className="note warn">Parking altitude changed: press “Simulate ascent” to update both ascent and transfer.</div>}
           {tr && <><TransferPlot tr={tr} /><p className="muted">Inertial Earth-centred frame. The path continues past perilune as an unpowered flyby; the insertion burn is not applied to the drawn trajectory.</p></>}
         </Panel>
         <Panel title="Departure and arrival">
@@ -116,7 +129,8 @@ export default function RocketLab() {
             <p className="muted">Margin = remaining ideal Δv minus TLI Δv; impulsive, no gravity or steering losses on the burn.</p>
             {tr.arrival.impact && <div className="note bad">This departure impacts the Moon.</div>}
             {!tr.reaches_moon && <div className="note warn">This departure does not reach the Moon's sphere of influence.</div>}
-            <p className="muted">{tr.method}. LOI and descent are not budgeted against this vehicle.</p>
+            {tr.ledger && <><h4>Δv budget to touchdown</h4><Ledger ledger={tr.ledger} /></>}
+            <p className="muted">{tr.method}.</p>
             <ul className="muted">{tr.assumptions.map((a: string) => <li key={a}>{a}</li>)}</ul>
           </>}
         </Panel>

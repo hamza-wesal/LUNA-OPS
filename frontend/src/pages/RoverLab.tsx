@@ -8,7 +8,7 @@ const OVERLAYS: [Overlay, string][] = [["elevation", "Elevation"], ["slope", "Sl
 
 export default function RoverLab() {
   const meta = useAsync(() => cached("/api/terrain/meta"), []);
-  const grid = useAsync(() => cached("/api/terrain/grid?size=256"), []);
+  const grid = useAsync(() => cached("/api/terrain/grid?size=320"), []);
   const def = useAsync(() => cached("/api/rover/default"), []);
   const [overlay, setOverlay] = useState<Overlay>("elevation");
   const [rover, setRover] = useState<any>();
@@ -30,9 +30,16 @@ export default function RoverLab() {
   const active = strategies.find((s) => s.key === key && s.found) ?? strategies.find((s) => s.found);
   const routes = useMemo(() => strategies.filter((s) => s.found && !hidden[s.key]).map((s) => ({ key: s.key, color: STRATEGY_COLORS[s.key] ?? "#CC79A7", uv: s.path_uv })), [plan.data, hidden]); // eslint-disable-line
   const prof = active?.profile;
-  const at = prof ? Math.min(prof.t_s.length - 1, Math.floor(fraction * (prof.t_s.length - 1))) : 0;
+  const limit = request?.max_slope_deg;
+  const hazardGrid = useMemo(() => grid.data && limit != null ? { ...grid.data, hazard: grid.data.slope_deg.map((v: number) => (v > limit ? 1 : 0)) } : grid.data, [grid.data, limit]);
+  const stopAt = prof && active.metrics.depleted_at_m != null ? active.metrics.depleted_at_m / active.metrics.length_m : 1;
+  const shown = Math.min(fraction, stopAt);
+  const at = prof ? Math.min(prof.t_s.length - 1, Math.floor(shown * (prof.t_s.length - 1))) : 0;
+  const planned = plan.data && request && String(rover?.start) === String(request.start) && String(rover?.goal) === String(request.goal);
   if (!rover) return <Status loading={def.loading} error={def.error} />;
-  const m = meta.data, g = grid.data;
+  const m = meta.data;
+  // hazards follow the slope limit of the plan on screen
+  const g = hazardGrid;
   const values = g ? (overlay === "elevation" ? g.elevation_m : null) : null;
   const [elo, ehi] = values ? range(values) : [0, 0];
   const num = (label: string, k: string, step = 1) => <Num key={k} label={label} value={rover[k]} step={step} onChange={(v) => setRover({ ...rover, [k]: v })} />;
@@ -46,8 +53,8 @@ export default function RoverLab() {
         <Panel className="viewport" title="Reconstructed surface and candidate routes"
           extra={OVERLAYS.map(([k, l]) => <button key={k} className={overlay === k ? "on" : ""} onClick={() => setOverlay(k)}>{l}</button>)}>
           <div className="stage-wrap tall">
-            {g && <TerrainView grid={g} overlay={overlay} routes={routes} start={rover.start} goal={rover.goal}
-              rover={active ? { uv: active.path_uv, fraction, blackout: prof.visible_relays[at] === 0 } : null}
+            {g && <TerrainView grid={g} overlay={overlay} routes={routes} start={planned ? plan.data.start : rover.start} goal={planned ? plan.data.goal : rover.goal}
+              rover={active ? { uv: active.path_uv, fraction: shown, blackout: prof.visible_relays[at] === 0 } : null}
               onPickUv={picking ? (u, v) => { setRover({ ...rover, [picking]: [u, v] }); setPicking(picking === "start" ? "goal" : null); } : undefined} />}
             <div className="colorbar"><span>{overlay === "elevation" ? `${fmt(elo, 0)} m` : overlay === "slope" ? "0°" : overlay === "hazard" ? "safe" : "low"}</span>
               <i style={{ background: `linear-gradient(90deg, ${RAMPS[overlay].join(",")})` }} />
@@ -82,7 +89,7 @@ export default function RoverLab() {
           selected={strategies.findIndex((s) => s.key === active?.key)} onRow={(i) => { setKey(strategies[i].key); setFraction(0); }}
           rows={strategies.map((s) => { const x = s.metrics; const name = <><i className="swatch" style={{ background: STRATEGY_COLORS[s.key] }} />{s.label}</>;
             return !s.found ? [name, "no path", "", "", "", "", "", "", "", "", "", "no"] :
-              [name, fmt(x.length_m / 1000, 2), fmt(x.time_h, 2), `${fmt(x.max_slope_deg)}°`, fmt(x.slope_exposure_m, 0), fmt(x.risk_cost, 0), fmt(x.energy_net_wh, 0), fmt(x.min_battery_wh, 0), fmt(x.illumination_pct), fmt(x.comm_pct), fmt(x.blackout_min, 0), x.feasible ? "yes" : "NO"]; })} />
+              [name, fmt(x.length_m / 1000, 2), fmt(x.time_h, 2), `${fmt(x.max_slope_deg)}°`, fmt(x.slope_exposure_m, 0), fmt(x.risk_cost, 0), fmt(x.energy_net_wh, 0), x.min_battery_wh < 0 ? <span className="ev failure">empty at {fmt(x.depleted_at_m / 1000, 1)} km</span> : fmt(x.min_battery_wh, 0), fmt(x.illumination_pct), fmt(x.comm_pct), fmt(x.blackout_min, 0), x.feasible ? "yes" : "NO"]; })} />
         <p className="muted">A single start/goal pair is an illustration. See Mission Analytics for the statistics over many pairs.</p>
       </Panel>
       {prof && <div className="grid3">

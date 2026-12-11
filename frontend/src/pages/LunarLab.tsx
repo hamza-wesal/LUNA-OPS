@@ -3,7 +3,7 @@ import { cached, post, useAsync, fmt, hms } from "../api";
 import MoonGlobe from "../components/MoonGlobe";
 import { Panel, Metric, Plot, Table, Status, Num, SERIES } from "../components/ui";
 
-/** Evenly phased set in the frozen-condition elliptical family used by the default scenario. */
+/** Evenly phased set in the elliptical family of the default scenario (3 = the scenario itself). */
 const preset = (n: number, base: any, inc: number) => ({
   ...base,
   satellites: Array.from({ length: n }, (_, i) => ({ ...base.satellites[0], id: `LR-${i + 1}`, inc_deg: inc, raan_deg: (i % 2) * 90, mean_anomaly_deg: Math.round((360 * i) / n) })),
@@ -76,12 +76,12 @@ export default function LunarLab() {
         <Panel title="Constellation designer" extra={<button className="primary" onClick={() => { setApplied(structuredClone(cfg)); setStep(0); setCompare(undefined); }}>Apply</button>}>
           <div className="toolbar">
             <Num label="Elevation mask °" value={cfg.mask_deg} min={0} max={80} onChange={(v) => setCfg({ ...cfg, mask_deg: v })} />
-            {[1, 2, 3, 4, 6].map((k) => <button key={k} onClick={() => setCfg(preset(k, cfg, cfg.satellites[0].inc_deg))}>{k} sat</button>)}
+            {[1, 2, 3, 4, 6].map((k) => <button key={k} onClick={() => setCfg(k === 3 && config.data ? structuredClone(config.data.constellation) : preset(k, cfg, cfg.satellites[0].inc_deg))}>{k} sat</button>)}
           </div>
           <div className="table-wrap"><table><thead><tr><th>ID</th><th>Peri km</th><th>Apo km</th><th>Inc °</th><th>RAAN °</th><th>Arg. peri °</th><th>Mean anom. °</th></tr></thead><tbody>
             {cfg.satellites.map((s: any, i: number) => <tr key={i}><td>{s.id}</td>{keys.map((k) => <td key={k}><input type="number" value={s[k]} onChange={(e) => setSat(i, k, Number(e.target.value))} /></td>)}</tr>)}
           </tbody></table></div>
-          <p className="muted">Moon-centred Keplerian propagation (never SGP4). The default 52.85° inclination satisfies the frozen-orbit condition for e = 0.63; other inclinations are not frozen and would drift under Earth tides, which this propagator does not model, so results hold over days, not weeks.</p>
+          <p className="muted">Moon-centred numerical propagation (never SGP4) with Earth gravity, J2 and C22. Inclination is measured from the Earth’s orbit plane: the default 52.85° with e = 0.63 stays bounded for a year in this model (Sun and higher gravity terms are not included). Other values drift.</p>
         </Panel>
         <Panel title="Constellation comparison" extra={<button onClick={runCompare}>Run size × inclination sweep</button>}>
           <Table cols={["Satellites", "Inclination °", "Site availability %", "Longest gap min", "Handovers / day"]}

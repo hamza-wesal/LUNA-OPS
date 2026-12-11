@@ -193,9 +193,14 @@ def rocket_simulate(body: dict = Body(default={})):
 
 @app.get("/api/transfer")
 def transfer(parking_alt_km: float = Query(200, ge=160, le=2000), dv_offset_ms: float = Query(0, ge=-200, le=500),
-             perilune_alt_km: float = Query(100, ge=10, le=10000)):
+             perilune_alt_km: float = Query(100, ge=10, le=10000),
+             remaining_dv_ms: float | None = Query(None, ge=0, le=30000),
+             payload_kg: float = Query(4000, gt=0, le=1e6)):
     with _heavy_lock:
-        return run(svc("mission.transfer").translunar, parking_alt_km, dv_offset_ms, perilune_alt_km)
+        result = run(svc("mission.transfer").translunar, parking_alt_km, dv_offset_ms, perilune_alt_km)
+    result = dict(result)
+    result["ledger"] = run(svc("mission.budget").build_ledger, remaining_dv_ms, result, payload_kg)
+    return result
 
 
 # ---------------------------------------------------------------- Lunar relays
@@ -301,6 +306,8 @@ def _mission(scenario_json: str):
             "orbit": ascent["orbit"], "payload_kg": ascent["payload_kg"],
             "dv_tli_ms": transfer_result["dv_tli_ms"], "tof_h": transfer_result["tof_h"],
             "reaches_moon": transfer_result["reaches_moon"], "arrival": transfer_result["arrival"],
+            "ledger": svc("mission.budget").build_ledger(
+                ascent.get("dv", {}).get("remaining_ms"), transfer_result, ascent["payload_kg"], sc["lander"]),
             "relay_availability_pct": coverage["availability_pct"],
             "relay_longest_gap_s": coverage["longest_gap_s"], "handovers": len(coverage["handovers"]),
             "rover": rover_summary, "rover_error": rover_error,
