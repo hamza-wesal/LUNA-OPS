@@ -1,5 +1,4 @@
 """Terrain service functions (JSON-serialisable; see docs/interfaces.md)."""
-import copy
 import json
 from functools import lru_cache
 
@@ -49,7 +48,9 @@ def _grid(max_size, constellation_json):
     lit = np.mean([illumination(t, sun, idx, s) for s in np.arange(1800, dur, 3600.0)], axis=0)
     # relay visibility varies slowly in space: evaluate every 2nd cell and replicate
     sub = idx.reshape(h, w)[::2, ::2]
-    comm = np.mean([relays.evaluate(t, sub.ravel(), s)[0].any(1) for s in np.arange(450, dur, 900.0)], axis=0)
+    times = np.arange(450, dur, 900.0)
+    sats = relays.c.positions_mcmf(times)
+    comm = np.mean([relays.evaluate(t, sub.ravel(), s, sats[k:k + 1])[0].any(1) for k, s in enumerate(times)], axis=0)
     comm = np.repeat(np.repeat(comm.reshape(sub.shape), 2, 0), 2, 1)[:h, :w].ravel()
     def shrink(a):
         if (h, w) == (t.ny, t.nx):
@@ -72,4 +73,5 @@ def terrain_grid(max_size=256, constellation: dict | None = None) -> dict:
     if max_size < 2:
         raise ValueError("max_size must be >= 2")
     c = constellation or mission_config()["constellation"]
-    return copy.deepcopy(_grid(int(max_size), json.dumps(c, sort_keys=True)))
+    # shallow copy: callers only serialise it, and a deep copy costs over a second
+    return dict(_grid(int(max_size), json.dumps(c, sort_keys=True)))

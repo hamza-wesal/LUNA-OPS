@@ -19,7 +19,11 @@ def mission_config():
 
 
 def parse_utc(s):
-    return dt.datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+    """ISO 8601 -> aware UTC. A timestamp without an offset is taken as UTC, not local time."""
+    if not isinstance(s, str):
+        raise ValueError("timestamp must be an ISO 8601 string")
+    t = dt.datetime.fromisoformat(s.strip().replace("Z", "+00:00"))
+    return t.replace(tzinfo=dt.timezone.utc) if t.tzinfo is None else t.astimezone(dt.timezone.utc)
 
 
 def surface_epoch():
@@ -71,9 +75,11 @@ class FixedSun:
 
 def elevation_gridaz(terrain, idx, direction):
     """Elevation and grid azimuth (deg) of direction vectors (broadcast with cells idx)."""
-    d = direction / np.linalg.norm(direction, axis=-1, keepdims=True)
-    el = np.degrees(np.arcsin(np.clip((d * terrain.up[idx]).sum(-1), -1, 1)))
-    az = np.degrees(np.arctan2((d * terrain.gx[idx]).sum(-1), (d * terrain.gy[idx]).sum(-1)))
+    d = np.asarray(direction, dtype=float)
+    d = d / np.sqrt(np.einsum("...i,...i->...", d, d))[..., None]
+    el = np.degrees(np.arcsin(np.clip(np.einsum("...i,...i->...", d, terrain.up[idx]), -1, 1)))
+    az = np.degrees(np.arctan2(np.einsum("...i,...i->...", d, terrain.gx[idx]),
+                               np.einsum("...i,...i->...", d, terrain.gy[idx])))
     return el, az
 
 

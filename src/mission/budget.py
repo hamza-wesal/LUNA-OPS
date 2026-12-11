@@ -18,7 +18,8 @@ def build_ledger(remaining_dv_ms, transfer_result, payload_kg, lander=None) -> d
     """Rows in flight order; "closes" is False as soon as any balance goes negative."""
     ld = lander or lander_config()
     wet = float(payload_kg)
-    prop = min(float(ld["propellant_kg"]), wet)
+    # a lander cannot be almost all propellant: small payloads carry proportionally less
+    prop = min(float(ld["propellant_kg"]), wet * float(ld.get("max_propellant_fraction", 0.65)))
     capacity = float(ld["isp_s"]) * G0 * math.log(wet / (wet - prop)) if 0 < prop < wet else 0.0
     rows = []
 

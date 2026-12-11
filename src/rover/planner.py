@@ -17,7 +17,7 @@ SQ2 = math.sqrt(2.0)
 
 def astar(passable, factor, cell_m, start, goal, z=None, climb_w=0.0, dyn=None, speed=0.15, t0=0.0,
           bin_s=600.0, heuristic=True):
-    """start/goal are flat indices. dyn(bin_index) -> list of per-cell extra factors (flat, unpadded).
+    """start/goal are flat indices. dyn(bin_index) -> per-cell extra factors (flat, unpadded sequence).
     Returns {path:[flat idx], cost, expanded} or None."""
     ny, nx = passable.shape
     w = nx + 2

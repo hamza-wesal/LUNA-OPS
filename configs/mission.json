@@ -7,7 +7,7 @@
   "ground_station": {"name": "Delhi (demonstration, manually entered)", "lat": 28.6139, "lon": 77.2090, "alt_m": 216},
   "parking_orbit": {"alt_km": 200, "inc_deg": 28.5, "raan_deg": 0, "ecc": 0.0},
   "lander": {"note": "The 4 t launcher payload is the lander. Descent values are assumptions for a Chandrayaan-3-like braking profile.",
-             "propellant_kg": 2600, "isp_s": 310, "doi_dv_ms": 16, "descent_dv_ms": 1930},
+             "propellant_kg": 2600, "max_propellant_fraction": 0.65, "isp_s": 310, "doi_dv_ms": 16, "descent_dv_ms": 1930},
   "constellation": {
     "name": "Illustrative elliptical relay set (elements in the Earth orbit plane)",
     "model": "perturbed",

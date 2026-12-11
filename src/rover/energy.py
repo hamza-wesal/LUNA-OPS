@@ -25,11 +25,26 @@ class RoverParams:
     @classmethod
     def from_dict(cls, d):
         names = {f.name for f in fields(cls)}
-        p = cls(**{k: float(v) for k, v in (d or {}).items() if k in names})
-        if not (p.mass_kg > 0 and p.speed_mps > 0.01 and p.battery_wh > 0 and 0 < p.drivetrain_eff <= 1
-                and 0 < p.max_slope_deg < 45 and p.crr > 0 and p.turn_rate_dps > 0):
-            raise ValueError("invalid rover parameters")
-        return p
+        values = {}
+        for k, v in (d or {}).items():
+            if k not in names:
+                continue
+            lo, hi = LIMITS[k]
+            try:
+                x = float(v)
+            except (TypeError, ValueError, OverflowError):
+                raise ValueError(f"rover.{k} must be a number") from None
+            if isinstance(v, bool) or not lo <= x <= hi:      # NaN fails the comparison
+                raise ValueError(f"invalid rover parameter: {k} must be between {lo:g} and {hi:g}")
+            values[k] = x
+        return cls(**values)
+
+
+# accepted request ranges; the speed floor keeps a traverse (and its time bins) bounded
+LIMITS = {"mass_kg": (1, 5000), "length_m": (0.1, 20), "width_m": (0.1, 20), "speed_mps": (0.05, 2),
+          "max_slope_deg": (0.5, 44), "battery_wh": (1, 1e6), "solar_w": (0, 1e5), "hotel_w": (0, 1e5),
+          "comm_w": (0, 1e5), "crr": (0.01, 1), "drivetrain_eff": (0.05, 1), "turn_wh_per_rad": (0, 100),
+          "turn_rate_dps": (0.5, 360)}
 
 
 def motion_power_w(p: RoverParams, grade_rad):

@@ -1,0 +1,6 @@
+# Only for the report/poster/slide/screenshot builders in scripts/ (they also need Google Chrome).
+-r requirements-dev.txt
+markdown
+pillow
+playwright
+python-pptx

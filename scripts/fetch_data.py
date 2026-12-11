@@ -1,15 +1,18 @@
 """Download any missing public inputs. Existing files are left untouched.
 
+With --runtime, the large raw DEMs are skipped when the processed terrain grid already exists.
 Terrain and ephemeris files are listed in configs/data_manifest.json and verified by SHA-256.
 The orbital catalogue is fetched by the orbit service, which enforces CelesTrak's refresh cadence.
 """
 import hashlib
 import json
 import sys
+from pathlib import Path
 
 import requests
 
-from common.paths import CONFIGS, DATA_RAW, PROJECT_ROOT
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from common.paths import CONFIGS, DATA_PROCESSED, DATA_RAW, PROJECT_ROOT  # noqa: E402
 
 
 def sha256(path):
@@ -22,7 +25,10 @@ def sha256(path):
 
 def main() -> int:
     problems = 0
-    for item in json.loads((CONFIGS / "data_manifest.json").read_text()):
+    skip_dem = "--runtime" in sys.argv and (DATA_PROCESSED / "rover" / "terrain_site01_50m.npz").exists()
+    for item in json.loads((CONFIGS / "data_manifest.json").read_text(encoding="utf-8")):
+        if skip_dem and "/ephem/" not in item["file"]:
+            continue
         path = (PROJECT_ROOT / item["file"]).resolve()
         if PROJECT_ROOT not in path.parents:
             raise SystemExit(f"manifest path escapes the project: {item['file']}")
@@ -35,7 +41,7 @@ def main() -> int:
                 with part.open("wb") as fh:
                     for chunk in r.iter_content(1 << 20):
                         fh.write(chunk)
-            part.rename(path)
+            part.replace(path)
         ok = sha256(path) == item["sha256"]
         problems += not ok
         print(f"{'ok  ' if ok else 'HASH MISMATCH'} {item['file']}")

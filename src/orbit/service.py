@@ -123,7 +123,7 @@ def object_detail(cat_id: str, t_utc: str | None = None) -> dict:
                  "v_ecef_kms": _lst(v_e, 6), "lat_deg": _num(lat, 5), "lon_deg": _num(lon, 5),
                  "alt_km": _num(alt), "speed_inertial_kms": _num(np.linalg.norm(v), 5),
                  "speed_ecef_kms": _num(np.linalg.norm(v_e), 5)}
-    group = "active" if "active" in c.groups[i] else c.groups[i][0]
+    group = c.source_group[i]
     return {
         "id": c.ids[i], "name": c.name[i], "intl": c.intl[i], "type": c.type[i],
         "regime": c.regime[i], "constellation": c.constellation[i],

@@ -9,10 +9,12 @@ import importlib
 import json
 import logging
 import threading
+from contextlib import contextmanager
 from functools import lru_cache
 from typing import Any
 
 from fastapi import Body, FastAPI, Header, HTTPException, Query
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse, JSONResponse
@@ -25,21 +27,94 @@ app = FastAPI(title="LUNA-OPS", version="1.0.0", docs_url=None, redoc_url=None, 
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
 app.add_middleware(GZipMiddleware, minimum_size=2000, compresslevel=5)
 
-_heavy_lock = threading.Lock()  # one heavy computation at a time (4 GB laptop)
+MAX_BODY_BYTES = 256 * 1024
+HEAVY_WAIT_S = 90.0
+HEAVY_QUEUE = 12
+
+
+class _Gate:
+    """One computation at a time, with a bounded queue and wait, so that slow requests cannot
+    tie up every worker thread (which would also stall the cheap endpoints)."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.slots = threading.BoundedSemaphore(HEAVY_QUEUE)
+
+    @contextmanager
+    def __call__(self):
+        if not self.slots.acquire(blocking=False):
+            raise HTTPException(503, "server busy: too many computations queued; retry shortly")
+        try:
+            if not self.lock.acquire(timeout=HEAVY_WAIT_S):
+                raise HTTPException(503, "server busy: an earlier computation is still running")
+            try:
+                yield
+            finally:
+                self.lock.release()
+        finally:
+            self.slots.release()
+
+
+_heavy = _Gate()   # one heavy computation at a time (4 GB laptop)
+_screen = _Gate()  # conjunction screens can take half a minute; they queue separately
 _refresh_lock = threading.Lock()  # network refresh must not block the dashboard
 
 
+class _BodyLimit:
+    """Refuse oversized request bodies, with or without a Content-Length header."""
+
+    def __init__(self, inner):
+        self.inner = inner
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] in ("GET", "HEAD"):
+            return await self.inner(scope, receive, send)
+        chunks, size, more = [], 0, True
+        while more:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return None
+            chunks.append(message.get("body", b""))
+            size += len(chunks[-1])
+            more = message.get("more_body", False)
+            if size > MAX_BODY_BYTES:
+                return await JSONResponse({"detail": "request body too large"}, 413)(scope, receive, send)
+        body, sent = b"".join(chunks), False
+
+        async def replay():
+            nonlocal sent
+            if sent:
+                return await receive()
+            sent = True
+            return {"type": "http.request", "body": body, "more_body": False}
+
+        return await self.inner(scope, replay, send)
+
+
+app.add_middleware(_BodyLimit)
+
+
+@app.exception_handler(RequestValidationError)
+def _invalid_request(_request, exc):
+    # The default handler echoes the input, which crashes (500) on NaN or lone surrogates.
+    detail = [{"loc": [str(p)[:60].encode("ascii", "replace").decode() for p in e["loc"]], "msg": e["msg"]}
+              for e in exc.errors()[:10]]
+    return JSONResponse({"detail": detail}, 422)
+
+
 def _utc_arg(value: str | None) -> str | None:
-    """Reject timestamps outside 1960-2100 (SGP4 is meaningless there and slow)."""
+    """Reject timestamps outside 2000-2050 UTC: SGP4 on current elements is meaningless there,
+    and its deep-space integrator takes many seconds to step that far."""
     if value is None:
         return None
-    from datetime import datetime
+    from datetime import datetime, timezone
     try:
-        year = datetime.fromisoformat(value.strip().replace("Z", "+00:00")).year
-    except ValueError as exc:
-        raise HTTPException(400, f"invalid UTC timestamp: {value!r}") from exc
-    if not 1960 <= year <= 2100:
-        raise HTTPException(400, "timestamp must be between 1960 and 2100")
+        t = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        year = (t if t.tzinfo is None else t.astimezone(timezone.utc)).year
+    except (ValueError, OverflowError) as exc:
+        raise HTTPException(400, f"invalid UTC timestamp: {value[:40]!r}") from exc
+    if not 2000 <= year <= 2050:
+        raise HTTPException(400, "timestamp must be between 2000 and 2050")
     return value
 
 
@@ -59,7 +134,10 @@ def run(fn, *args, **kwargs) -> Any:
     except KeyError as exc:
         raise HTTPException(404, f"not found: {exc}") from exc
     except (ValueError, TypeError) as exc:
-        raise HTTPException(400, str(exc)) from exc
+        raise HTTPException(400, str(exc)[:300].encode("utf-8", "replace").decode()) from exc
+    except (ArithmeticError, RecursionError) as exc:
+        log.warning("numerical failure in %s: %r", getattr(fn, "__name__", fn), exc)
+        raise HTTPException(400, "these inputs cannot be computed (numerical failure)") from exc
     except Exception as exc:
         log.exception("%s failed", getattr(fn, "__name__", fn))
         raise HTTPException(500, "internal error; see logs/server.log") from exc
@@ -130,7 +208,11 @@ def orbit_passes(cat_id: str, lat: float = Query(..., ge=-90, le=90), lon: float
 def orbit_profile(cat_id: str, start: str, end: str, lat: float = Query(..., ge=-90, le=90),
                   lon: float = Query(..., ge=-180, le=180),
                   alt_m: float = Query(0, ge=-500, le=10000), freq_hz: float | None = Query(None, gt=0, le=3e11)):
-    return run(svc("orbit.service").pass_profile, cat_id, _station(lat, lon, alt_m), _utc_arg(start), _utc_arg(end), freq_hz)
+    start, end = _utc_arg(start), _utc_arg(end)
+    parse = svc("orbit.frames").parse_utc
+    if not 0 <= (run(parse, end) - run(parse, start)).total_seconds() <= 7 * 86400:
+        raise HTTPException(400, "end must be after start, by at most 7 days")
+    return run(svc("orbit.service").pass_profile, cat_id, _station(lat, lon, alt_m), start, end, freq_hz)
 
 
 @lru_cache(maxsize=1)
@@ -148,7 +230,9 @@ def orbit_analytics():
 @app.get("/api/orbit/parking")
 def orbit_parking(alt_km: float = Query(..., ge=120, le=50000), inc_deg: float = Query(..., ge=0, le=180),
                   raan_deg: float = Query(0, ge=0, le=360), ecc: float = Query(0, ge=0, le=0.5)):
-    if alt_km * (1 - ecc) < 120:
+    # alt_km is the altitude of the semi-major axis: perigee = (R + alt)(1 - e) - R
+    r_earth = svc("common.constants").R_EARTH
+    if (r_earth + alt_km) * (1 - ecc) - r_earth < 120 - 1e-6:
         raise HTTPException(400, "perigee would be below 120 km")
     return run(svc("orbit.service").parking_orbit_report, alt_km, inc_deg, raan_deg, ecc)
 
@@ -162,7 +246,7 @@ def traffic_socrates():
 def traffic_screen(group: str = Query("stations", max_length=60, pattern=r"^[\w\-]+$"),
                    hours: float = Query(24, gt=0, le=48), threshold_km: float = Query(10, gt=0, le=100),
                    max_objects: int = Query(300, ge=2, le=600)):
-    with _heavy_lock:
+    with _screen():
         return run(svc("space_traffic.service").screen, group, hours, threshold_km, max_objects)
 
 
@@ -175,6 +259,8 @@ def rocket_default():
 def _check_vehicle(vehicle: dict | None) -> None:
     if vehicle is None:
         return
+    if not isinstance(vehicle, dict):
+        raise HTTPException(400, "vehicle must be an object")
     stages = vehicle.get("stages")
     if not isinstance(stages, list) or not 1 <= len(stages) <= 5 or not all(isinstance(s, dict) for s in stages):
         raise HTTPException(400, "vehicle.stages must be a list of 1-5 stages")
@@ -187,7 +273,7 @@ def rocket_simulate(body: dict = Body(default={})):
     target = body.get("target_alt_km", 200)
     if not isinstance(target, (int, float)) or not 160 <= target <= 1000:
         raise HTTPException(400, "target_alt_km must be between 160 and 1000")
-    with _heavy_lock:
+    with _heavy():
         return run(svc("rocket.service").simulate, vehicle, target)
 
 
@@ -195,8 +281,8 @@ def rocket_simulate(body: dict = Body(default={})):
 def transfer(parking_alt_km: float = Query(200, ge=160, le=2000), dv_offset_ms: float = Query(0, ge=-200, le=500),
              perilune_alt_km: float = Query(100, ge=10, le=10000),
              remaining_dv_ms: float | None = Query(None, ge=0, le=30000),
-             payload_kg: float = Query(4000, gt=0, le=1e6)):
-    with _heavy_lock:
+             payload_kg: float = Query(4000, ge=0, le=1e6)):
+    with _heavy():
         result = run(svc("mission.transfer").translunar, parking_alt_km, dv_offset_ms, perilune_alt_km)
     result = dict(result)
     result["ledger"] = run(svc("mission.budget").build_ledger, remaining_dv_ms, result, payload_kg)
@@ -207,6 +293,8 @@ def transfer(parking_alt_km: float = Query(200, ge=160, le=2000), dv_offset_ms: 
 def _check_constellation(cfg: dict | None) -> None:
     if cfg is None:
         return
+    if not isinstance(cfg, dict):
+        raise HTTPException(400, "constellation must be an object")
     sats = cfg.get("satellites")
     if not isinstance(sats, list) or not 1 <= len(sats) <= 24:
         raise HTTPException(400, "constellation.satellites must be a list of 1-24 satellites")
@@ -223,8 +311,9 @@ def _num(body: dict, key: str, default: float, lo: float, hi: float) -> float:
 def lunar_propagate(body: dict = Body(default={})):
     cfg = body.get("config")
     _check_constellation(cfg)
-    return run(svc("lunar_orbit.service").propagate, cfg,
-               _num(body, "duration_h", 24, 1, 168), _num(body, "step_s", 300, 30, 3600))
+    duration, step = _num(body, "duration_h", 24, 1, 168), _num(body, "step_s", 300, 30, 3600)
+    with _heavy():
+        return run(svc("lunar_orbit.service").propagate, cfg, duration, step)
 
 
 @app.post("/api/lunar/coverage")
@@ -235,8 +324,9 @@ def lunar_coverage(body: dict = Body(default={})):
         if not isinstance(site, dict) or not all(isinstance(site.get(k), (int, float)) for k in ("lat", "lon")) \
                 or not -90 <= site["lat"] <= 90 or not -180 <= site["lon"] <= 360:
             raise HTTPException(400, "site must be {lat in [-90,90], lon in [-180,360]}")
-    return run(svc("lunar_orbit.service").coverage, cfg, site,
-               _num(body, "duration_h", 72, 1, 240), _num(body, "step_s", 300, 60, 3600))
+    duration, step = _num(body, "duration_h", 72, 1, 240), _num(body, "step_s", 300, 60, 3600)
+    with _heavy():
+        return run(svc("lunar_orbit.service").coverage, cfg, site, duration, step)
 
 
 # ---------------------------------------------------------------- Terrain & rover
@@ -252,7 +342,7 @@ def _terrain_grid(size: int, constellation_json: str):
 
 @app.get("/api/terrain/grid")
 def terrain_grid(size: int = Query(256, ge=64, le=400)):
-    with _heavy_lock:
+    with _heavy():
         return run(_terrain_grid, size, json.dumps(scenario()["constellation"]))
 
 
@@ -270,9 +360,12 @@ def _plan(request_json: str, constellation_json: str):
 def rover_plan(body: dict = Body(default={})):
     constellation = body.get("constellation") or scenario()["constellation"]
     _check_constellation(constellation)
-    with _heavy_lock:
-        return run(_plan, json.dumps(body.get("request"), sort_keys=True),
-                   json.dumps(constellation, sort_keys=True))
+    request = body.get("request")
+    if request is not None and not isinstance(request, dict):
+        raise HTTPException(400, "request must be an object")
+    args = run(lambda: (json.dumps(request, sort_keys=True), json.dumps(constellation, sort_keys=True)))
+    with _heavy():
+        return run(_plan, *args)
 
 
 # ---------------------------------------------------------------- Integrated mission
@@ -317,7 +410,7 @@ def _mission(scenario_json: str):
 
 @app.get("/api/mission")
 def mission():
-    with _heavy_lock:
+    with _heavy():
         return run(_mission, json.dumps(scenario(), sort_keys=True))
 
 

@@ -36,8 +36,10 @@ def test_default_set_stays_bounded_for_a_year():
         e, hp = elements(k, "earth_orbit", 365)
         assert e.min() > 0.57 and e.max() < 0.67
         assert hp.min() > 300.0
+    assert Constellation(default_constellation()).impacts(364 * 86400.0) == []
 
 
 def test_equator_referred_elements_are_not_frozen():
     """The error this replaces: same numbers referred to the lunar equator reach the surface."""
     assert min(elements(k, "equator", 365)[1].min() for k in range(3)) < 0.0
+    assert Constellation(dict(default_constellation(), reference_plane="equator")).impacts(364 * 86400.0)

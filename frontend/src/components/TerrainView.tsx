@@ -7,6 +7,8 @@ export type Overlay = "elevation" | "slope" | "roughness" | "hazard" | "illumina
 export type Route = { key: string; color: string; uv: number[][] };
 
 const SPAN = 10;
+const OBLIQUE = new THREE.Vector3(1.2, 7.8, 9.2), TARGET = new THREE.Vector3(0, 0.3, 0.5);
+const TOP = new THREE.Vector3(0, 18, 0.01), MIDDLE = new THREE.Vector3();
 function ramp(stops: string[], t: number, out: THREE.Color) {
   const x = Math.min(1, Math.max(0, t)) * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(x));
   return out.set(stops[i]).lerp(new THREE.Color(stops[i + 1]), x - i);
@@ -47,11 +49,10 @@ export default function TerrainView({ grid, overlay, routes = [], exaggeration =
   useEffect(() => {
     const s = new Stage(host.current!, 38);
     stage.current = s;
-    s.camera.position.set(1.5, 8.2, 10.5);
-    s.controls.target.set(0, 0.3, 0.4);
+    s.view(OBLIQUE, TARGET);
     s.controls.maxDistance = 40;
-    s.scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x30333b, 1.5));
-    const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+    s.scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x30333b, 1.1));
+    const sun = new THREE.DirectionalLight(0xffffff, 2.2);
     sun.position.set(-8, 4, 3);
     s.scene.add(sun);
     let down = [0, 0];
@@ -111,28 +112,42 @@ export default function TerrainView({ grid, overlay, routes = [], exaggeration =
     pin(goal, "#ff5d73");
   }, [grid, routes, start?.[0], start?.[1], goal?.[0], goal?.[1], exaggeration]); // eslint-disable-line
 
+  const car = useRef<{ body: THREE.Group; ring: THREE.Mesh }>();
   useEffect(() => {
-    const s = stage.current!, g = s.clear("rover");
-    if (!rover || rover.uv.length < 2) return;
-    const x = rover.fraction * (rover.uv.length - 1), k = Math.min(rover.uv.length - 2, Math.floor(x)), t = x - k;
-    const a = rover.uv[k], b = rover.uv[k + 1];
-    const p = point(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 0.09);
-    const car = new THREE.Group();
-    car.add(new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.07, 0.15), new THREE.MeshLambertMaterial({ color: 0xf2c14e })));
+    const g = stage.current!.clear("rover");
+    const body = new THREE.Group();
+    body.add(new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.07, 0.15), new THREE.MeshLambertMaterial({ color: 0xf2c14e })));
     for (const [dx, dz] of [[-0.09, -0.1], [0.09, -0.1], [-0.09, 0.1], [0.09, 0.1], [0, -0.1], [0, 0.1]]) {
       const w = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.03, 12), new THREE.MeshLambertMaterial({ color: 0x20242c }));
       w.rotation.x = Math.PI / 2;
       w.position.set(dx, -0.045, dz);
-      car.add(w);
+      body.add(w);
     }
-    car.position.copy(p);
-    car.rotation.y = -Math.atan2((b[1] - a[1]) * depth, (b[0] - a[0]) * SPAN);
-    g.add(car);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.012, 8, 40), new THREE.MeshBasicMaterial({ color: rover.blackout ? 0xff4d5e : 0x4fe0c0 }));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.016, 8, 40), new THREE.MeshBasicMaterial({ color: 0x4fe0c0 }));
     ring.rotation.x = Math.PI / 2;
-    ring.position.copy(p);
-    g.add(ring);
+    g.add(body, ring);
+    car.current = { body, ring };
+  }, []);
+
+  useEffect(() => {
+    const c = car.current!;
+    c.body.visible = c.ring.visible = !!rover && rover.uv.length >= 2;
+    if (!rover || rover.uv.length < 2) return;
+    const x = rover.fraction * (rover.uv.length - 1), k = Math.min(rover.uv.length - 2, Math.floor(x)), t = x - k;
+    const a = rover.uv[k], b = rover.uv[k + 1];
+    const p = point(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 0.09);
+    c.body.position.copy(p);
+    c.body.rotation.y = -Math.atan2((b[1] - a[1]) * depth, (b[0] - a[0]) * SPAN);
+    c.ring.position.copy(p);
+    (c.ring.material as THREE.MeshBasicMaterial).color.set(rover.blackout ? 0xff4d5e : 0x4fe0c0);
   }, [grid, rover?.uv, rover?.fraction, rover?.blackout, exaggeration]); // eslint-disable-line
 
-  return <div className="stage" ref={host} />;
+  return <>
+    <div className="stage" ref={host} />
+    <div className="views">
+      <button onClick={() => stage.current?.view(OBLIQUE, TARGET)}>3D view</button>
+      <button onClick={() => stage.current?.view(TOP, MIDDLE)}>Top-down map</button>
+      <span className="chip">{((grid.cell_m * (grid.width - 1)) / 1000).toFixed(0)} × {((grid.cell_m * (grid.height - 1)) / 1000).toFixed(0)} km · heights ×{exaggeration}</span>
+    </div>
+  </>;
 }

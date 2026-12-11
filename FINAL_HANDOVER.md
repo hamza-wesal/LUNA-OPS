@@ -37,20 +37,20 @@ Educational and research software. Not flight-qualified, not operational, not va
 
 ## Assumptions to keep in mind
 * **Rocket:** illustrative two-stage vehicle (4 t payload), planar point mass, US 1976 atmosphere, constant drag coefficient, no winds. Not any real launcher.
-* **Transfer:** planar Earth plus circular-orbit Moon, impulsive burns; the nominal case is a tuned design point; LOI and landing are not budgeted.
-* **Relays:** three hypothetical satellites, 500 x 8,000 km, 52.85 degrees (frozen condition for e = 0.626), Moon-centred Kepler, no Earth tides, spherical Moon, 10 degree mask. Not any real or planned system.
+* **Transfer:** planar Earth plus circular-orbit Moon, impulsive burns; the nominal case is a tuned design point; LOI and descent are budgeted against a declared lander (assumed descent values).
+* **Relays:** three hypothetical satellites, 500 x 8,000 km, 52.85 degrees from the Earth orbit plane, numerically propagated with J2, C22 and Earth gravity, spherical Moon, 10 degree mask. Not any real or planned system.
 * **Rover:** 200 kg, 0.15 m/s, 1,500 Wh, 180 W solar when lit, 60 W hotel, 25 W communications, assumed S-band link budget. A* with 8 connectivity; time-varying terms approximate.
 
 ## Actual experiment results (full tables in `outputs/*/SUMMARY.md`)
 * Rocket: 195 x 205 km orbit, ideal Δv 12,734 m/s, losses 868 / 22 / 607 m/s; TLI 3,150 m/s, 74.0 h; -0.5 m/s TLI error gives a Moon impact.
-* Relays: 100 % site availability with 3 relays at a 10 degree mask, about 6.3 handovers per day; 1 relay 72.5 % with a 3.25 h longest gap.
-* Rover (36 pairs, 3 departures, 5 relay cases): comm-aware routing +0.07 to +0.64 points of linked time, blackout reduction accompanied by shorter, steeper routes and +8 to +77 Wh net energy; full coverage leaves nothing to optimise;
-  a departure delay gives +1 to +12 points but +349 to +527 Wh and is not like-for-like. Research question answered: no material benefit from route shaping in this setup.
+* Relays: 100 % site availability with 3 relays at a 10 degree mask, about 6.3 handovers per day; 1 relay 74.4 % with a 3.0 h longest gap.
+* Rover (36 pairs, 3 departures, 5 relay cases): comm-aware routing +0.00 to +0.75 points of linked time, blackout reduction accompanied by shorter, steeper routes and +1 to +80 Wh net energy; full coverage leaves nothing to optimise;
+  a departure delay gives +0.3 to +11 points but +95 to +435 Wh and is not like-for-like. Research question answered: no material benefit from route shaping in this setup.
 * Strategy comparison vs shortest path: terrain-aware strategies cut distance on slopes over 10 degrees by about 2.6 km per route for about 460 m more length and raise sunlit time by about 7.5 points.
 
 ## Tests
-80 passed, 0 failed: orbit 21, mission 26, rover 19, API 14; frontend `tsc` and `vite build` pass; all six pages loaded in headless Chrome with no console or HTTP errors.
-Fresh-clone check: a clean `git clone` plus `./scripts/setup.sh` (7 minutes, mostly downloads, hashes verified) then built the UI, passed all 80 tests, and served the API (`/api/mission` in 5.5 s, terrain from the rebuilt cache) on a second port. Tests run offline against cached or synthetic fixtures (clearly labelled); synthetic terrain is never used for reported results (the rover experiment asserts real terrain).
+136 passed, 0 failed (api 51, mission 45, orbit 21, rover 19). Start on any machine with `python run.py` (no Node needed; see README.md).
+Windows and macOS have not been tested on real machines.
 
 ## Review
 Each module was reviewed read-only by a different agent (orbit agent reviewed rocket, lunar, API and claims; mission agent reviewed rover, terrain and orbit). No critical findings. Fixed: API validation and

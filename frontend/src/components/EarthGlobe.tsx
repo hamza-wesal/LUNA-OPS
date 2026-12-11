@@ -14,9 +14,10 @@ type Props = {
   track?: { r_ecef_km: number[][] } | null;
   station?: { lat: number; lon: number } | null;
   onPick: (id: string) => void;
+  frameAlt?: number;                        // km: zoom so this altitude fits (0 = default view)
 };
 
-export default function EarthGlobe({ positions, colorOf, colorKey, live, selected, track, station, onPick }: Props) {
+export default function EarthGlobe({ positions, colorOf, colorKey, live, selected, track, station, onPick, frameAlt = 0 }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage>();
   const state = useRef<{ base?: Float32Array; vel?: Float32Array; ids: string[]; at: number; points?: THREE.Points; live: boolean; sel: number; marker?: THREE.Object3D; arrow?: THREE.ArrowHelper }>({ ids: [], at: 0, live: true, sel: -1 });
@@ -29,7 +30,7 @@ export default function EarthGlobe({ positions, colorOf, colorKey, live, selecte
     stage.current = s;
     s.stars();
     body(s, "/textures/earth.jpg", false);
-    s.camera.position.copy(llToScene(18, 75, 4.2));
+    s.view(llToScene(18, 75, 4.2));
     s.controls.minDistance = 1.25;
     s.controls.maxDistance = 30;
     const marker = new THREE.Mesh(new THREE.RingGeometry(0.022, 0.032, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, depthTest: false }));
@@ -140,6 +141,14 @@ export default function EarthGlobe({ positions, colorOf, colorKey, live, selecte
     const g = s.clear("station");
     if (station) s.dot(g, llToScene(station.lat, station.lon, 1.006), "#ff5d73", 0.012);
   }, [station?.lat, station?.lon]); // eslint-disable-line
+
+  const framed = useRef(0);
+  useEffect(() => {
+    const s = stage.current!;
+    if (frameAlt === framed.current) return;
+    framed.current = frameAlt;
+    s.camera.position.setLength(frameAlt ? Math.min(30, Math.max(3, (1 + frameAlt / RE) * 3.1)) : 4.2);
+  }, [frameAlt]);
 
   return <div className="stage" ref={host} />;
 }

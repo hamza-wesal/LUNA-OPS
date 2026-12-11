@@ -6,9 +6,9 @@ Real LOLA Site01 terrain (nominal 5 m product, about 90 % of pixels interpolated
 
 *Does jointly optimising rover motion and relay availability improve connectivity and resource efficiency?* In this model: route shaping alone (a planner that cannot wait) gave **no material gain**, and not for resources. Choosing a departure time is a different, wait-capable decision, and its search is an exhaustive best of 12 delays scored with the exact evaluator, so it is not a like-for-like contest against a one-shot binned route search.
 
-- Route only (cases with gaps): linked time +0.07 to +0.27 points (w=2), +0.07 to +0.64 (w=20); blackout -18.8 to -0.3 min (w=20); net energy +8 to +77 Wh (positive = worse).
-- Departure timing only: linked time +1.3 to +11.7 points, blackout -82.5 to -9.6 min, for a 5-8 h average wait and +349 to +527 Wh net energy (hotel load during the wait is charged, solar credit during the wait is not).
-- Timing plus comm-aware route: +1.0 to +11.5 points, no better than timing alone.
+- Route only (cases with gaps): linked time +0.00 to +0.25 points (w=2), +0.01 to +0.75 (w=20); blackout -8.9 to -0.0 min (w=20); net energy +1 to +80 Wh (positive = worse).
+- Departure timing only: linked time +0.3 to +11.3 points, blackout -79.5 to -3.0 min, for a 1.3-6.0 h average wait and +95 to +435 Wh net energy (hotel load during the wait is charged, solar credit during the wait is not).
+- Timing plus comm-aware route: +0.3 to +11.2 points, no better than timing alone.
 - Full coverage (3 relays, 10 deg): nothing to optimise; routes are unchanged.
 - Why: gaps come mainly from relay orbit phase, which affects the whole site at once. Much of the blackout-minute reduction comes with shorter routes, not better-connected places.
 
@@ -16,41 +16,41 @@ Real LOLA Site01 terrain (nominal 5 m product, about 90 % of pixels interpolated
 
 | case | availability % | worst-best cell % | % of time location matters |
 |---|---|---|---|
-| 1relay_m10 | 71.5 | 67.4 - 71.9 | 4.2 |
-| 2relay_m10 | 97.4 | 92.0 - 97.6 | 2.4 |
+| 1relay_m10 | 73.3 | 69.8 - 73.6 | 3.1 |
+| 2relay_m10 | 99.7 | 93.8 - 100.0 | 3.5 |
 | 3relay_m10 | 100.0 | 100.0 - 100.0 | 0.0 |
-| 1relay_m0_terrain | 74.4 | 67.4 - 77.1 | 9.7 |
-| 3relay_m45 | 43.5 | 35.8 - 50.0 | 16.3 |
+| 1relay_m0_terrain | 75.6 | 70.1 - 78.1 | 7.6 |
+| 3relay_m45 | 82.6 | 80.9 - 84.4 | 3.5 |
 
 ## Comm-aware routing and scheduling vs the identical comm-blind planner
 
 | case | variant | linked time (points) | blackout (min) | length (m) | net energy (Wh) | routes changed % | wait h |
 |---|---|---|---|---|---|---|---|
-| 1relay_m10 | comm-blind (absolute) | 70.97 % | 298.6 | 9375 | 340 | - | 0 |
-| 1relay_m10 | comm_w2 | +0.27 [-0.09, +0.68] | -5.2 [-10.1, -1.6] | -97 [-177, -43] | +21 [+9, +37] | 90 | 0.0 |
-| 1relay_m10 | comm_w20 | +0.64 [+0.16, +1.19] | -8.9 [-15.0, -4.0] | -107 [-206, -30] | +69 [+30, +114] | 99 | 0.0 |
-| 1relay_m10 | schedule_only | +11.67 [+7.93, +15.63] | -82.5 [-100.8, -64.2] | +0 [+0, +0] | +455 [+421, +491] | 0 | 6.2 |
-| 1relay_m10 | schedule+comm_w2 | +11.54 [+7.78, +15.53] | -81.3 [-100.1, -62.7] | -42 [-74, -9] | +443 [+412, +477] | 80 | 6.2 |
-| 2relay_m10 | comm-blind (absolute) | 97.46 % | 26.6 | 9375 | 453 | - | 0 |
-| 2relay_m10 | comm_w2 | +0.07 [-0.00, +0.14] | -0.7 [-1.4, +0.0] | -12 [-44, +5] | +2 [-1, +7] | 59 | 0.0 |
-| 2relay_m10 | comm_w20 | +0.07 [-0.02, +0.16] | -0.3 [-1.1, +0.6] | -2 [-59, +33] | +8 [+2, +16] | 81 | 0.0 |
-| 2relay_m10 | schedule_only | +1.25 [+0.96, +1.56] | -9.6 [-11.1, -8.2] | +0 [+0, +0] | +349 [+300, +404] | 0 | 5.0 |
-| 2relay_m10 | schedule+comm_w2 | +1.02 [+0.68, +1.38] | -6.7 [-8.6, -4.8] | +10 [-13, +34] | +326 [+281, +375] | 63 | 5.0 |
+| 1relay_m10 | comm-blind (absolute) | 72.71 % | 278.9 | 9375 | 348 | - | 0 |
+| 1relay_m10 | comm_w2 | +0.13 [-0.23, +0.57] | -3.5 [-7.1, -0.5] | -91 [-153, -46] | +20 [+9, +34] | 86 | 0.0 |
+| 1relay_m10 | comm_w20 | +0.58 [+0.08, +1.18] | -8.3 [-15.4, -3.1] | -139 [-242, -67] | +80 [+37, +135] | 96 | 0.0 |
+| 1relay_m10 | schedule_only | +11.26 [+7.70, +15.02] | -79.5 [-97.1, -62.4] | +0 [+0, +0] | +423 [+382, +464] | 0 | 5.7 |
+| 1relay_m10 | schedule+comm_w2 | +11.23 [+7.67, +15.04] | -79.0 [-96.9, -61.6] | -31 [-60, -2] | +407 [+369, +443] | 81 | 5.7 |
+| 2relay_m10 | comm-blind (absolute) | 99.70 % | 3.0 | 9375 | 463 | - | 0 |
+| 2relay_m10 | comm_w2 | +0.00 [-0.01, +0.02] | +0.1 [-0.1, +0.3] | -0 [-1, +0] | -0 [-0, +0] | 9 | 0.0 |
+| 2relay_m10 | comm_w20 | +0.01 [-0.01, +0.04] | -0.0 [-0.2, +0.2] | +5 [+2, +10] | +1 [+0, +2] | 17 | 0.0 |
+| 2relay_m10 | schedule_only | +0.30 [+0.21, +0.39] | -3.0 [-4.0, -2.1] | +0 [+0, +0] | +95 [+46, +153] | 0 | 1.3 |
+| 2relay_m10 | schedule+comm_w2 | +0.27 [+0.19, +0.37] | -2.6 [-3.5, -1.6] | +9 [-4, +29] | +82 [+42, +128] | 24 | 1.3 |
 | 3relay_m10 | comm-blind (absolute) | 100.00 % | 0.0 | 9375 | 464 | - | 0 |
 | 3relay_m10 | comm_w2 | +0.00 [+0.00, +0.00] | +0.0 [+0.0, +0.0] | +0 [+0, +0] | +0 [+0, +0] | 0 | 0.0 |
 | 3relay_m10 | comm_w20 | +0.00 [+0.00, +0.00] | +0.0 [+0.0, +0.0] | +0 [+0, +0] | +0 [+0, +0] | 0 | 0.0 |
 | 3relay_m10 | schedule_only | +0.00 [+0.00, +0.00] | +0.0 [+0.0, +0.0] | +0 [+0, +0] | +0 [+0, +0] | 0 | 0.0 |
 | 3relay_m10 | schedule+comm_w2 | +0.00 [+0.00, +0.00] | +0.0 [+0.0, +0.0] | +0 [+0, +0] | +0 [+0, +0] | 0 | 0.0 |
-| 1relay_m0_terrain | comm-blind (absolute) | 74.08 % | 266.1 | 9375 | 354 | - | 0 |
-| 1relay_m0_terrain | comm_w2 | +0.12 [-0.25, +0.47] | -3.9 [-7.1, -1.3] | -79 [-146, -28] | +16 [+7, +27] | 91 | 0.0 |
-| 1relay_m0_terrain | comm_w20 | +0.47 [+0.07, +0.90] | -5.4 [-9.6, -1.5] | -40 [-121, +35] | +55 [+24, +89] | 98 | 0.0 |
-| 1relay_m0_terrain | schedule_only | +11.02 [+7.63, +14.58] | -78.9 [-95.6, -62.2] | +0 [+0, +0] | +427 [+382, +471] | 0 | 5.8 |
-| 1relay_m0_terrain | schedule+comm_w2 | +10.79 [+7.41, +14.39] | -76.9 [-93.9, -59.9] | -21 [-50, +8] | +406 [+368, +442] | 80 | 5.8 |
-| 3relay_m45 | comm-blind (absolute) | 41.89 % | 607.4 | 9375 | 211 | - | 0 |
-| 3relay_m45 | comm_w2 | +0.23 [-0.13, +0.64] | -11.7 [-18.7, -5.7] | -160 [-273, -81] | +32 [+12, +56] | 98 | 0.0 |
-| 3relay_m45 | comm_w20 | +0.09 [-0.58, +0.76] | -18.8 [-27.7, -10.5] | -282 [-414, -172] | +77 [+44, +115] | 100 | 0.0 |
-| 3relay_m45 | schedule_only | +6.86 [+5.30, +8.48] | -53.7 [-61.6, -45.5] | +0 [+0, +0] | +527 [+486, +572] | 0 | 7.5 |
-| 3relay_m45 | schedule+comm_w2 | +6.57 [+4.91, +8.32] | -57.7 [-68.0, -47.1] | -141 [-250, -62] | +531 [+489, +575] | 100 | 7.5 |
+| 1relay_m0_terrain | comm-blind (absolute) | 75.70 % | 248.0 | 9375 | 361 | - | 0 |
+| 1relay_m0_terrain | comm_w2 | +0.25 [-0.22, +0.72] | -4.7 [-9.3, -1.3] | -89 [-173, -29] | +16 [+6, +29] | 90 | 0.0 |
+| 1relay_m0_terrain | comm_w20 | +0.75 [+0.23, +1.35] | -8.9 [-15.3, -4.0] | -85 [-184, -11] | +51 [+26, +79] | 99 | 0.0 |
+| 1relay_m0_terrain | schedule_only | +10.46 [+7.25, +13.88] | -73.4 [-88.6, -58.3] | +0 [+0, +0] | +435 [+398, +474] | 0 | 5.9 |
+| 1relay_m0_terrain | schedule+comm_w2 | +10.34 [+7.12, +13.78] | -72.3 [-87.7, -56.9] | -26 [-54, +3] | +422 [+386, +458] | 78 | 5.9 |
+| 3relay_m45 | comm-blind (absolute) | 83.14 % | 179.1 | 9375 | 390 | - | 0 |
+| 3relay_m45 | comm_w2 | +0.16 [-0.10, +0.46] | -2.4 [-4.6, -0.6] | -80 [-165, -25] | +14 [+4, +28] | 95 | 0.0 |
+| 3relay_m45 | comm_w20 | +0.08 [-0.22, +0.37] | -3.2 [-6.7, -0.2] | -68 [-176, +8] | +20 [-1, +44] | 99 | 0.0 |
+| 3relay_m45 | schedule_only | +4.34 [+3.21, +5.55] | -32.8 [-39.0, -26.4] | +0 [+0, +0] | +421 [+368, +476] | 0 | 6.0 |
+| 3relay_m45 | schedule+comm_w2 | +3.93 [+2.80, +5.16] | -29.6 [-36.6, -22.8] | -44 [-115, +7] | +411 [+362, +462] | 94 | 6.0 |
 
 Net energy = consumption minus solar input (negative = surplus; battery capped, so surplus can be unusable).
 
@@ -58,22 +58,22 @@ Net energy = consumption minus solar input (negative = surplus; battery capped, 
 
 | variant | length m | m on >10 deg | drive Wh | net Wh | lit % | linked % | feasible % |
 |---|---|---|---|---|---|---|---|
-| shortest | 8814 | 4781 | 306 | 538 | 43.4 | 71.4 | 71 |
-| terrain | 9390 | 2092 | 329 | 548 | 45.2 | 71.3 | 65 |
-| energy_solar | 8912 | 4640 | 310 | 321 | 51.8 | 71.2 | 73 |
-| full | 9278 | 2213 | 325 | 361 | 50.9 | 71.2 | 70 |
-| only_slope | 9498 | 1995 | 333 | 540 | 45.4 | 71.2 | 64 |
-| only_climb | 8836 | 4587 | 308 | 546 | 44.2 | 71.4 | 71 |
-| only_shadow | 8904 | 4922 | 309 | 319 | 51.9 | 71.3 | 74 |
-| only_comm | 8831 | 4768 | 307 | 534 | 44.7 | 71.5 | 71 |
+| shortest | 8814 | 4781 | 306 | 546 | 43.4 | 73.2 | 71 |
+| terrain | 9390 | 2092 | 329 | 556 | 45.2 | 73.0 | 64 |
+| energy_solar | 8912 | 4641 | 310 | 329 | 51.8 | 73.1 | 73 |
+| full | 9283 | 2211 | 325 | 368 | 50.9 | 72.8 | 70 |
+| only_slope | 9498 | 1995 | 333 | 548 | 45.4 | 72.9 | 64 |
+| only_climb | 8836 | 4587 | 308 | 555 | 44.2 | 73.3 | 71 |
+| only_shadow | 8904 | 4925 | 309 | 327 | 51.9 | 73.1 | 74 |
+| only_comm | 8827 | 4795 | 306 | 540 | 44.7 | 73.3 | 71 |
 
 Paired differences vs shortest:
 
 | variant | length m | m on >10 deg | lit % points | net Wh |
 |---|---|---|---|---|
-| terrain | +576 [+415, +744] | -2689 [-3430, -1988] | +1.76 [-1.04, +5.65] | +10 [-81, +86] |
-| energy_solar | +98 [+63, +137] | -141 [-398, +111] | +8.34 [+4.69, +13.07] | -217 [-316, -136] |
-| full | +464 [+346, +587] | -2567 [-3311, -1861] | +7.49 [+4.17, +11.95] | -177 [-271, -101] |
+| terrain | +576 [+415, +744] | -2689 [-3430, -1988] | +1.76 [-1.04, +5.65] | +10 [-81, +85] |
+| energy_solar | +98 [+63, +137] | -140 [-397, +112] | +8.34 [+4.68, +13.07] | -217 [-315, -136] |
+| full | +469 [+345, +597] | -2569 [-3311, -1860] | +7.48 [+4.14, +11.94] | -178 [-271, -102] |
 
 ## Baselines and checks
 
@@ -86,9 +86,9 @@ Paired differences vs shortest:
 
 | strategy | length m | m >10 deg | lit % | linked % | min battery Wh |
 |---|---|---|---|---|---|
-| shortest | 10135 | 6187 | 73.9 | 74.8 | 1051 |
-| terrain | 10293 | 2994 | 66.1 | 75.4 | 1101 |
-| energy_solar | 10135 | 4280 | 77.1 | 74.4 | 1110 |
-| full | 10352 | 2994 | 77.1 | 75.1 | 1100 |
+| shortest | 10135 | 6187 | 73.9 | 75.3 | 1051 |
+| terrain | 10293 | 2994 | 66.1 | 76.0 | 1101 |
+| energy_solar | 10135 | 4280 | 77.1 | 75.6 | 1110 |
+| full | 10381 | 2994 | 77.1 | 76.5 | 1099 |
 
 Files: stats.json, *.csv, terrain_overlays.png, route_comparison.png, weight_sensitivity.png, comm_effect.png

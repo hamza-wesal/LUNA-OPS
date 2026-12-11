@@ -11,7 +11,7 @@ Click the ISS: show state vector, period, provenance. Switch colour to orbit reg
 
 **1:10 Rocket Design Lab (30 s).** "An illustrative two-stage vehicle reaches 195 by 205 km. Δv losses close against the rocket equation." Drag the TLI offset slider by 1 m/s: "a metre per second moves perilune by hundreds of kilometres."
 
-**1:40 Lunar Orbital Lab (25 s).** "Three hypothetical relays in frozen-condition elliptical orbits, Moon-centred, never SGP4. 100 % availability at the south pole with a 10 degree mask." Click **3 sat** then **1 sat**, Apply: availability drops to about 72 % with gaps.
+**1:40 Lunar Orbital Lab (25 s).** "Three hypothetical relays in elliptical orbits, Moon-centred, never SGP4. 100 % availability at the south pole with a 10 degree mask." Click **3 sat** then **1 sat**, Apply: availability drops to about 74 % with gaps.
 
 **2:05 Autonomous Rover Lab (40 s).** "Real NASA LOLA elevation, about 16 km. Most 5 m pixels are interpolated, so we plan at 50 m." Switch overlays: slope, illumination, relay availability. Show the four routes and the comparison table.
 Click **Set start on map**, then **Set goal on map**, then **Plan routes**.

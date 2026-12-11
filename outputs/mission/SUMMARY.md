@@ -11,7 +11,17 @@ Educational simulation with illustrative values; not flight software.
 ## Nominal translunar transfer
 - TLI 3149.68 m/s, TOF 74.024 h, v_inf 1.013 km/s, perilune 100.0 km, LOI 888.95 m/s
 - Analytic Hohmann check: 3131.35 m/s, 119.47 h (nominal is faster, so burns slightly more)
-- Vehicle margin after TLI: 706 m/s (LOI and landing are the 4 t payload's job and are not budgeted)
+- Vehicle margin after TLI: 706 m/s
+
+## Delta-v ledger (lander 4000 kg, 2600 kg propellant, Isp 310 s: all assumed)
+| step | stage | dv_ms | balance_ms | basis |
+|---|---|---|---|---|
+| Trans-lunar injection | launcher upper stage | 3149.7 | 706.0 | simulated ascent remainder minus integrated transfer |
+| Lunar orbit insertion | lander | 889.0 | 2302.6 | integrated transfer |
+| Descent orbit insertion | lander | 16.0 | 2286.6 | assumed |
+| Powered descent and landing | lander | 1930.0 | 356.6 | assumed |
+
+Ledger closes: True. Relay delivery: the relays are assumed to arrive on a separate carrier.
 
 ## Stage 2 propellant
 | stage2_prop_t | achieved | ideal_dv_ms | remaining_dv_ms |
@@ -88,69 +98,84 @@ Educational simulation with illustrative values; not flight software.
 | 3 | 5.46 | 2846.3 |
 
 ## Satellites vs coverage (7 days; grid = lat -90..-60, area weighted)
+Constellation sweeps use the configured force model and reference plane (inclinations are measured from that plane).
+"e-matched" means e^2 + (5/3) cos^2 i = 1 for the default eccentricity.
 | design | mask_deg | n_sats | grid_mean_pct | grid_worst_pct | site_availability_pct | longest_gap_h | handovers_per_day |
 |---|---|---|---|---|---|---|---|
-| polar | 10 | 1 | 74.23 | 71.28 | 75.99 | 2.83 | 0.0 |
-| polar | 10 | 2 | 100.0 | 100.0 | 100.0 | 0.0 | 4.14 |
-| polar | 10 | 3 | 100.0 | 100.0 | 100.0 | 0.0 | 6.14 |
-| polar | 10 | 4 | 100.0 | 100.0 | 100.0 | 0.0 | 8.29 |
-| polar | 10 | 5 | 100.0 | 100.0 | 100.0 | 0.0 | 10.29 |
-| polar | 10 | 6 | 100.0 | 100.0 | 100.0 | 0.0 | 12.43 |
-| polar | 10 | 7 | 100.0 | 100.0 | 100.0 | 0.0 | 14.43 |
-| polar | 10 | 8 | 100.0 | 100.0 | 100.0 | 0.0 | 16.57 |
-| polar | 30 | 1 | 62.6 | 57.94 | 66.37 | 3.92 | 0.0 |
-| polar | 30 | 2 | 99.25 | 93.65 | 100.0 | 0.0 | 4.14 |
-| polar | 30 | 3 | 100.0 | 100.0 | 100.0 | 0.0 | 6.14 |
-| polar | 30 | 4 | 100.0 | 100.0 | 100.0 | 0.0 | 8.29 |
-| polar | 30 | 5 | 100.0 | 100.0 | 100.0 | 0.0 | 10.29 |
-| polar | 30 | 6 | 100.0 | 100.0 | 100.0 | 0.0 | 12.43 |
-| polar | 30 | 7 | 100.0 | 100.0 | 100.0 | 0.0 | 14.43 |
-| polar | 30 | 8 | 100.0 | 100.0 | 100.0 | 0.0 | 16.57 |
-| frozen | 30 | 1 | 40.92 | 0.0 | 54.66 | 5.25 | 0.0 |
-| frozen | 30 | 2 | 73.69 | 26.19 | 100.0 | 0.0 | 4.14 |
-| frozen | 30 | 3 | 83.43 | 31.7 | 100.0 | 0.0 | 6.29 |
-| frozen | 30 | 4 | 92.94 | 49.8 | 100.0 | 0.0 | 8.29 |
-| frozen | 30 | 5 | 93.94 | 55.01 | 100.0 | 0.0 | 10.29 |
-| frozen | 30 | 6 | 96.4 | 66.32 | 100.0 | 0.0 | 12.43 |
-| frozen | 30 | 7 | 96.56 | 67.26 | 100.0 | 0.0 | 14.57 |
-| frozen | 30 | 8 | 97.21 | 71.48 | 100.0 | 0.0 | 9.71 |
+| i90 | 10 | 1 | 74.1 | 70.59 | 76.04 | 2.83 | 0.0 |
+| i90 | 10 | 2 | 100.0 | 100.0 | 100.0 | 0.0 | 4.14 |
+| i90 | 10 | 3 | 100.0 | 100.0 | 100.0 | 0.0 | 6.14 |
+| i90 | 10 | 4 | 100.0 | 100.0 | 100.0 | 0.0 | 8.29 |
+| i90 | 10 | 5 | 100.0 | 100.0 | 100.0 | 0.0 | 10.29 |
+| i90 | 10 | 6 | 100.0 | 100.0 | 100.0 | 0.0 | 12.43 |
+| i90 | 10 | 7 | 100.0 | 100.0 | 100.0 | 0.0 | 14.43 |
+| i90 | 10 | 8 | 100.0 | 100.0 | 100.0 | 0.0 | 16.57 |
+| i90 | 30 | 1 | 62.19 | 54.71 | 66.17 | 3.92 | 0.0 |
+| i90 | 30 | 2 | 98.65 | 86.41 | 100.0 | 0.0 | 4.14 |
+| i90 | 30 | 3 | 100.0 | 100.0 | 100.0 | 0.0 | 6.14 |
+| i90 | 30 | 4 | 100.0 | 100.0 | 100.0 | 0.0 | 8.29 |
+| i90 | 30 | 5 | 100.0 | 100.0 | 100.0 | 0.0 | 10.29 |
+| i90 | 30 | 6 | 100.0 | 100.0 | 100.0 | 0.0 | 12.43 |
+| i90 | 30 | 7 | 100.0 | 100.0 | 100.0 | 0.0 | 14.43 |
+| i90 | 30 | 8 | 100.0 | 100.0 | 100.0 | 0.0 | 16.57 |
+| e-matched | 30 | 1 | 48.98 | 2.03 | 60.07 | 4.75 | 0.0 |
+| e-matched | 30 | 2 | 78.77 | 33.88 | 100.0 | 0.0 | 4.14 |
+| e-matched | 30 | 3 | 90.24 | 42.11 | 100.0 | 0.0 | 6.29 |
+| e-matched | 30 | 4 | 96.45 | 65.48 | 100.0 | 0.0 | 8.29 |
+| e-matched | 30 | 5 | 97.33 | 70.49 | 100.0 | 0.0 | 6.14 |
+| e-matched | 30 | 6 | 98.73 | 80.36 | 100.0 | 0.0 | 6.29 |
+| e-matched | 30 | 7 | 98.84 | 81.5 | 100.0 | 0.0 | 8.29 |
+| e-matched | 30 | 8 | 99.17 | 84.47 | 100.0 | 0.0 | 8.29 |
 
 ## Inclination (3 satellites)
 | mask_deg | inc_deg | grid_mean_pct | grid_worst_pct | site_availability_pct | longest_gap_h | handovers_per_day |
 |---|---|---|---|---|---|---|
-| 10 | 40 | 93.96 | 58.33 | 100.0 | 0.0 | 6.29 |
-| 10 | 45 | 97.23 | 67.51 | 100.0 | 0.0 | 6.29 |
-| 10 | 50 | 99.45 | 85.42 | 100.0 | 0.0 | 6.29 |
-| 10 | 52.85 | 99.95 | 98.46 | 100.0 | 0.0 | 6.29 |
+| 10 | 40 | 97.85 | 70.68 | 100.0 | 0.0 | 6.29 |
+| 10 | 45 | 99.73 | 94.54 | 100.0 | 0.0 | 6.29 |
+| 10 | 50 | 100.0 | 99.9 | 100.0 | 0.0 | 6.29 |
+| 10 | 52.85 | 100.0 | 100.0 | 100.0 | 0.0 | 6.29 |
 | 10 | 60 | 100.0 | 100.0 | 100.0 | 0.0 | 6.29 |
 | 10 | 70 | 100.0 | 100.0 | 100.0 | 0.0 | 6.29 |
 | 10 | 80 | 100.0 | 100.0 | 100.0 | 0.0 | 6.14 |
 | 10 | 90 | 100.0 | 100.0 | 100.0 | 0.0 | 6.14 |
-| 30 | 40 | 60.06 | 5.61 | 66.96 | 1.58 | 0.0 |
-| 30 | 45 | 70.38 | 16.47 | 100.0 | 0.0 | 6.29 |
-| 30 | 50 | 79.1 | 25.5 | 100.0 | 0.0 | 6.29 |
-| 30 | 52.85 | 83.43 | 31.7 | 100.0 | 0.0 | 6.29 |
-| 30 | 60 | 92.0 | 48.66 | 100.0 | 0.0 | 6.29 |
-| 30 | 70 | 99.04 | 82.69 | 100.0 | 0.0 | 6.29 |
-| 30 | 80 | 100.0 | 99.9 | 100.0 | 0.0 | 6.14 |
+| 30 | 40 | 69.36 | 13.54 | 93.45 | 0.83 | 4.14 |
+| 30 | 45 | 78.86 | 23.26 | 100.0 | 0.0 | 6.29 |
+| 30 | 50 | 86.55 | 34.92 | 100.0 | 0.0 | 6.29 |
+| 30 | 52.85 | 90.24 | 42.11 | 100.0 | 0.0 | 6.29 |
+| 30 | 60 | 96.7 | 63.84 | 100.0 | 0.0 | 6.29 |
+| 30 | 70 | 99.91 | 97.42 | 100.0 | 0.0 | 6.29 |
+| 30 | 80 | 100.0 | 100.0 | 100.0 | 0.0 | 6.14 |
 | 30 | 90 | 100.0 | 100.0 | 100.0 | 0.0 | 6.14 |
 
 ## Scenarios
 | scenario | mask_deg | grid_mean_pct | grid_worst_pct | site_availability_pct | gaps | longest_gap_h | handovers_per_day |
 |---|---|---|---|---|---|---|---|
-| config default | 10 | 99.83 | 95.68 | 100.0 | 0 | 0.0 | 6.29 |
-| frozen-inclination variant | 10 | 99.83 | 95.68 | 100.0 | 0 | 0.0 | 6.29 |
-| frozen, 1 plane, 120 deg phasing | 10 | 100.0 | 100.0 | 100.0 | 0 | 0.0 | 6.14 |
-| single relay | 10 | 67.86 | 45.63 | 72.52 | 15 | 3.25 | 0.0 |
-| 3 x 1000 km circular polar | 10 | 64.44 | 54.32 | 68.75 | 142 | 0.42 | 0.0 |
-| config default | 30 | 83.78 | 31.45 | 100.0 | 0 | 0.0 | 6.29 |
-| frozen-inclination variant | 30 | 83.78 | 31.45 | 100.0 | 0 | 0.0 | 6.29 |
-| frozen, 1 plane, 120 deg phasing | 30 | 77.18 | 0.0 | 100.0 | 0 | 0.0 | 6.14 |
-| single relay | 30 | 40.92 | 0.0 | 54.66 | 15 | 5.25 | 0.0 |
-| 3 x 1000 km circular polar | 30 | 34.81 | 8.38 | 44.34 | 142 | 0.67 | 0.0 |
+| configured set | 10 | 100.0 | 100.0 | 100.0 | 0 | 0.0 | 6.29 |
+| same elements referred to the lunar equator | 10 | 99.8 | 94.89 | 100.0 | 0 | 0.0 | 6.29 |
+| same elements, two-body Kepler model | 10 | 100.0 | 100.0 | 100.0 | 0 | 0.0 | 6.29 |
+| 1 plane, 120 deg phasing | 10 | 100.0 | 100.0 | 100.0 | 0 | 0.0 | 6.29 |
+| single relay | 10 | 71.31 | 58.98 | 74.41 | 15 | 3.0 | 0.0 |
+| 3 x 1000 km circular, i=90 | 10 | 63.46 | 43.06 | 68.25 | 142 | 0.5 | 0.0 |
+| configured set | 30 | 90.78 | 42.26 | 100.0 | 0 | 0.0 | 6.29 |
+| same elements referred to the lunar equator | 30 | 83.64 | 31.65 | 100.0 | 0 | 0.0 | 6.29 |
+| same elements, two-body Kepler model | 30 | 90.89 | 41.77 | 100.0 | 0 | 0.0 | 6.29 |
+| 1 plane, 120 deg phasing | 30 | 87.96 | 5.01 | 100.0 | 0 | 0.0 | 6.29 |
+| single relay | 30 | 48.98 | 2.03 | 60.07 | 15 | 4.75 | 0.0 |
+| 3 x 1000 km circular, i=90 | 30 | 33.39 | 0.3 | 43.35 | 142 | 0.75 | 0.0 |
 
-## Earth-tide drift over 90 days (omitted from the service propagator)
-| orbit | e_start | e_end | e_max | perilune_start_km | perilune_min_km | perilune_at_72h_km |
+## Relay orbits over 365 days (Earth third body, J2, C22, DE421; no Sun or higher harmonics; not validated against GMAT)
+| reference_plane | satellite | e_min | e_max | periselene_min_km | periselene_max_km | impact_day |
 |---|---|---|---|---|---|---|
-| i=90 (config) | 0.63 | 0.79 | 0.79 | 500.0 | -500.3 | 491.2 |
-| i=52.9 (frozen) | 0.63 | 0.63 | 0.65 | 500.0 | 377.5 | 448.9 |
+| Earth orbit plane (configured) | LR-1 | 0.59 | 0.65 | 390.8 | 706.2 | - |
+| Earth orbit plane (configured) | LR-2 | 0.59 | 0.64 | 397.6 | 707.2 | - |
+| Earth orbit plane (configured) | LR-3 | 0.6 | 0.63 | 481.5 | 666.6 | - |
+| lunar equator | LR-1 | 0.62 | 0.71 | -6.3 | 532.4 | 204.9 |
+| lunar equator | LR-2 | 0.62 | 0.71 | -4.4 | 540.1 | 204.8 |
+| lunar equator | LR-3 | 0.49 | 0.63 | 496.9 | 1333.1 | - |
+
+## Largest position difference, two-body Kepler vs perturbed (km)
+| days | LR-1 | LR-2 | LR-3 |
+|---|---|---|---|
+| 1 | 63.0 | 78.0 | 69.0 |
+| 3 | 216.0 | 266.0 | 210.0 |
+| 30 | 1163.0 | 1686.0 | 1019.0 |

@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { cached, get, post, useAsync, fmt } from "../api";
-import { Panel, Metric, Plot, Table, Status, Num, SERIES } from "../components/ui";
+import { Panel, Metric, Plot, Table, Status, Num, NumInput, SERIES } from "../components/ui";
 
-const RE = 6378.137;
-const circle = (r: number, n = 361) => ({ x: Array.from({ length: n }, (_, i) => r * Math.cos((i / (n - 1)) * 2 * Math.PI)), y: Array.from({ length: n }, (_, i) => r * Math.sin((i / (n - 1)) * 2 * Math.PI)) });
 
 export function AscentPlots({ sim }: { sim: any }) {
   const s = sim.series;
@@ -52,9 +50,11 @@ export default function RocketLab() {
   useEffect(() => { if (def.data) { const v = structuredClone(def.data); setVehicle(v); simulate(v); } }, [def.data]); // eslint-disable-line
   // The transfer always departs from the orbit of the ascent run shown above.
   const orbitOk = !!sim?.orbit.achieved;
-  const transfer = useAsync(async () => orbitOk ? get(`/api/transfer?parking_alt_km=${sim.target_alt_km}&dv_offset_ms=${offset}&perilune_alt_km=${perilune}&payload_kg=${sim.payload}&remaining_dv_ms=${Math.max(0, sim.dv.remaining_ms)}`) : null, [sim, offset, perilune]);
+  const [dvOffset, setDvOffset] = useState(0);          // offset once the slider settles
+  useEffect(() => { const id = setTimeout(() => setDvOffset(offset), 250); return () => clearTimeout(id); }, [offset]);
+  const transfer = useAsync(async () => orbitOk ? get(`/api/transfer?parking_alt_km=${sim.target_alt_km}&dv_offset_ms=${dvOffset}&perilune_alt_km=${perilune}&payload_kg=${sim.payload}&remaining_dv_ms=${Math.max(0, sim.dv.remaining_ms)}`) : null, [sim, dvOffset, perilune]);
 
-  if (!vehicle) return <Status loading={def.loading} error={def.error} />;
+  if (!vehicle) return <Status label="Loading the default vehicle…" loading={def.loading} error={def.error} />;
   const setStage = (i: number, k: string, v: any) => setVehicle({ ...vehicle, stages: vehicle.stages.map((s: any, j: number) => (j === i ? { ...s, [k]: v } : s)) });
   const o = sim?.orbit, tr = orbitOk ? transfer.data : undefined;
   const margin = sim?.dv?.remaining_ms != null && tr ? sim.dv.remaining_ms - tr.dv_tli_ms : null;
@@ -72,12 +72,12 @@ export default function RocketLab() {
           <div className="table-wrap"><table><thead><tr><th>Stage</th><th>Dry kg</th><th>Propellant kg</th><th>Thrust kN</th><th>Isp s</th><th>Burn s</th><th /></tr></thead><tbody>
             {vehicle.stages.map((s: any, i: number) => (
               <tr key={i}><td>{s.name ?? i + 1}</td>
-                {["dry_kg", "prop_kg", "thrust_kN", "isp_s"].map((k) => <td key={k}><input type="number" value={s[k]} onChange={(e) => setStage(i, k, Number(e.target.value))} /></td>)}
+                {["dry_kg", "prop_kg", "thrust_kN", "isp_s"].map((k) => <td key={k}><NumInput aria-label={`stage ${i + 1} ${k.replace(/_/g, " ")}`} value={s[k]} onChange={(v) => setStage(i, k, v)} /></td>)}
                 <td className="mono">{fmt((s.prop_kg * s.isp_s * 9.80665) / (s.thrust_kN * 1000), 0)}</td>
-                <td>{vehicle.stages.length > 1 && <button onClick={() => setVehicle({ ...vehicle, stages: vehicle.stages.filter((_: any, j: number) => j !== i) })}>×</button>}</td></tr>))}
+                <td>{vehicle.stages.length > 1 && <button aria-label={`Remove stage ${i + 1}`} title="Remove stage" onClick={() => setVehicle({ ...vehicle, stages: vehicle.stages.filter((_: any, j: number) => j !== i) })}>×</button>}</td></tr>))}
           </tbody></table></div>
           {vehicle.stages.length < 5 && <button onClick={() => setVehicle({ ...vehicle, stages: [...vehicle.stages, { ...vehicle.stages.at(-1), name: `Stage ${vehicle.stages.length + 1}` }] })}>+ Add stage</button>}
-          <Status error={error} />
+          <Status label="Integrating the ascent…" loading={busy} error={error} />
           {sim && <>
             <div className="metrics three">
               <Metric label="Outcome" value={o.achieved ? "ORBIT" : "NO ORBIT"} tone={o.achieved ? "good" : "bad"} />
@@ -88,16 +88,18 @@ export default function RocketLab() {
               <Metric label="Δv left after insertion" value={fmt(sim.dv.remaining_ms, 0)} unit="m/s" />
             </div>
             {!o.achieved && <div className="note bad">{o.outcome}</div>}
-            <ul className="muted">{sim.assumptions.map((a: string) => <li key={a}>{a}</li>)}</ul>
+            <details><summary>Model assumptions</summary><ul className="muted">{sim.assumptions.map((a: string) => <li key={a}>{a}</li>)}</ul></details>
           </>}
         </Panel>
         <Panel title="Ascent trajectory and staging">
+          {!sim && <Status label="Integrating the ascent…" loading={busy} />}
+          {!sim && !busy && <div className="note">No trajectory: fix the vehicle and press “Simulate ascent”.</div>}
           {sim && <>
             <Plot height={340} data={[
-              { ...circle(RE), name: "Earth surface", line: { color: SERIES[0], width: 1 } },
-              { ...circle(RE + target), name: "target orbit", line: { color: "#5b6b80", dash: "dot", width: 1 } },
-              { x: sim.series.x_km, y: sim.series.y_km, name: "vehicle", line: { color: SERIES[1], width: 3 } },
-            ]} layout={{ xaxis: { range: [Math.min(...sim.series.x_km) - 150, Math.max(...sim.series.x_km) + 150] }, yaxis: { scaleanchor: "x", range: [Math.min(...sim.series.y_km) - 200, Math.max(...sim.series.y_km) + 400] } }} />
+              { x: sim.series.downrange_km, y: sim.series.alt_km, name: "vehicle", line: { color: SERIES[1], width: 3 } },
+            ]} layout={{ showlegend: false, xaxis: { title: "distance downrange km" }, yaxis: { title: "altitude km", rangemode: "tozero" },
+              shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: sim.target_alt_km, y1: sim.target_alt_km, line: { color: "#8493a8", dash: "dot", width: 1 } }],
+              annotations: [{ xref: "paper", x: 0, y: sim.target_alt_km, xanchor: "left", yanchor: "bottom", showarrow: false, text: `target orbit ${sim.target_alt_km} km` }] }} />
             <Table max={220} cols={["T+ s", "Event", "Altitude km", "Velocity m/s"]} rows={sim.events.map((e: any) => [fmt(e.t_s, 0), e.name, fmt(e.alt_km), fmt(e.vel_ms, 0)])} />
           </>}
         </Panel>
@@ -109,12 +111,13 @@ export default function RocketLab() {
             <label className="field grow"><span>TLI Δv offset: {offset} m/s</span><input type="range" min={-30} max={60} step={0.5} value={offset} onChange={(e) => setOffset(Number(e.target.value))} /></label>
             <Num label="Target perilune km" value={perilune} min={10} step={10} onChange={setPerilune} />
           </div>
-          <Status loading={transfer.loading} error={transfer.error} />
+          <Status label="Integrating the transfer to the Moon…" loading={transfer.loading} error={transfer.error} />
           {sim && !orbitOk && <div className="note bad">The ascent above did not reach orbit, so there is no transfer to show.</div>}
           {sim && sim.target_alt_km !== target && <div className="note warn">Parking altitude changed: press “Simulate ascent” to update both ascent and transfer.</div>}
           {tr && <><TransferPlot tr={tr} /><p className="muted">Inertial Earth-centred frame. The path continues past perilune as an unpowered flyby; the insertion burn is not applied to the drawn trajectory.</p></>}
         </Panel>
         <Panel title="Departure and arrival">
+          {!tr && <div className="note">{busy || transfer.loading ? "Waiting for the transfer result…" : "Appears once the vehicle reaches orbit."}</div>}
           {tr && <>
             <div className="metrics two">
               <Metric label="Circular velocity" value={fmt(tr.v_circ_ms, 0)} unit="m/s" />
@@ -131,7 +134,7 @@ export default function RocketLab() {
             {!tr.reaches_moon && <div className="note warn">This departure does not reach the Moon's sphere of influence.</div>}
             {tr.ledger && <><h4>Δv budget to touchdown</h4><Ledger ledger={tr.ledger} /></>}
             <p className="muted">{tr.method}.</p>
-            <ul className="muted">{tr.assumptions.map((a: string) => <li key={a}>{a}</li>)}</ul>
+            <details><summary>Model assumptions</summary><ul className="muted">{tr.assumptions.map((a: string) => <li key={a}>{a}</li>)}</ul></details>
           </>}
         </Panel>
       </div>

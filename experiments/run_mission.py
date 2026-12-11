@@ -12,13 +12,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.integrate import solve_ivp
 
-from common.constants import (EARTH_MOON_DIST, G0, MU_EARTH, MU_MOON, OMEGA_MOON, R_EARTH, R_MOON)
+from common.constants import G0, MU_EARTH, MU_MOON, R_EARTH, R_MOON
 from common.paths import OUTPUTS
 from lunar_orbit import service as lun
 from lunar_orbit.constellation import Constellation
 from mission import transfer
+from mission.budget import build_ledger
 from mission.timeline import build_timeline
 from rocket.service import default_vehicle, simulate
 
@@ -29,7 +29,7 @@ plt.rcParams.update({"axes.grid": True, "grid.color": "#e4e3df", "lines.linewidt
                      "axes.spines.top": False, "axes.spines.right": False,
                      "legend.frameon": False, "figure.dpi": 110, "font.size": 9})
 E_DEF = 7500.0 / (8500.0 + 2 * R_MOON)                       # default relay eccentricity
-I_FROZEN = math.degrees(math.acos(math.sqrt(0.6 * (1 - E_DEF ** 2))))
+I_MATCHED = math.degrees(math.acos(math.sqrt(0.6 * (1 - E_DEF ** 2))))
 
 
 def table(name, rows):
@@ -165,7 +165,9 @@ def exp_tli():
 
 
 def make_set(n, inc, planes=2, apo=8000, peri=500, mask=10, raans=None):
-    return {"mask_deg": mask, "satellites": [
+    # same force model and element reference plane as the configured mission set
+    default = lun.default_constellation()
+    return {"model": default["model"], "reference_plane": default["reference_plane"], "mask_deg": mask, "satellites": [
         {"id": f"LR-{k + 1}", "alt_peri_km": peri, "alt_apo_km": apo, "inc_deg": inc,
          "raan_deg": (k % planes) * 180.0 / planes, "argp_deg": 90, "mean_anomaly_deg": k * 360.0 / n}
         for k in range(n)]}
@@ -187,20 +189,20 @@ def cov_row(cfg, hours=168, **extra):
 def exp_constellation():
     nsats = {}
     for mask in (10, 30):
-        for label, inc in (("polar", 90.0), ("frozen", I_FROZEN)):
+        for label, inc in (("i90", 90.0), ("e-matched", I_MATCHED)):
             nsats[(label, mask)] = [cov_row(make_set(n, inc, mask=mask), n_sats=n, design=label,
                                             inc_deg=round(inc, 2), mask_deg=mask) for n in range(1, 9)]
     table("coverage_vs_nsats", [r for v in nsats.values() for r in v])
     x = list(range(1, 9))
     panels("coverage_vs_nsats", "Satellites vs south-polar coverage (7 days, 2 planes)", x, "satellites",
-           [(f"{what} (%), mask {m} deg", [(f"i=90", col(nsats[("polar", m)], k)),
-                                          (f"i={I_FROZEN:.1f}", col(nsats[("frozen", m)], k))])
+           [(f"{what} (%), mask {m} deg", [(f"i=90", col(nsats[("i90", m)], k)),
+                                          (f"i={I_MATCHED:.2f}", col(nsats[("e-matched", m)], k))])
             for what, k, m in (("grid mean coverage", "grid_mean_pct", 10), ("site availability", "site_availability_pct", 30))])
     panels("gaps_handovers_vs_nsats", "Outages and handovers (mask 30 deg)", x, "satellites",
-           [(lab, [("i=90", col(nsats[("polar", 30)], k)), (f"i={I_FROZEN:.1f}", col(nsats[("frozen", 30)], k))])
+           [(lab, [("i=90", col(nsats[("i90", 30)], k)), (f"i={I_MATCHED:.2f}", col(nsats[("e-matched", 30)], k))])
             for lab, k in (("longest site gap (h)", "longest_gap_h"), ("handovers per day", "handovers_per_day"))])
 
-    incs = [40, 45, 50, I_FROZEN, 60, 70, 80, 90]
+    incs = [40, 45, 50, I_MATCHED, 60, 70, 80, 90]
     inc_rows = {m: [cov_row(make_set(3, i, mask=m), inc_deg=round(i, 2), mask_deg=m) for i in incs] for m in (10, 30)}
     table("inclination_vs_coverage", inc_rows[10] + inc_rows[30])
     panels("inclination_vs_coverage", "Inclination vs coverage (3 satellites)", incs, "inclination (deg)",
@@ -210,13 +212,12 @@ def exp_constellation():
                                       ("mask 30", col(inc_rows[30], "longest_gap_h"))])])
 
     default = lun.default_constellation()
-    frozen3 = json.loads(json.dumps(default))
-    for s in frozen3["satellites"]:
-        s["inc_deg"] = round(I_FROZEN, 2)
-    scen = [("config default", default), ("frozen-inclination variant", frozen3),
-            ("frozen, 1 plane, 120 deg phasing", make_set(3, I_FROZEN, planes=1)),
+    scen = [("configured set", default),
+            ("same elements referred to the lunar equator", dict(default, reference_plane="equator")),
+            ("same elements, two-body Kepler model", dict(default, model="kepler")),
+            ("1 plane, 120 deg phasing", make_set(3, I_MATCHED, planes=1)),
             ("single relay", dict(default, satellites=default["satellites"][:1])),
-            ("3 x 1000 km circular polar", make_set(3, 90, planes=1, apo=1000, peri=1000))]
+            ("3 x 1000 km circular, i=90", make_set(3, 90, planes=1, apo=1000, peri=1000))]
     rows = [cov_row(cfg, scenario=name, mask_deg=m) for m in (10, 30)
             for name, cfg0 in scen for cfg in [dict(cfg0, mask_deg=m)]]
     table("scenario_comparison", rows)
@@ -235,48 +236,53 @@ def exp_constellation():
     return nsats, inc_rows, rows
 
 
-def earth_tide_drift(days=90):
-    """Numerical check of what the Kepler model omits: Earth third-body acceleration
-    (circular Earth orbit assumed in the lunar equatorial plane, LR-1 elements)."""
-    def run(inc):
-        cfg = {"satellites": [dict(lun.default_constellation()["satellites"][0], inc_deg=inc)]}
-        con = Constellation(cfg)
-        r0 = con.positions_inertial([0.0])[0, 0]
-        v0 = (con.positions_inertial([0.5])[0, 0] - con.positions_inertial([-0.5])[0, 0])
-
-        def f(t, y):
-            th = OMEGA_MOON * t
-            re = EARTH_MOON_DIST * np.array([math.cos(th), math.sin(th), 0.0])
-            r = y[:3]
-            d = re - r
-            acc = -MU_MOON * r / np.linalg.norm(r) ** 3 + MU_EARTH * (d / np.linalg.norm(d) ** 3 - re / EARTH_MOON_DIST ** 3)
-            return np.concatenate([y[3:], acc])
-
-        t = np.linspace(0, days * 86400.0, 4 * days + 1)
-        sol = solve_ivp(f, (0, t[-1]), np.concatenate([r0, v0]), t_eval=t, rtol=1e-8, atol=1e-8, method="DOP853")
-        r, v = sol.y[:3].T, sol.y[3:].T
-        rn = np.linalg.norm(r, axis=1)
-        a = 1 / (2 / rn - np.sum(v * v, axis=1) / MU_MOON)
-        evec = np.cross(v, np.cross(r, v)) / MU_MOON - r / rn[:, None]
-        e = np.linalg.norm(evec, axis=1)
-        return t / 86400, e, a * (1 - e) - R_MOON
-
-    res = {"i=90 (config)": run(90.0), f"i={I_FROZEN:.1f} (frozen)": run(I_FROZEN)}
-    fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.4))
-    for k, (lab, (t, e, hp)) in enumerate(res.items()):
-        axes[0].plot(t, e, color=C[k], label=lab, lw=1.5)
-        axes[1].plot(t, hp, color=C[k], label=lab, lw=1.5)
-    axes[0].set(xlabel="days", ylabel="eccentricity")
-    axes[1].set(xlabel="days", ylabel="perilune altitude (km)")
-    axes[0].legend()
-    fig.suptitle("Effect of Earth tide on LR-1 (not included in the service propagator)")
+def relay_perturbation(days=365):
+    """What the perturbed model (Earth, J2, C22) does to the configured elements over a year,
+    for both choices of reference plane, and how far the two-body model drifts from it."""
+    default = lun.default_constellation()
+    t = np.arange(0.0, days * 86400.0 + 1.0, 3 * 3600.0)
+    rows, series = [], {}
+    for plane, label in (("earth_orbit", "Earth orbit plane (configured)"), ("equator", "lunar equator")):
+        con = Constellation(dict(default, reference_plane=plane))
+        p = con.positions_inertial(np.concatenate([t - 1.0, t, t + 1.0])).reshape(3, t.size, -1, 3)
+        hits = {h["id"]: h["t_s"] for h in con.impacts(float(t[-1]))}
+        for k, sid in enumerate(con.ids):
+            keep = t < hits.get(sid, np.inf) - 1.0
+            r, v = p[1, keep, k], (p[2, keep, k] - p[0, keep, k]) / 2.0
+            rn = np.linalg.norm(r, axis=1)
+            a = 1 / (2 / rn - np.sum(v * v, axis=1) / MU_MOON)
+            e = np.linalg.norm(np.cross(v, np.cross(r, v)) / MU_MOON - r / rn[:, None], axis=1)
+            hp = a * (1 - e) - R_MOON
+            series[(label, sid)] = (t[keep] / 86400, e, hp)
+            rows.append({"reference_plane": label, "satellite": sid, "e_min": round(float(e.min()), 3),
+                         "e_max": round(float(e.max()), 3), "periselene_min_km": round(float(hp.min()), 1),
+                         "periselene_max_km": round(float(hp.max()), 1),
+                         "impact_day": round(hits[sid] / 86400, 1) if sid in hits else None})
+    table("relay_perturbation", rows)
+    pert, kep = Constellation(default), Constellation(dict(default, model="kepler"))
+    model_gap = []
+    for d in (1, 3, 30):
+        tt = np.arange(0.0, d * 86400.0 + 1, 600.0)
+        err = np.linalg.norm(pert.positions_inertial(tt) - kep.positions_inertial(tt), axis=-1).max(axis=0)
+        model_gap.append({"days": d, **{sid: round(float(x), 0) for sid, x in zip(pert.ids, err)}})
+    table("kepler_vs_perturbed_km", model_gap)
+    fig, axes = plt.subplots(2, 2, figsize=(8.8, 6), sharex=True, sharey="col")
+    for row, label in zip(axes, ("Earth orbit plane (configured)", "lunar equator")):
+        for k, sid in enumerate(pert.ids):
+            td, e, hp = series[(label, sid)]
+            row[0].plot(td, e, color=C[k], label=sid, lw=1)
+            row[1].plot(td, hp, color=C[k], lw=1)
+        row[0].set(ylabel="eccentricity", title=f"referred to the {label}")
+        row[1].set(ylabel="periselene altitude (km)")
+        row[1].axhline(0, color="#555", lw=1, ls="--")
+    for ax in axes[1]:
+        ax.set_xlabel("days from the surface epoch")
+    axes[0][0].legend(ncol=3)
+    fig.suptitle("Relay orbits under Earth, J2 and C22 perturbations")
     fig.tight_layout()
-    fig.savefig(OUT / "earth_tide_drift.png")
+    fig.savefig(OUT / "relay_perturbation.png")
     plt.close(fig)
-    return {lab: {"e_start": round(float(e[0]), 4), "e_end": round(float(e[-1]), 4),
-                  "e_max": round(float(e.max()), 4), "perilune_start_km": round(float(hp[0]), 1),
-                  "perilune_min_km": round(float(hp.min()), 1),
-                  "perilune_at_72h_km": round(float(hp[:13].min()), 1)} for lab, (t, e, hp) in res.items()}
+    return rows, model_gap
 
 
 def md(rows, keys):
@@ -310,8 +316,8 @@ def main():
     prop, pay, stag, park = exp_propellant(), exp_payload(), exp_staging(), exp_parking()
     tli, phase = exp_tli()
     nsats, incs, scen = exp_constellation()
-    drift = earth_tide_drift()
-    (OUT / "earth_tide_drift.json").write_text(json.dumps(drift, indent=2))
+    drift, model_gap = relay_perturbation()
+    ledger = build_ledger(nom["dv"]["remaining_ms"], tr, nom["payload_kg"])
 
     d, o = nom["dv"], nom["orbit"]
     ve_all = 320 * G0
@@ -328,7 +334,12 @@ Educational simulation with illustrative values; not flight software.
 ## Nominal translunar transfer
 - TLI {tr['dv_tli_ms']} m/s, TOF {tr['tof_h']} h, v_inf {tr['arrival']['v_inf_kms']} km/s, perilune {tr['arrival']['perilune_alt_km']} km, LOI {tr['arrival']['loi_dv_ms']} m/s
 - Analytic Hohmann check: {tr['hohmann_reference']['dv_ms']} m/s, {tr['hohmann_reference']['tof_h']} h (nominal is faster, so burns slightly more)
-- Vehicle margin after TLI: {d['remaining_ms'] - tr['dv_tli_ms']:.0f} m/s (LOI and landing are the 4 t payload's job and are not budgeted)
+- Vehicle margin after TLI: {d['remaining_ms'] - tr['dv_tli_ms']:.0f} m/s
+
+## Delta-v ledger (lander {ledger['lander']['wet_kg']:.0f} kg, {ledger['lander']['propellant_kg']:.0f} kg propellant, Isp {ledger['lander']['isp_s']:.0f} s: all assumed)
+{md(ledger['rows'], ['step', 'stage', 'dv_ms', 'balance_ms', 'basis'])}
+
+Ledger closes: {ledger['closes']}. {ledger['not_budgeted']}
 
 ## Stage 2 propellant
 {md(prop, ['stage2_prop_t', 'achieved', 'ideal_dv_ms', 'remaining_dv_ms'])}
@@ -349,7 +360,9 @@ Educational simulation with illustrative values; not flight software.
 {md(phase, ['phase_error_deg', 'timing_error_h', 'perilune_alt_km'])}
 
 ## Satellites vs coverage (7 days; grid = lat -90..-60, area weighted)
-{md(nsats[('polar', 10)] + nsats[('polar', 30)] + nsats[('frozen', 30)], ['design', 'mask_deg', 'n_sats', 'grid_mean_pct', 'grid_worst_pct', 'site_availability_pct', 'longest_gap_h', 'handovers_per_day'])}
+Constellation sweeps use the configured force model and reference plane (inclinations are measured from that plane).
+"e-matched" means e^2 + (5/3) cos^2 i = 1 for the default eccentricity.
+{md(nsats[('i90', 10)] + nsats[('i90', 30)] + nsats[('e-matched', 30)], ['design', 'mask_deg', 'n_sats', 'grid_mean_pct', 'grid_worst_pct', 'site_availability_pct', 'longest_gap_h', 'handovers_per_day'])}
 
 ## Inclination (3 satellites)
 {md(incs[10] + incs[30], ['mask_deg', 'inc_deg', 'grid_mean_pct', 'grid_worst_pct', 'site_availability_pct', 'longest_gap_h', 'handovers_per_day'])}
@@ -357,8 +370,11 @@ Educational simulation with illustrative values; not flight software.
 ## Scenarios
 {md(scen, ['scenario', 'mask_deg', 'grid_mean_pct', 'grid_worst_pct', 'site_availability_pct', 'gaps', 'longest_gap_h', 'handovers_per_day'])}
 
-## Earth-tide drift over 90 days (omitted from the service propagator)
-{md([dict(orbit=k, **v) for k, v in drift.items()], ['orbit', 'e_start', 'e_end', 'e_max', 'perilune_start_km', 'perilune_min_km', 'perilune_at_72h_km'])}
+## Relay orbits over 365 days (Earth third body, J2, C22, DE421; no Sun or higher harmonics; not validated against GMAT)
+{md(drift, ['reference_plane', 'satellite', 'e_min', 'e_max', 'periselene_min_km', 'periselene_max_km', 'impact_day'])}
+
+## Largest position difference, two-body Kepler vs perturbed (km)
+{md(model_gap, list(model_gap[0]))}
 """
     (OUT / "SUMMARY.md").write_text(summary)
     print(f"done in {time.time() - t0:.1f} s -> {OUT}")

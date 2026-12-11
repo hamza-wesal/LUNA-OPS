@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+# Data files are checked by SHA-256: never convert their line endings.
+data/** -text
+frontend/dist/** -text
+*.bsp binary
+*.bpc binary
+*.npz binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.pptx binary

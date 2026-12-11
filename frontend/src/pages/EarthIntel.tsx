@@ -39,8 +39,25 @@ export default function EarthIntel() {
     return () => { live = false; clearTimeout(first); if (id) clearInterval(id); };
   }, [offset, reload]);
 
-  const detail = useAsync(async () => (selected ? get(`/api/orbit/object/${selected}`) : null), [selected, positions?.t_utc]);
-  const track = useAsync(async () => (selected ? get(`/api/orbit/track/${selected}`) : null), [selected, reload]);
+  // In preview mode every panel uses the same instant as the dots; live mode lets the server use "now".
+  const at = offset && positions ? positions.t_utc : null;
+  const atQuery = at ? `?t=${encodeURIComponent(at)}` : "";
+  const detail = useAsync(async () => (selected ? get(`/api/orbit/object/${selected}${atQuery}`) : null), [selected, positions?.t_utc, at]);
+  const track = useAsync(async () => (selected ? get(`/api/orbit/track/${selected}${atQuery}`) : null), [selected, reload, at]);
+  const [cursor, setCursor] = useState(0);                // highlighted search result
+  const far = useMemo(() => {
+    if (!o || !positions) return 0;
+    let max = 0;
+    positions.ids.forEach((id, k) => {
+      const i = index.get(id);
+      if (i === undefined || (type !== "ALL" && o.type[i] !== type) || (regime !== "ALL" && o.regime[i] !== regime) || (con !== "ALL" && o.constellation[i] !== con)) return;
+      if (positions.alt_km[k] > max) max = positions.alt_km[k];
+    });
+    return max;
+  }, [o, positions, type, regime, con, index]);
+  // Pull the camera back (or in) so a filtered group is on screen.
+  const frameAlt = type === "ALL" && regime === "ALL" && con === "ALL" ? 0 : Math.min(40000, Math.round(far / 2000) * 2000);
+  const choose = (i: number) => { setSelected(o.ids[i]); setQuery(""); setCursor(0); };
 
   const colorOf = (id: string) => {
     const i = index.get(id);
@@ -75,36 +92,45 @@ export default function EarthIntel() {
   return (
     <>
       <div className="split wide">
-        <Panel className="viewport" title={<>Orbital picture: now, propagated <span className="tag real">REAL ELEMENTS · SGP4</span></>}
+        <Panel className="viewport" title={<>Orbital picture <span className="tag real">REAL ELEMENTS · SGP4</span></>}
           extra={<><span className="muted">{shown.toLocaleString()} shown</span><button onClick={refresh} disabled={refreshing}>{refreshing ? "Refreshing…" : "Refresh catalogue"}</button></>}>
           <div className="toolbar">
-            <select value={colorBy} onChange={(e) => setColorBy(e.target.value as any)}><option value="type">Colour: object type</option><option value="regime">Colour: orbit regime</option></select>
-            <select value={type} onChange={(e) => setType(e.target.value)}><option value="ALL">All types</option>{Object.keys(TYPE_COLORS).map((t) => <option key={t}>{t}</option>)}</select>
-            <select value={regime} onChange={(e) => setRegime(e.target.value)}><option value="ALL">All regimes</option>{Object.keys(REGIME_COLORS).map((t) => <option key={t}>{t}</option>)}</select>
-            <select value={con} onChange={(e) => setCon(e.target.value)}><option value="ALL">All constellations</option>{constellations.map((t) => <option key={t}>{t}</option>)}</select>
+            <select aria-label="Colour by" value={colorBy} onChange={(e) => setColorBy(e.target.value as any)}><option value="type">Colour: object type</option><option value="regime">Colour: orbit regime</option></select>
+            <select aria-label="Object type" value={type} onChange={(e) => setType(e.target.value)}><option value="ALL">All types</option>{Object.keys(TYPE_COLORS).map((t) => <option key={t}>{t}</option>)}</select>
+            <select aria-label="Orbit regime" value={regime} onChange={(e) => setRegime(e.target.value)}><option value="ALL">All regimes</option>{Object.keys(REGIME_COLORS).map((t) => <option key={t}>{t}</option>)}</select>
+            <select aria-label="Constellation" value={con} onChange={(e) => setCon(e.target.value)}><option value="ALL">All constellations</option>{constellations.map((t) => <option key={t}>{t}</option>)}</select>
             <div className="search">
-              <input placeholder="Search name or catalogue ID" value={query} onChange={(e) => setQuery(e.target.value)} />
-              {matches.length > 0 && <ul>{matches.map((i) => <li key={o.ids[i]} onClick={() => { setSelected(o.ids[i]); setQuery(""); }}>{o.name[i]} <em>{o.ids[i]}</em></li>)}</ul>}
+              <input placeholder="Search name or catalogue ID" aria-label="Search satellites" value={query} onChange={(e) => { setQuery(e.target.value); setCursor(0); }}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowDown") { e.preventDefault(); setCursor((c) => Math.min(matches.length - 1, c + 1)); }
+                  else if (e.key === "ArrowUp") { e.preventDefault(); setCursor((c) => Math.max(0, c - 1)); }
+                  else if (e.key === "Enter" && matches.length) choose(matches[cursor] ?? matches[0]);
+                  else if (e.key === "Escape") setQuery("");
+                }} />
+              {query.trim() && o && matches.length === 0 && <ul><li>No match</li></ul>}
+              {matches.length > 0 && <ul role="listbox">{matches.map((i, k) => <li key={o.ids[i]} role="option" aria-selected={k === cursor} className={k === cursor ? "on" : ""} onClick={() => choose(i)}>{o.name[i]} <em>{o.ids[i]}</em></li>)}</ul>}
             </div>
           </div>
           <div className="stage-wrap tall">
             {o && <EarthGlobe positions={positions} colorOf={colorOf} colorKey={`${colorBy}|${type}|${regime}|${con}|${o.ids.length}`} live={offset === 0}
-              selected={selected} track={track.data} station={station} onPick={setSelected} />}
+              selected={selected} track={track.data} station={station} onPick={setSelected} frameAlt={frameAlt} />}
             <div className="overlay-legend">{Object.entries(colors).map(([k, c]) => <span key={k}><i style={{ background: c }} />{k}</span>)}</div>
-            <Status loading={objects.loading || !positions} error={objects.error || posError} />
+            <Status label="Loading the satellite catalogue…" loading={objects.loading || (!positions && !posError)} error={objects.error || posError} />
           </div>
           <div className="timebar">
             <button onClick={() => setOffset(0)} className={offset === 0 ? "on" : ""}>NOW</button>
-            <input type="range" min={-180} max={1440} step={5} value={offset} onChange={(e) => setOffset(Number(e.target.value))} />
-            <span className="mono">{offset === 0 ? "now" : `${offset > 0 ? "+" : ""}${offset} min preview`} · {shortUtc(positions?.t_utc)}</span>
+            <input type="range" aria-label="Preview time, minutes from now" min={-180} max={1440} step={5} value={offset} onChange={(e) => setOffset(Number(e.target.value))} />
+            <span className={`mono ${offset ? "preview" : ""}`}>{offset === 0 ? "now" : `PREVIEW ${offset > 0 ? "+" : ""}${offset} min`} · {shortUtc(positions?.t_utc)}</span>
           </div>
         </Panel>
-        <Panel title="State-vector inspector">
-          {!d && <div className="note">Click a satellite or search for one.</div>}
+        <Panel title="Satellite inspector">
+          {!d && !detail.loading && <div className="note">Click a satellite or search for one.</div>}
+          {!d && <Status loading={detail.loading} />}
           <Status error={detail.error} />
           {d && <>
             <h2 className="obj">{d.name}</h2>
             <p className="muted">ID {d.id} · {d.intl} · {d.type} · {d.regime}{d.constellation ? ` · ${d.constellation}` : ""}</p>
+            <p>{offset ? "At the previewed time it is" : "Right now it is"} about <b>{fmt(d.state.alt_km, 0)} km</b> above the Earth, circling once every <b>{fmt(d.derived.period_min, 0)} minutes</b>.</p>
             <div className="metrics two">
               <Metric label="Altitude" value={fmt(d.state.alt_km)} unit="km" />
               <Metric label="Latitude / Longitude" value={`${fmt(d.state.lat_deg, 2)}° / ${fmt(d.state.lon_deg, 2)}°`} />
@@ -119,12 +145,12 @@ export default function EarthIntel() {
               <Metric label="Mean motion" value={fmt(d.elements.MEAN_MOTION, 6)} unit="rev/d" />
               <Metric label="BSTAR" value={String(d.elements.BSTAR ?? "—")} />
             </div>
-            <table className="kv mono"><tbody>
+            <details><summary>Raw state vectors</summary><table className="kv mono"><tbody>
               <tr><td>r TEME (km)</td><td>{d.state.r_teme_km.map((v: number) => v.toFixed(1)).join(", ")}</td></tr>
               <tr><td>v TEME (km/s)</td><td>{d.state.v_teme_kms.map((v: number) => v.toFixed(4)).join(", ")}</td></tr>
               <tr><td>r ECEF (km)</td><td>{d.state.r_ecef_km.map((v: number) => v.toFixed(1)).join(", ")}</td></tr>
               <tr><td>v ECEF (km/s)</td><td>{d.state.v_ecef_kms.map((v: number) => v.toFixed(4)).join(", ")}</td></tr>
-            </tbody></table>
+            </tbody></table></details>
             <div className="provenance">
               <b>Latest available public orbital data, propagated to the stated UTC time. Not GPS telemetry.</b>
               <span>Source: {d.provenance.source}</span>
@@ -138,9 +164,9 @@ export default function EarthIntel() {
       </div>
       <div className="tabs">
         {[["passes", "Passes & Doppler"], ["population", "Population analytics"], ["traffic", "Conjunction awareness"], ["parking", "Parking-orbit report"]].map(([k, l]) =>
-          <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>)}
+          <button key={k} className={tab === k ? "on" : ""} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
       </div>
-      {tab === "passes" && <Passes id={selected} name={d?.name} station={station} setStation={setStation} />}
+      {tab === "passes" && <Passes id={selected} name={d?.name} station={station} setStation={setStation} at={at} />}
       {tab === "population" && <Population />}
       {tab === "traffic" && <Traffic onSelect={setSelected} />}
       {tab === "parking" && <Parking />}
@@ -148,12 +174,13 @@ export default function EarthIntel() {
   );
 }
 
-function Passes({ id, name, station, setStation }: any) {
+function Passes({ id, name, station, setStation, at }: any) {
   const [mask, setMask] = useState(10);
   const [pick, setPick] = useState(0);
   const [mhz, setMhz] = useState("");
   const q = `lat=${station.lat}&lon=${station.lon}&alt_m=${station.alt_m}`;
-  const passes = useAsync(async () => (id ? get(`/api/orbit/passes/${id}?${q}&mask=${mask}&hours=24`) : null), [id, q, mask]);
+  const passes = useAsync(async () => (id ? get(`/api/orbit/passes/${id}?${q}&mask=${mask}&hours=24${at ? `&t=${encodeURIComponent(at)}` : ""}`) : null), [id, q, mask, at]);
+  useEffect(() => setPick(0), [id, q, mask, at]);
   const list = passes.data?.passes ?? [];
   const p = list[Math.min(pick, list.length - 1)];
   const freq = Number(mhz) > 0 ? Number(mhz) * 1e6 : null;
@@ -161,7 +188,7 @@ function Passes({ id, name, station, setStation }: any) {
   const pr = profile.data;
   return (
     <div className="split">
-      <Panel title={`24 h pass schedule · ${name ?? "select a satellite"}`}>
+      <Panel title={`24 h pass schedule · ${name ?? "select a satellite"}${at ? " · from preview time" : ""}`}>
         <div className="toolbar">
           <Num label="Lat °" value={station.lat} step={0.1} onChange={(v) => setStation({ ...station, lat: v })} />
           <Num label="Lon °" value={station.lon} step={0.1} onChange={(v) => setStation({ ...station, lon: v })} />
@@ -169,14 +196,14 @@ function Passes({ id, name, station, setStation }: any) {
           <Num label="Mask °" value={mask} min={0} max={80} onChange={setMask} />
           <span className="muted">Default is Delhi, entered manually. Device location is never read.</span>
         </div>
-        <Status loading={passes.loading} error={passes.error} />
+        <Status label="Finding passes…" loading={passes.loading} error={passes.error} />
         {passes.data && list.length === 0 && <div className="note">No passes above the mask in the next 24 h (geostationary objects are either always or never visible).</div>}
         <Table cols={["Rise", "Max elevation at", "Set", "Duration", "Max el", "Az rise → set"]} selected={pick} onRow={setPick}
           rows={list.map((x: any) => [shortUtc(x.rise), shortUtc(x.culminate).slice(11), shortUtc(x.set).slice(11), `${fmt(x.duration_s / 60)} min`, `${fmt(x.max_el_deg)}°`, `${fmt(x.az_rise_deg, 0)}° → ${fmt(x.az_set_deg, 0)}°`])} />
       </Panel>
       <Panel title="Selected pass: elevation, range and Doppler">
         <div className="toolbar">
-          <label className="field"><span>Frequency (MHz), illustrative</span><input value={mhz} placeholder="e.g. 437" onChange={(e) => setMhz(e.target.value)} /></label>
+          <label className="field"><span>Frequency (MHz), illustrative</span><input inputMode="decimal" value={mhz} placeholder="e.g. 437" onChange={(e) => setMhz(e.target.value)} /></label>
           <span className="muted">Δf ≈ −f·vᵣ/c, vᵣ positive when receding. No transmitter frequency is assumed.</span>
         </div>
         {pr && <>
@@ -200,7 +227,7 @@ function Population() {
     return <Panel title={title} key={k}><Plot height={200} data={[{ type: "bar", x: h.edges.slice(0, n).map((e: number, i: number) => (e + h.edges[i + 1]) / 2), y: h.counts.slice(0, n) }]} layout={{ bargap: 0.05, xaxis: xrange ? { range: xrange } : {} }} /></Panel>;
   };
   const bars = (obj: Record<string, number>, title: string) => <Panel title={title}><Plot height={200} data={[{ type: "bar", x: Object.keys(obj), y: Object.values(obj), text: Object.values(obj).map(String), textposition: "auto" }]} layout={{ yaxis: { type: "log" } }} /></Panel>;
-  if (!x) return <Status loading={a.loading} error={a.error} />;
+  if (!x) return <Status label="Counting the catalogue…" loading={a.loading} error={a.error} />;
   return (
     <>
       <p className="muted">{x.note}</p>
@@ -249,13 +276,14 @@ function Traffic({ onSelect }: { onSelect: (id: string) => void }) {
           <div className="toolbar">
             <label className="field"><span>Object group</span><select value={group} onChange={(e) => setGroup(e.target.value)}>{["active", "stations", "weather", "gnss", "oneweb", "iridium-33-debris", "fengyun-1c-debris", "cosmos-2251-debris"].map((g) => <option key={g}>{g}</option>)}</select></label>
             <Num label="Threshold km" value={km} min={0.5} max={100} onChange={setKm} />
-            <button onClick={() => setRun(run + 1)}>Screen next 24 h</button>
+            <button disabled={run > 0 && screen.loading} onClick={() => setRun(run + 1)}>Screen next 24 h</button>
           </div>
           <Status loading={run > 0 && screen.loading} error={screen.error} />
           {r && <>
+            {r.candidates.length === 0 && <div className="note">No approaches closer than the threshold.</div>}
             <p className="muted">{r.n_objects} objects · {r.n_pairs_possible.toLocaleString()} possible pairs · {r.n_pairs_refined.toLocaleString()} refined · {fmt(r.elapsed_s, 2)} s</p>
             <Table max={170} cols={["Object A", "Object B", "TCA", "Miss km", "Rel km/s"]} rows={r.candidates.map((c: any) => [c.a_name, c.b_name, shortUtc(c.tca), fmt(c.miss_km, 3), fmt(c.rel_speed_kms, 2)])} />
-            {track && <Plot height={250} data={[{ type: "scatter3d", mode: "lines", x: track.rel_km.map((p: number[]) => p[0]), y: track.rel_km.map((p: number[]) => p[1]), z: track.rel_km.map((p: number[]) => p[2]), name: "relative path of closest pair (km)" }, { type: "scatter3d", mode: "markers", x: [0], y: [0], z: [0], marker: { size: 4 }, name: "object A" }]} layout={{ margin: { l: 0, r: 0, t: 0, b: 0 } }} />}
+            {track && <Plot height={360} data={[{ type: "scatter3d", mode: "lines", x: track.rel_km.map((p: number[]) => p[0]), y: track.rel_km.map((p: number[]) => p[1]), z: track.rel_km.map((p: number[]) => p[2]), name: "relative path of closest pair (km)" }, { type: "scatter3d", mode: "markers", x: [0], y: [0], z: [0], marker: { size: 4 }, name: "object A" }]} layout={{ margin: { l: 0, r: 0, t: 0, b: 0 } }} />}
           </>}
         </Panel>
       </div>

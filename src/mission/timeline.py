@@ -11,7 +11,8 @@ PARKING_COAST_ORBITS = 1.0
 
 
 def _parse(s):
-    return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
+    t = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    return t.replace(tzinfo=timezone.utc) if t.tzinfo is None else t.astimezone(timezone.utc)
 
 
 def build_timeline(rocket_result, transfer_result, coverage_result, rover_summary=None) -> dict:
@@ -123,13 +124,18 @@ def build_timeline(rocket_result, transfer_result, coverage_result, rover_summar
 
     if rover_summary:
         time_h = float(rover_summary.get("time_h") or 0.0)
-        phase("rover", "Rover traverse", land, land + time_h, "rover",
-              f"{rover_summary.get('strategy')}: {float(rover_summary.get('length_m') or 0):.0f} m, "
+        # a depleted rover stops where it is: the phase ends there, not at the planned arrival
+        stopped = next((e["t_s"] / 3600.0 for e in rover_summary.get("events", [])
+                        if e.get("kind") == "battery_empty"), None)
+        end_h = time_h if stopped is None else stopped
+        phase("rover", "Rover traverse", land, land + end_h, "rover",
+              f"{rover_summary.get('strategy')}: planned {float(rover_summary.get('length_m') or 0):.0f} m, "
               f"{time_h:.1f} h, comm {float(rover_summary.get('comm_pct') or 0):.0f} %, "
-              f"{'feasible' if rover_summary.get('feasible') else 'NOT feasible'}.")
+              f"{'feasible' if rover_summary.get('feasible') else 'NOT feasible'}"
+              + ("." if stopped is None else f"; battery empty after {stopped:.1f} h."))
         for e in rover_summary.get("events", []):
             ev(land + e["t_s"] / 3600.0, "rover", e.get("kind", "rover"), e.get("text", ""))
-        finish = land + time_h
+        finish = land + end_h
         ok = bool(rover_summary.get("feasible"))
         phase("complete", "Mission completion", finish, finish, "rover",
               "Rover reached its destination within the energy budget." if ok

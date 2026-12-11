@@ -14,11 +14,11 @@ operational or validated against hardware.
 ## Rocket and transfer
 * Planar point-mass ascent with assumed vehicle values, US 1976 atmosphere, constant drag coefficient, no winds, no structural or thermal limits.
 * The transfer is planar with a circular-orbit Moon and impulsive burns. A 0.5 m/s TLI change moves perilune by hundreds of kilometres, so the nominal case is a tuned design point and not a navigation solution.
-* Lunar orbit insertion and landing are not budgeted against the vehicle. Descent is a one-hour placeholder.
+* Lunar orbit insertion and descent are budgeted against a declared lander, but descent delta-v is assumed and descent is not simulated.
 
 ## Lunar relays
 * Hypothetical constellation. Not any deployed or planned system.
-* Moon-centred Keplerian motion without Earth tides. A 90-day side study shows that Earth perturbation would destabilise the default orbits if the inclination were not near the frozen value, so station-keeping needs are not assessed.
+* Relay propagation includes J2, C22 and Earth gravity but not the Sun, radiation pressure or higher harmonics, and is not validated against GMAT.
 * Spherical Moon, no libration; geometric visibility uses an elevation mask. The RF budget is a simplified assumed S-band budget. Line of sight is not a validated link.
 
 ## Terrain and rover

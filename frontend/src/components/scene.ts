@@ -30,18 +30,55 @@ export class Stage {
     this.camera = new THREE.PerspectiveCamera(fov, 1, 0.01, 500);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
+    this.keyboard();
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(el);
     this.resize();
     let last = performance.now();
     const loop = (now: number) => {
       this.raf = requestAnimationFrame(loop);
+      if (now - last < 30) return;                     // about 30 fps is plenty here
       this.frame?.(Math.min(0.1, (now - last) / 1000));
       last = now;
       this.controls.update();
       this.renderer.render(this.scene, this.camera);
     };
     this.raf = requestAnimationFrame(loop);
+  }
+  /** Wheel zooms only once the view has focus (otherwise the page scrolls); arrows rotate, +/- zoom, 0 resets. */
+  private keyboard() {
+    const dom = this.renderer.domElement;
+    dom.tabIndex = 0;
+    dom.setAttribute("role", "application");
+    dom.setAttribute("aria-label", "3D view. Arrow keys rotate, plus and minus zoom, zero resets.");
+    dom.title = "Drag to rotate. Click, then scroll to zoom. Arrows, +, - and 0 also work.";
+    this.el.addEventListener("wheel", (e) => { if (document.activeElement !== dom && !e.ctrlKey) e.stopPropagation(); }, { capture: true });
+    dom.addEventListener("pointerdown", () => dom.focus({ preventScroll: true }));
+    dom.addEventListener("keydown", (e) => {
+      const s = new THREE.Spherical().setFromVector3(this.camera.position.clone().sub(this.controls.target));
+      if (e.key === "ArrowLeft") s.theta -= 0.12;
+      else if (e.key === "ArrowRight") s.theta += 0.12;
+      else if (e.key === "ArrowUp") s.phi -= 0.1;
+      else if (e.key === "ArrowDown") s.phi += 0.1;
+      else if (e.key === "+" || e.key === "=") s.radius *= 0.85;
+      else if (e.key === "-") s.radius /= 0.85;
+      else if (e.key === "0") { e.preventDefault(); this.home(); return; }
+      else return;
+      e.preventDefault();
+      s.makeSafe();
+      s.radius = Math.min(this.controls.maxDistance, Math.max(this.controls.minDistance, s.radius));
+      this.camera.position.setFromSpherical(s).add(this.controls.target);
+    });
+  }
+  private saved?: [THREE.Vector3, THREE.Vector3];
+  view(position: THREE.Vector3, target = new THREE.Vector3()) {
+    this.saved = [position.clone(), target.clone()];
+    this.home();
+  }
+  home() {
+    if (!this.saved) return;
+    this.camera.position.copy(this.saved[0]);
+    this.controls.target.copy(this.saved[1]);
   }
   resize() {
     const w = this.el.clientWidth || 10, h = this.el.clientHeight || 10;
@@ -58,7 +95,7 @@ export class Stage {
   clear(key: string) {
     const g = this.group(key);
     g.traverse((o: any) => {
-      if (o !== g) { o.geometry?.dispose(); if (o.material) { this.lineMats = this.lineMats.filter((m) => m !== o.material); o.material.dispose(); } }
+      if (o !== g) { o.geometry?.dispose(); if (o.material) { this.lineMats = this.lineMats.filter((m) => m !== o.material); o.material.map?.dispose(); o.material.dispose(); } }
     });
     g.clear();
     return g;

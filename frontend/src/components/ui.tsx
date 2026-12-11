@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useRef } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import Plotly from "plotly.js-dist-min";
 
 export function Panel({ title, extra, children, className = "" }: { title?: ReactNode; extra?: ReactNode; children: ReactNode; className?: string }) {
@@ -17,25 +17,41 @@ export function Metric({ label, value, unit, tone }: { label: string; value: Rea
     </div>
   );
 }
-export function Status({ loading, error }: { loading?: boolean; error?: string }) {
-  if (error) return <div className="note bad">{error}</div>;
-  if (loading) return <div className="note">Computing…</div>;
-  return null;
+export function Status({ loading, error, label = "Computing…" }: { loading?: boolean; error?: string; label?: string }) {
+  const [secs, setSecs] = useState(0);
+  useEffect(() => {
+    setSecs(0);
+    if (!loading) return;
+    const id = setInterval(() => setSecs((x) => x + 1), 1000);
+    return () => clearInterval(id);
+  }, [loading]);
+  if (error) return <div className="note bad" role="alert">{error}</div>;
+  if (!loading) return null;
+  return <div className="note busy" role="status"><i className="spinner" />{label}{secs >= 3 && <span className="muted"> {secs} s{secs >= 6 ? " (the first run can take a while)" : ""}</span>}</div>;
+}
+/** Number box that can be emptied or half-typed without snapping back. */
+export function NumInput({ value, onChange, ...rest }: { value: number; onChange: (v: number) => void; step?: number; min?: number; max?: number; "aria-label"?: string }) {
+  const [text, setText] = useState(String(value));
+  useEffect(() => { setText((t) => (t !== "" && Number(t) === value ? t : String(value))); }, [value]);
+  return <input type="number" {...rest} value={text} onBlur={() => setText(String(value))}
+    onChange={(e) => { setText(e.target.value); const v = Number(e.target.value); if (e.target.value !== "" && Number.isFinite(v)) onChange(v); }} />;
 }
 export function Num({ label, value, onChange, step = 1, min, max }: { label: string; value: number; onChange: (v: number) => void; step?: number; min?: number; max?: number }) {
   return (
     <label className="field"><span>{label}</span>
-      <input type="number" value={value} step={step} min={min} max={max} onChange={(e) => e.target.value !== "" && onChange(Number(e.target.value))} />
+      <NumInput value={value} step={step} min={min} max={max} onChange={onChange} />
     </label>
   );
 }
 export function Table({ cols, rows, onRow, selected, max = 360 }: { cols: string[]; rows: ReactNode[][]; onRow?: (i: number) => void; selected?: number; max?: number }) {
   return (
-    <div className="table-wrap" style={{ maxHeight: max }}>
+    <div className="table-wrap" style={{ maxHeight: max }} tabIndex={onRow ? undefined : 0}>
       <table>
         <thead><tr>{cols.map((c) => <th key={c}>{c}</th>)}</tr></thead>
         <tbody>{rows.map((r, i) => (
-          <tr key={i} className={`${onRow ? "click" : ""} ${selected === i ? "sel" : ""}`} onClick={() => onRow?.(i)}>
+          <tr key={i} className={`${onRow ? "click" : ""} ${selected === i ? "sel" : ""}`} onClick={() => onRow?.(i)}
+            tabIndex={onRow ? 0 : undefined} aria-selected={onRow ? selected === i : undefined}
+            onKeyDown={onRow ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onRow(i); } } : undefined}>
             {r.map((c, j) => <td key={j}>{c}</td>)}
           </tr>))}
         </tbody>
@@ -44,10 +60,15 @@ export function Table({ cols, rows, onRow, selected, max = 360 }: { cols: string
   );
 }
 
+/** Playback starts paused for people who ask for reduced motion. */
+export const autoplay = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 export const SERIES = ["#56B4E9", "#E69F00", "#00b383", "#CC79A7", "#F0E442", "#D55E00"];
 
 export function Plot({ data, layout = {}, height = 240 }: { data: any[]; layout?: any; height?: number }) {
   const ref = useRef<HTMLDivElement>(null);
+  // Parents re-render on every animation tick: only redraw when the content really changed.
+  const signature = JSON.stringify([data, layout, height]);
   useEffect(() => {
     const axis = { gridcolor: "#1d2735", zerolinecolor: "#2a3749", linecolor: "#2a3749", automargin: true };
     const { xaxis, yaxis, yaxis2, ...rest } = layout;
@@ -59,7 +80,7 @@ export function Plot({ data, layout = {}, height = 240 }: { data: any[]; layout?
       legend: { orientation: "h", y: 1.14 }, ...rest,
       xaxis: { ...axis, ...titled(xaxis) }, yaxis: { ...axis, ...titled(yaxis) }, ...(yaxis2 ? { yaxis2: { ...axis, ...titled(yaxis2) } } : {}),
     }, { displayModeBar: false, responsive: true });
-  }, [data, layout, height]);
+  }, [signature]); // eslint-disable-line
   useEffect(() => { const el = ref.current!; return () => Plotly.purge(el); }, []);
   return <div ref={ref} style={{ width: "100%", minWidth: 0 }} />;
 }
@@ -77,8 +98,8 @@ export function Markdown({ text }: { text: string }) {
       while (i < lines.length && lines[i].startsWith("|")) rows.push(lines[i++].split("|").slice(1, -1).map((c) => c.trim()));
       i--;
       const body = rows.filter((r) => !r.every((c) => /^:?-+:?$/.test(c)));
-      out.push(<div className="table-wrap" key={i}><table><thead><tr>{body[0].map((c, j) => <th key={j}>{inline(c)}</th>)}</tr></thead>
-        <tbody>{body.slice(1).map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j}>{inline(c)}</td>)}</tr>)}</tbody></table></div>);
+      out.push(<div className="table-wrap" key={i}><table><thead><tr>{body[0].map((c, j) => <th key={j}>{inline(c.replace(/(?<=\w)_(?=\w)/g, " "))}</th>)}</tr></thead>
+        <tbody>{body.slice(1).map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j}>{c === "True" ? "yes" : c === "False" ? "no" : inline(c)}</td>)}</tr>)}</tbody></table></div>);
     } else if (/^#{1,4} /.test(l)) out.push(<h4 key={i}>{l.replace(/^#+ /, "")}</h4>);
     else if (/^\s*[-*] /.test(l)) out.push(<li key={i}>{inline(l.replace(/^\s*[-*] /, ""))}</li>);
     else if (l.trim()) out.push(<p key={i}>{inline(l)}</p>);

@@ -40,7 +40,7 @@ Densest 50 km shells: 450-500 km: 9,932 objects (336.6 per 1e9 km^3); 350-400 km
 ISS pass over Delhi rising 2026-12-09T01:43:37Z, max elevation 72.67 deg, 399 s. Carrier 435.400 MHz: SatNOGS DB listing 'Mode U - Possibly Voice' (community data, retrieved 2026-12-08T22:55:03Z); on-air state not verified. Shift runs +9.84 to -9.84 kHz.
 
 ## 6. Conjunction screen (educational; no collision probability)
-Sample: 1,500 of 16,915 active objects (evenly thinned), 24 h from 2026-12-08T18:29:12Z, 5 km threshold: 326 approaches among 1,124,250 possible pairs, 1283 pairs refined, 7.53 s. Closest: STARLINK-30083 / STARLINK-31594 0.587 km.
+Sample: 1,500 of 16,915 active objects (evenly thinned), 24 h from 2026-12-08T18:29:12Z, 5 km threshold: 326 approaches among 1,124,250 possible pairs, 1283 pairs refined, 4.46 s. Closest: STARLINK-30083 / STARLINK-31594 0.587 km.
 
 Comparison with SOCRATES Plus (closest published pairs with TCA inside the window, relative speed > 0.5 km/s). These are the very closest published pairs, so updated elements tend to move them farther apart:
 

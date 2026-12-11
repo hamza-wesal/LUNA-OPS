@@ -369,6 +369,8 @@ def answer(s):
         v = [s["comm"][c][variant][metric]["mean"] for c in gap]
         return f"{min(v):+.{nd}f} to {max(v):+.{nd}f}"
 
+    waits = [s["comm"][c]["schedule_only"]["mean_wait_h"] for c in gap]
+
     return ["## Research question", "",
             "*Does jointly optimising rover motion and relay availability improve connectivity and resource "
             "efficiency?* In this model: route shaping alone (a planner that cannot wait) gave **no material gain**, and "
@@ -379,7 +381,8 @@ def answer(s):
             f"{rng('comm_w20', 'comm_pct', 2)} (w=20); blackout {rng('comm_w20', 'blackout_min')} min (w=20); "
             f"net energy {rng('comm_w20', 'energy_net_wh', 0)} Wh (positive = worse).",
             f"- Departure timing only: linked time {rng('schedule_only', 'comm_pct')} points, blackout "
-            f"{rng('schedule_only', 'blackout_min')} min, for a 5-8 h average wait and "
+            f"{rng('schedule_only', 'blackout_min')} min, for a "
+            f"{min(waits):.1f}-{max(waits):.1f} h average wait and "
             f"{rng('schedule_only', 'energy_net_wh', 0)} Wh net energy (hotel load during the wait is charged, solar credit during the wait is not).",
             f"- Timing plus comm-aware route: {rng('schedule+comm_w2', 'comm_pct')} points, no better than timing alone.",
             "- Full coverage (3 relays, 10 deg): nothing to optimise; routes are unchanged.",

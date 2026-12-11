@@ -1,20 +1,13 @@
-numpy
-scipy
-pandas
-sgp4
-skyfield
-fastapi
-uvicorn
-requests
-networkx
-shapely
-tifffile
-imagecodecs
-pyproj
-matplotlib
-pillow
-pytest
-httpx
-python-pptx
-playwright
-markdown
+# Needed to run the dashboard (installed by run.py). Exact versions of everything are in requirements.lock.txt.
+numpy==2.2.6; python_version < "3.14"
+numpy>=2.3.2,<2.5; python_version >= "3.14"
+scipy==1.15.3; python_version < "3.14"
+scipy>=1.16.1,<1.18; python_version >= "3.14"
+pandas==2.3.3
+sgp4==2.27
+skyfield==1.55
+fastapi==0.162.5
+uvicorn==0.54.0
+requests==2.34.2
+tifffile==2025.5.10
+tzdata; sys_platform == "win32"

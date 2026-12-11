@@ -15,7 +15,7 @@ import numpy as np
 from common.lunar_frame import latlon_to_mcmf, mcmf_to_latlon
 from common.paths import CONFIGS
 
-from .constellation import Constellation, look_angles
+from .constellation import Constellation, _number, look_angles
 
 # Illustrative south-polar site near the Shackleton rim region (assumption).
 DEFAULT_SITE = {"lat": -89.45, "lon": -137.3}
@@ -50,6 +50,7 @@ def propagate(config=None, duration_h=24, step_s=300) -> dict:
     xyz = con.positions_mcmf(t)
     lat, lon, alt = mcmf_to_latlon(xyz)
     return {"t_s": _r(t, 1),
+            "impacts": con.impacts(float(t[-1])),
             "satellites": [{"id": sid, "period_h": round(con.periods_s[k] / 3600.0, 4),
                             "r_mcmf_km": _r(xyz[:, k]), "lat": _r(lat[:, k]),
                             "lon": _r(lon[:, k]), "alt_km": _r(alt[:, k])}
@@ -102,7 +103,7 @@ def coverage(config=None, site=None, duration_h=72, step_s=300) -> dict:
     site = site or DEFAULT_SITE
     site = {"lat": float(site["lat"]), "lon": float(site["lon"])}
     mask = con.mask_deg
-    hyst = float(cfg.get("handover_hysteresis_deg", DEFAULT_HYSTERESIS_DEG))
+    hyst = _number(cfg.get("handover_hysteresis_deg", DEFAULT_HYSTERESIS_DEG), "handover_hysteresis_deg", 0.0, 90.0)
     t = _times(duration_h, step_s)
     xyz = con.positions_mcmf(t)
 
@@ -123,5 +124,6 @@ def coverage(config=None, site=None, duration_h=72, step_s=300) -> dict:
                          "el_deg": {sid: _r(el[:, k], 2) for k, sid in enumerate(ids)}},
             "availability_pct": round(float((n_vis > 0).mean() * 100.0), 3),
             "gaps": gaps,
+            "impacts": con.impacts(float(t[-1])),
             "longest_gap_s": float(max((g["end_s"] - g["start_s"] for g in gaps), default=0.0)),
             "handovers": handovers}

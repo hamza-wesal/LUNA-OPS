@@ -29,7 +29,7 @@ def default_vehicle() -> dict:
 def _num(d, key, lo, hi, where="vehicle"):
     try:
         val = float(d[key])
-    except (KeyError, TypeError, ValueError):
+    except (KeyError, TypeError, ValueError, OverflowError):
         raise ValueError(f"{where}.{key} must be a number") from None
     if not (math.isfinite(val) and lo <= val <= hi):
         raise ValueError(f"{where}.{key}={val} outside [{lo}, {hi}]")
@@ -37,6 +37,8 @@ def _num(d, key, lo, hi, where="vehicle"):
 
 
 def _validate(vehicle):
+    if vehicle is not None and not isinstance(vehicle, dict):
+        raise ValueError("vehicle must be an object")
     v = default_vehicle()
     v.update(copy.deepcopy(vehicle or {}))
     for key, lo, hi in (("payload_kg", 0, 1e6), ("fairing_kg", 0, 1e5),
@@ -49,10 +51,14 @@ def _validate(vehicle):
         v["kick_deg"] = _num(v, "kick_deg", 0, 45)
     if not isinstance(v["stages"], list) or not 1 <= len(v["stages"]) <= 5:
         raise ValueError("vehicle.stages must contain 1 to 5 stages")
+    if not isinstance(v["earth_rotation"], bool):
+        raise ValueError("vehicle.earth_rotation must be true or false")
     for i, st in enumerate(v["stages"]):
         if not isinstance(st, dict):
             raise ValueError(f"stages[{i}] must be an object")
-        st.setdefault("name", f"Stage {i + 1}")
+        name = st.setdefault("name", f"Stage {i + 1}")
+        if not isinstance(name, str) or not (0 < len(name) <= 60 and name.isprintable()):
+            raise ValueError(f"stages[{i}].name must be 1-60 printable characters")
         for key, lo, hi in (("dry_kg", 1, 1e7), ("prop_kg", 1, 1e7),
                             ("thrust_kN", 0.1, 1e5), ("isp_s", 50, 1000)):
             st[key] = _num(st, key, lo, hi, f"stages[{i}]")

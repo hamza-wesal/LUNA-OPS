@@ -11,8 +11,8 @@ lunar relay constellation, and an autonomous rover planning routes on real NASA 
 south-pole DEM (PGDA Site01, 16 km square, 50 m planning grid). We use the platform to test one question:
 *does jointly optimising rover motion and orbital relay availability improve mission-level connectivity and resource efficiency?*
 Across 36 seeded start and goal pairs, three departure times and five relay cases, adding relay visibility to the route cost gave at most
-+0.6 percentage points of linked time. The apparent reduction in blackout minutes came mainly with shorter routes over steeper ground and about 8 to 77 Wh more
-net energy. Choosing a departure delay raised linked time by 1 to 12 points but cost 349 to 527 Wh of net energy, and it is not a like-for-like comparison.
++0.75 percentage points of linked time. The apparent reduction in blackout minutes came mainly with shorter routes over steeper ground and about 1 to 80 Wh more
+net energy. Choosing a departure delay raised linked time by 0.3 to 11 points but cost 95 to 435 Wh of net energy, and it is not a like-for-like comparison.
 With three relays at a 10 degree mask, availability was already 100 %, leaving nothing to optimise. This is a negative result for route
 shaping at one site under assumed rover and radio parameters. It is not a general claim. The software has 80 automated tests, and every
 reported number comes from a stored script run.
@@ -95,16 +95,16 @@ while two and three can (remaining Δv 3,005 and 4,343 m/s), and that raising th
 
 **Transfer.** A planar Earth plus circular-Moon model integrated with RK4 (convergence checked) gives TLI Δv 3,150 m/s (Hohmann reference 3,131 m/s), 74.0 h flight, arrival v∞ 1.01 km/s and
 lunar orbit insertion 889 m/s at 100 km. The outcome is extremely sensitive: a -0.5 m/s error moves perilune from 100 km to impact, and a 0.5 degree departure phase error turns a 100 km perilune into an impact.
-The nominal case is a tuned design point and not a navigation solution. LOI and landing are not budgeted against the vehicle.
+The nominal case is a tuned design point and not a navigation solution. Lunar orbit insertion and descent are budgeted against a declared 4 t lander with assumed descent values; the budget closes with 357 m/s left.
 
 ## 9. Lunar constellation design
 
-Hypothetical relays use Moon-centred Keplerian propagation (never SGP4) with an optional secular J2 term, in the Moon-fixed frame defined in `src/common/lunar_frame.py`.
-The default set is three satellites at 500 by 8,000 km, inclination 52.85 degrees (the frozen condition for e = 0.626) and argument of perigee 90 degrees. With a 10 degree mask it gives 100 % availability at the south-pole
-site, no gaps and about 6.3 handovers per day, with a grid mean of 99.83 % and worst cell 95.68 %. At a 30 degree mask the grid mean falls to 83.78 % while the site stays at 100 %.
-A single relay gives 72.5 % site availability with 15 gaps and a longest gap of 3.25 h. Three 1,000 km circular polar satellites give only 68.8 %, 142 short gaps.
-A 90-day side study shows that a polar variant of the same ellipse would see eccentricity rise from 0.63 to 0.79 and perilune fall below the surface under Earth perturbation, while the 52.85 degree orbit stays near 0.63 to 0.65 and above 377 km.
-The service propagator omits Earth tides, so results hold over days.
+Hypothetical relays are propagated numerically about the Moon (never SGP4) with J2, C22 and Earth third-body gravity from DE421; Sun, radiation pressure and higher harmonics are omitted.
+The default set is three satellites at 500 by 8,000 km, inclination 52.85 degrees measured from the Earth's orbit plane and argument of perigee 90 degrees. With a 10 degree mask it gives 100 % availability at the south-pole
+site, no gaps and about 6.3 handovers per day, with the whole polar grid covered. At a 30 degree mask the grid mean is 90.8 % and the worst cell 42.3 %.
+A single relay gives 74.4 % site availability with a longest gap of 3.0 h.
+Over 365 days the configured orbits keep eccentricity 0.59 to 0.65 and periselene 391 to 707 km. The same elements measured from the lunar equator (the first version's error) put two satellites into the surface at about day 205.
+The model has not been compared with an external propagator such as GMAT.
 
 ![Lunar Orbital Lab](screenshots/lunar.png)
 
@@ -156,14 +156,14 @@ Details are in `docs/experimental_methodology.md`.
 
 | Relay case | Comm-blind linked % | Route, w=20: linked pts | Route, w=20: blackout min | Route, w=20: net Wh | Timing only: linked pts | Timing only: net Wh |
 |---|---|---|---|---|---|---|
-| 1 relay, 10° mask | 70.97 | +0.64 [+0.16, +1.19] | -8.9 [-15.0, -4.0] | +69 [+30, +114] | +11.67 [+7.93, +15.63] | +455 [+421, +491] |
-| 2 relays, 10° mask | 97.46 | +0.07 [-0.02, +0.16] | -0.3 [-1.1, +0.6] | +8 [+2, +16] | +1.25 [+0.96, +1.56] | +349 [+300, +404] |
+| 1 relay, 10° mask | 72.71 | +0.58 [+0.08, +1.18] | -8.3 [-15.4, -3.1] | +80 [+37, +135] | +11.26 [+7.70, +15.02] | +423 [+382, +464] |
+| 2 relays, 10° mask | 99.70 | +0.01 [-0.01, +0.04] | -0.0 [-0.2, +0.2] | +1 [+0, +2] | +0.30 [+0.21, +0.39] | +95 [+46, +153] |
 | 3 relays, 10° mask | 100.00 | 0 | 0 | 0 | 0 | 0 |
-| 3 relays, 45° mask | 41.89 | +0.09 [-0.58, +0.76] | -18.8 [-27.7, -10.5] | +77 [+44, +115] | +6.86 [+5.30, +8.48] | +527 [+486, +572] |
+| 3 relays, 45° mask | 83.14 | +0.08 [-0.22, +0.37] | -3.2 [-6.7, -0.2] | +20 [-1, +44] | +4.34 [+3.21, +5.55] | +421 [+368, +476] |
 
-The route-shaping gain is at most +0.6 points. Location changes the link in only 2 to 16 % of time steps because relay orbit phase affects the whole 16 km site almost at once (cell availability spreads
-of 4.5 to 14 points in the gap cases). Much of the blackout reduction comes with routes 2 to 280 m shorter that accept 20 to 700 m more steep ground and 0 to 2 points less sunlight, so it is not a resource gain.
-Departure timing is more effective for connectivity, but it is an exhaustive best of 12 delays scored exactly, against a one-shot binned search, and it costs 349 to 527 Wh of hotel energy while waiting.
+The route-shaping gain is at most +0.75 points, because relay orbit phase affects the whole 16 km site almost at once (location changes the link in under 8 % of time steps).
+Blackout reductions come with changed routes and extra net energy, so they are not a resource gain.
+Departure timing is more effective for connectivity, but it is a best-of-12-delays search, not like-for-like, and costs 95 to 435 Wh while waiting.
 Timing plus a comm-aware route was no better than timing alone.
 
 **Answer.** For this site, these assumed parameters and this planner, jointly optimising route and relay availability did not materially improve connectivity or resource efficiency. H1 held only marginally, H2 and H3 were not supported, and the control behaved as expected.
@@ -173,8 +173,8 @@ Timing plus a comm-aware route was no better than timing alone.
 ## 15. Discussion
 
 The negative result has a physical reading. Relay visibility on the Moon is dominated by orbital geometry, which changes the link everywhere on a small site together. A rover can only exploit local differences,
-such as terrain horizon blocking, which exist mainly at low relay elevations. This suggests that relay design and operations scheduling matter more than route shaping for sites of this size, and that terrain obstruction at low elevation (the 3-relay, 45 degree-mask case, where location matters in 16 % of steps)
-is where route shaping has the most to offer. The sensitivity of the transfer (a 0.5 m/s error changes perilune by hundreds of kilometres) and the Earth-tide drift of non-frozen relay orbits show how fragile hand-tuned design points are.
+such as terrain horizon blocking, which exist mainly at low relay elevations. Relay design and scheduling therefore matter more than route shaping for sites of this size.
+The sensitivity of the transfer (a 0.5 m/s error changes perilune by hundreds of kilometres) and the drift of relay orbits referred to the wrong plane (an error in the first version of this work) show how fragile hand-tuned design points are.
 
 ## 16. Limitations
 

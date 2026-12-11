@@ -99,7 +99,7 @@ bullets(s, ["Illustrative 2-stage vehicle, 4 t payload", "195 × 205 km orbit at
 # 7
 s = new("Lunar relay satellites", "HYPOTHETICAL")
 image(s, SHOT / "lunar.png", 0.5, 1.4, 8.4, 5.5)
-bullets(s, ["3 relays, 500 × 8,000 km, i = 52.85° (frozen condition)", "100 % site availability at 10° mask; ~6 handovers/day", "1 relay: 72.5 % available, longest gap 3.25 h",
+bullets(s, ["3 relays, 500 × 8,000 km, i = 52.85° (to Earth orbit plane)", "100 % site availability at 10° mask; ~6 handovers/day", "1 relay: 74.4 % available, longest gap 3.0 h",
             "Moon-centred Kepler; Earth tides not modelled"], x=9.0, y=1.5, w=4.0, size=14)
 # 8
 s = new("Real lunar elevation data", "REAL LOLA")
@@ -119,8 +119,8 @@ bullets(s, ["Link needs elevation above mask and terrain horizon, plus an assume
 # 11
 s = new("Experimental results: the research question", "SIMULATED")
 image(s, OUT / "rover" / "comm_effect.png", 0.5, 1.4, 7.0, 5.4)
-bullets(s, ["Route shaping: at most +0.6 points of linked time", "Blackout reduction came with shorter, steeper routes and +8 to +77 Wh", "3 relays at 10°: 100 % already, nothing to optimise",
-            "Departure delay: +1 to +12 points, but +349 to +527 Wh waiting energy, not like-for-like"], x=7.7, y=1.5, w=5.3, size=15)
+bullets(s, ["Route shaping: at most +0.75 points of linked time", "Blackout reduction came with shorter, steeper routes and +1 to +80 Wh", "3 relays at 10°: 100 % already, nothing to optimise",
+            "Departure delay: +0.3 to +11 points, but +95 to +435 Wh waiting energy, not like-for-like"], x=7.7, y=1.5, w=5.3, size=15)
 # 12
 s = new("Mission-level optimisation", "SIMULATED")
 rows = [("Strategy vs shortest", "Length m", "m on >10° slope", "Lit time pts", "Net Wh"), ("Terrain-safe", "+576", "-2,689", "+1.8", "+10"),

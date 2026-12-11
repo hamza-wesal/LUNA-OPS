@@ -79,7 +79,9 @@ def search(env, rover, key, start, goal, t0=0.0, weights=None, heuristic=True, a
                 extra += ws * (1.0 - env.lit_bin(b) / 255.0)
             if wc:
                 extra += wc * ~env.link_bin(b)
-            return extra.tolist()
+            # a float32 view indexes like a list at a fraction of the memory (slow routes span
+            # hundreds of time bins; lists of 100k floats each exhausted a 4 GB machine)
+            return memoryview(extra.astype(np.float32))
     return astar(passable_mask(env.t, rover), static_factor(env.t, rover, w, active), env.t.cell_m,
                  start, goal, z=env.t.z, climb_w=(w["climb"] / rover.crr) if "climb" in active else 0.0,
                  dyn=dyn, speed=rover.speed_mps, t0=t0, bin_s=env.bin_s, heuristic=heuristic)

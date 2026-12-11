@@ -2,6 +2,7 @@
 import hashlib
 import json
 from dataclasses import dataclass, field
+from functools import cached_property
 
 import numpy as np
 from scipy import ndimage
@@ -104,8 +105,9 @@ class Terrain:
         self.gx = np.sin(lo)[:, None] * north + np.cos(lo)[:, None] * east   # grid +x in MCMF
         self.pos_km = up * (R_MOON + (self.z.ravel() + 1.5) / 1000.0)[:, None]  # 1.5 m mast
 
-    @property
+    @cached_property
     def horizon_max(self):
+        """Highest horizon anywhere (computed once: the table has millions of entries)."""
         return float(self.horizon.max()) if self.horizon is not None else 0.0
 
     @property

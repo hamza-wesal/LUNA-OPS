@@ -43,12 +43,13 @@ class RelayModel:
         return np.stack([elevation_gridaz(terrain, idx, sats[:, s, :] - terrain.pos_km[idx])[0]
                          for s in range(len(self.ids))], 1)
 
-    def evaluate(self, terrain, idx, t_s):
+    def evaluate(self, terrain, idx, t_s, sats=None):
         """For cells idx (m,) at times t_s (scalar or (m,)): (link (m, S) bool, margin_db (m, S))."""
         idx = np.atleast_1d(idx)
         if not self.ids:
             return np.zeros((idx.size, 0), bool), np.zeros((idx.size, 0))
-        sats = self.c.positions_mcmf(np.atleast_1d(np.asarray(t_s, dtype=float)))  # (n_t, S, 3)
+        if sats is None:
+            sats = self.c.positions_mcmf(np.atleast_1d(np.asarray(t_s, dtype=float)))  # (n_t, S, 3)
         links, margins = [], []
         for s in range(len(self.ids)):
             d = sats[:, s, :] - terrain.pos_km[idx]

@@ -62,6 +62,7 @@ class Catalog:
     def __init__(self):
         records, groups = {}, {}
         self.group_ids = {}
+        source = {}
         for group in celestrak.GP_GROUPS:
             path = celestrak.data_path(group)
             if not path.exists():
@@ -73,6 +74,7 @@ class Catalog:
                 groups.setdefault(cid, []).append(group)
                 if cid not in records or row["EPOCH"] > records[cid]["EPOCH"]:
                     records[cid] = row
+                    source[cid] = group
             self.group_ids[group] = ids
         for name, (parent, test) in DERIVED.items():
             ids = [i for i in self.group_ids.get(parent, []) if test(records[i]["OBJECT_NAME"])]
@@ -103,6 +105,7 @@ class Catalog:
         self.ids, self.sats, self.rows = ids, sats, rows
         self.index = {cid: i for i, cid in enumerate(ids)}
         self.groups = [groups[c] for c in ids]
+        self.source_group = [source[c] for c in ids]       # file the used element set came from
         self.name = [r["OBJECT_NAME"] for r in rows]
         self.intl = [r.get("OBJECT_ID") or "" for r in rows]
         self.type, self.ops_status, self.owner, self.constellation = [], [], [], []

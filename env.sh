@@ -1,5 +1,5 @@
 # source this: keeps every cache inside the project
-export PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 export UV_CACHE_DIR="$PROJECT_ROOT/.cache/uv"
 export PIP_CACHE_DIR="$PROJECT_ROOT/.cache/pip"
 export npm_config_cache="$PROJECT_ROOT/.cache/npm"

@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
-# Stop a running LUNA-OPS server started by run.sh.
-pkill -f "[u]vicorn api.main" || true
+# Stop a server started by run.py / run.sh.
+exec python3 "$(dirname "$0")/../run.py" --stop
