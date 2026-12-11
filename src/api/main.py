@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import importlib
 import json
+import re
 import logging
 import threading
 from contextlib import contextmanager
@@ -60,6 +61,18 @@ _screen = _Gate()  # conjunction screens can take half a minute; they queue sepa
 _refresh_lock = threading.Lock()  # network refresh must not block the dashboard
 
 
+def _too_deep(body: bytes, limit: int = 32) -> bool:
+    depth = 0
+    for ch in re.sub(rb'"(?:[^"\\]|\\.)*"', b"", body):  # brackets inside strings do not count
+        if ch in b"[{":
+            depth += 1
+            if depth > limit:
+                return True
+        elif ch in b"]}":
+            depth -= 1
+    return False
+
+
 class _BodyLimit:
     """Refuse oversized request bodies, with or without a Content-Length header."""
 
@@ -80,6 +93,8 @@ class _BodyLimit:
             if size > MAX_BODY_BYTES:
                 return await JSONResponse({"detail": "request body too large"}, 413)(scope, receive, send)
         body, sent = b"".join(chunks), False
+        if _too_deep(body):  # parser recursion limits differ between Python versions
+            return await JSONResponse({"detail": "request body is nested too deeply"}, 400)(scope, receive, send)
 
         async def replay():
             nonlocal sent
